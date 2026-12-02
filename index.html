@@ -4,6 +4,8 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>GIA XIE©2026</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<script>/* dark by default; set before first paint */ (function () { var m = 'D'; try { m = localStorage.getItem('theme-mode') || 'D'; } catch (e) {} if (m !== 'A') document.documentElement.setAttribute('data-theme', m === 'L' ? 'light' : 'dark'); })();</script>
 <meta name="description" content="Gia Xie — Product designer. From TikTok Monetization to AI startup founding design." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -639,8 +641,8 @@
   /* ---------- Theme: A → L → D ---------- */
   const themeBtn = document.getElementById('theme');
   const modes = ['A', 'L', 'D'];
-  let mode = 'A';
-  try { mode = localStorage.getItem('theme-mode') || 'A'; } catch {}
+  let mode = 'D';
+  try { mode = localStorage.getItem('theme-mode') || 'D'; } catch {}
   const applyTheme = () => {
     if (mode === 'A') root.removeAttribute('data-theme');
     else root.setAttribute('data-theme', mode === 'L' ? 'light' : 'dark');
