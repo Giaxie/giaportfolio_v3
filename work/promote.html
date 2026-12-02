@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mobile Promote — Gia Xie</title>
+<meta name="description" content="Building delightful advertising for creators and small businesses at TikTok: one promotion product shaped for two kinds of users." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wdth,wght@12..36,75..150,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="case.css" />
+<style>
+  :root {
+    --accent: #FE2C55;
+    --accent-fill: #FE2C55;
+    --accent-soft: #FFA3B5;
+    --on-fill: #2B0009;
+    --selection-bg: #FE2C55;
+  }
+  .hero-sub { max-width: 720px; }
+  .fact .v b { color: var(--l1); font-weight: 600; }
+  .lottie { position: absolute; inset: 0; }
+  .lottie svg { display: block; }
+  .marquee.tall img { height: clamp(260px, 34vw, 480px); box-shadow: none; }
+  /* research barriers */
+  .barrier .fig { font-weight: 700; font-variation-settings: "wdth" 120; font-size: clamp(36px, 4vw, 52px); line-height: 1; color: var(--accent); }
+  .barrier .meter { height: 4px; background: var(--l4); margin: 6px 0 4px; }
+  .barrier .meter i { display: block; height: 100%; width: var(--w); background: var(--accent-fill); }
+  .barrier h3 { margin-top: 8px; }
+  .stat .t small { display: block; color: var(--l3); }
+  .stat .n { font-size: clamp(40px, 4.6vw, 72px); white-space: nowrap; }
+  /* gallery */
+  .gal { display: grid; gap: 12px; }
+  .gal-row { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  .gal-col { display: grid; gap: 12px; align-content: start; }
+  @media (min-width: 640px) { .gal-row { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .gal-row.q4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .gal-row .span2 { grid-column: span 2; } }
+  /* reflection shift */
+  .shift { display: grid; gap: 24px; }
+  @media (min-width: 768px) { .shift { grid-template-columns: 1fr 1fr; gap: 0; } .shift > div + div { border-left: 1px solid var(--l4); padding-left: 24px; } .shift > div:first-child { padding-right: 24px; } }
+  .shift .flow { justify-content: flex-start; }
+  .shift .flow.next span { border-color: var(--accent-fill); color: var(--l1); }
+  /* three strategies, as jump links */
+  .strat { display: grid; gap: 1px; background: var(--l4); outline: 1px solid var(--l4); }
+  @media (min-width: 768px) { .strat { grid-template-columns: repeat(3, 1fr); } }
+  .strat button { text-align: left; background: var(--bg); padding: 24px 20px; display: flex; flex-direction: column; gap: 10px; text-transform: none; transition: background .3s; }
+  .strat button:hover { background: rgba(var(--surface), 1); }
+  .strat .n { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+  .strat b { font-size: 22px; font-weight: 700; font-variation-settings: "wdth" 112; }
+  .strat span:last-child { font-size: 15px; font-weight: 300; line-height: 1.5; color: var(--l2); }
+  /* deep dive */
+  .placeholder-copy { color: var(--accent) !important; font-family: var(--font-mono); font-size: 14px !important; }
+  .dd-steps { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 24px; }
+  @media (min-width: 900px) { .dd-steps { grid-template-columns: repeat(4, 1fr); } }
+  .dd-steps button { width: 100%; height: 100%; text-align: left; text-transform: none; display: flex; flex-direction: column; gap: 8px; padding: 12px; outline: 1px solid var(--l4); font-size: 14px; line-height: 1.3; color: var(--l2); transition: background .3s, color .3s; }
+  .dd-steps button:hover { background: rgba(var(--surface), 1); color: var(--l1); }
+  .dd-steps span { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+  .inl { display: inline; padding: 0; font: inherit; text-transform: none; color: var(--accent); border-bottom: 1px solid currentColor; }
+  /* "Try me" hint beside the live phone */
+  .try-wrap { position: relative; margin-inline: auto; }
+  .try-me { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 10px 14px 10px 12px; border-radius: 999px; background: var(--accent-fill); color: var(--on-fill); font-family: var(--font-mono); font-size: 12px; line-height: 1; text-transform: uppercase; white-space: nowrap; pointer-events: none; z-index: 2; animation: tmBob 2.4s ease-in-out infinite; transition: opacity .4s; }
+  .try-me::before { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+  .try-me b { font-weight: 700; position: relative; }
+  .try-me .tm-sub { opacity: .75; position: relative; }
+  .try-me .tm-dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: livePulse 1.6s infinite; }
+  .try-me.gone { opacity: 0; }
+  .try-wrap { padding-top: 56px; }
+  @keyframes tmBob { 50% { transform: translate(-50%, 6px); } }
+  @media (prefers-reduced-motion: reduce) { .try-me { animation: none; } }
+  .h3 { font-size: clamp(20px, 1.8vw, 26px); font-weight: 700; font-variation-settings: "wdth" 112; line-height: 1.2; }
+  .frame.bare { background: none; outline: none; }
+  .frame.bare > img, .frame.bare > video { object-fit: contain; }
+  .frame.orig, .frame.orig > img { border-radius: 6.8% / 3.15%; }
+  .marquee.tall { background: none; outline: none; padding: 0; }
+  .frame.nobox { background: none; outline: none; }
+  .marquee.nobox { padding: 0; }
+  .marquee.nobox img { border-radius: 16px; box-shadow: none; }
+  .placeholder { display: grid; place-items: center; text-align: center; border: 1px dashed var(--l3); border-radius: 18px; font-family: var(--font-mono); font-size: 12px; line-height: 1.6; text-transform: uppercase; color: var(--l3); background: rgba(255,255,255,.02); }
+  .frame.placeholder:not(.bare) { border-radius: 0; }
+  .phones { display: grid; gap: 16px; align-items: start; }
+  .phones.p2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .phones.p3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .phones.p4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .phones.p5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 767px) {
+    .phones.scrollx { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+    .phones.scrollx > * { scroll-snap-align: start; }
+    .phones.p3:not(.mini) { gap: 8px; }
+  }
+  .ph .tag { margin-top: 12px; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; color: var(--l1); line-height: 1.5; }
+  .ph .tag small { display: block; text-transform: none; font-family: var(--font-sans); font-size: 13px; color: var(--l3); margin-top: 2px; }
+  .ph.win .tag { color: var(--accent); }
+  /* funnel: bars connected by trapezoids, widths to scale */
+  .funnel { display: grid; gap: 0; padding: 32px 24px; }
+  .funnel .fr, .funnel .fc { display: grid; grid-template-columns: 150px minmax(0, 1fr) 170px; column-gap: 20px; align-items: center; }
+  .funnel .fl { display: flex; flex-direction: column; gap: 4px; }
+  .funnel .fn { font-weight: 700; font-variation-settings: "wdth" 120; font-size: clamp(28px, 3.4vw, 48px); line-height: 1; }
+  .funnel .fn.acc { color: var(--accent); }
+  .funnel .fk { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--l2); line-height: 1.4; }
+  .funnel .fbar { height: 48px; display: flex; justify-content: center; }
+  .funnel .fbar i { width: var(--w); min-width: 6px; height: 100%; background: var(--l3); }
+  .funnel .win .fbar i { background: var(--accent-fill); }
+  .funnel .ftrap { height: 56px; }
+  .funnel .ftrap i { display: block; height: 100%; background: linear-gradient(var(--l3), var(--l4));
+    clip-path: polygon(calc(50% - var(--a) / 2) 0, calc(50% + var(--a) / 2) 0, calc(50% + var(--b) / 2) 100%, calc(50% - var(--b) / 2) 100%); opacity: .16; }
+  .funnel .fdrop { display: flex; flex-direction: column; gap: 4px; }
+  .funnel .fd { font-family: var(--font-mono); font-size: 18px; color: var(--accent); }
+  @media (max-width: 640px) {
+    .funnel { padding: 20px 12px; }
+    .funnel .fr, .funnel .fc { grid-template-columns: 64px minmax(0, 1fr) 44px; column-gap: 10px; }
+    .funnel .fdrop .fk { display: none; } .funnel .fk { font-size: 10px; }
+    .funnel .fbar { height: 36px; } .funnel .ftrap { height: 40px; }
+  }
+  /* A/B table */
+  .ab { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .ab th, .ab td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--l4); font-weight: 400; }
+  .ab thead th { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--l3); }
+  .ab tbody th { font-weight: 600; }
+  .ab small { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; color: var(--l3); margin-left: 6px; }
+  .ab td { font-family: var(--font-mono); color: var(--l2); }
+  .ab tr.win td, .ab tr.win th { color: var(--l1); }
+  .ab tr.win b { color: var(--accent); font-weight: 500; }
+  /* document split */
+  .split { gap: 16px; }
+  .split > div { display: grid; grid-template-columns: 110px 1fr; align-items: center; gap: 12px; }
+  .split .sk, .steps .sk, .rk { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--l3); }
+  .split .bar { display: flex; height: 36px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; }
+  .split .bar i { width: var(--w); display: flex; align-items: center; padding: 0 10px; font-style: normal; white-space: nowrap; overflow: hidden; background: var(--l4); color: var(--l2); }
+  .split .bar i.biz { background: var(--accent-fill); color: var(--on-fill); }
+  .duo { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; margin-top: 24px; }
+  @media (max-width: 640px) { .duo { grid-template-columns: 1fr !important; } }
+  .block > .quote { margin-top: 24px; }
+  /* flow models */
+  .models { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .models { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .model { padding: 16px; outline: 1px solid var(--l4); outline-offset: -1px; display: flex; flex-direction: column; gap: 14px; }
+  .model.on { outline-color: var(--accent-fill); }
+  .model .mh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; }
+  .model .v { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; white-space: nowrap; }
+  .model .v.no { color: var(--l3); } .model .v.ok { color: var(--accent); }
+  .model .phones.mini { gap: 6px; }
+  .model:not(.on) .phones { opacity: .55; }
+  .model p { font-size: 14px; font-weight: 300; line-height: 1.5; color: var(--l2); }
+  .model p strong { color: var(--l1); font-weight: 500; }
+  .model .who { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--l3); line-height: 1.6; }
+  /* live phone + notes */
+  .try { display: grid; gap: 40px; margin-top: 42px; align-items: center; }
+  @media (min-width: 900px) { .try { grid-template-columns: auto minmax(0, 1fr); } }
+  .try-phone { width: 340px; aspect-ratio: 393 / 852; position: relative; margin-inline: auto; border-radius: 44px; overflow: hidden; box-shadow: 0 0 0 1px var(--l4), 0 30px 80px rgba(254, 44, 85, .18); }
+  .try-phone iframe { position: absolute; left: 0; top: 0; width: 393px; height: 852px; border: 0; transform-origin: 0 0; transform: scale(calc(340 / 393)); background: transparent; }
+  @media (max-width: 420px) { .try-phone { width: 300px; } .try-phone iframe { transform: scale(calc(300 / 393)); } }
+  .try-notes { display: flex; flex-direction: column; gap: 18px; }
+  .proto-note { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 12px; line-height: 1.5; text-transform: uppercase; color: var(--l2); }
+  .proto-note .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-fill); animation: livePulse 2s infinite; flex: none; }
+  @keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(254, 44, 85, .6); } 70%, 100% { box-shadow: 0 0 0 8px rgba(254, 44, 85, 0); } }
+  .notes { list-style: none; counter-reset: n; display: flex; flex-direction: column; gap: 14px; }
+  .notes li { counter-increment: n; position: relative; padding-left: 34px; font-size: 16px; font-weight: 300; line-height: 1.5; color: var(--l2); }
+  .notes li::before { content: counter(n); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: var(--accent-fill); color: var(--on-fill); font-family: var(--font-mono); font-size: 11px; display: grid; place-items: center; }
+  .notes b { color: var(--l1); font-weight: 500; }
+  /* before / after rows */
+  .ba-rows { display: flex; flex-direction: column; gap: 28px; }
+  .ba-rows .row { display: grid; gap: 12px; }
+  @media (min-width: 768px) { .ba-rows .row { grid-template-columns: 80px 1fr; align-items: center; } }
+  .ba-rows .row:first-child .phones { opacity: .6; }
+  .rk.acc { color: var(--accent); }
+  .shortcut { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 768px) { .shortcut { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } }
+  .steps { display: flex; flex-direction: column; gap: 24px; }
+  .steps ol { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 8px; counter-reset: s; }
+  .steps li { counter-increment: s; font-size: 15px; color: var(--l2); padding-left: 28px; position: relative; }
+  .steps li::before { content: counter(s); position: absolute; left: 0; font-family: var(--font-mono); font-size: 12px; color: var(--l3); top: 2px; }
+  .steps .on li { color: var(--l1); }
+  .steps .on li::before { color: var(--accent); }
+  .steps li.x { text-decoration: line-through; color: var(--l3) !important; }
+  /* motion */
+  .motion { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 768px) { .motion { grid-template-columns: 300px minmax(0, 1fr); gap: 56px; } }
+  .mo-phone { width: 100%; max-width: 300px; margin-inline: auto; border-radius: 36px; overflow: hidden; box-shadow: 0 0 0 1px var(--l4); }
+  .timeline { list-style: none; display: flex; flex-direction: column; border-left: 1px solid var(--l4); }
+  .timeline li { position: relative; padding: 10px 0 10px 20px; font-size: 15px; font-weight: 300; color: var(--l2); line-height: 1.4; }
+  .timeline li::before { content: ""; position: absolute; left: -4px; top: 17px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-fill); }
+  .timeline span { display: block; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+  .note-line { font-size: 15px !important; color: var(--l3) !important; }
+</style>
+</head>
+<body>
+
+<canvas id="reveal" aria-hidden="true"></canvas>
+
+<header>
+  <div class="bar">
+    <a class="logo hit" href="../index.html"><span data-scramble data-letter="40" data-colors="0">gia</span><span data-scramble data-letter="40" data-colors="0">.xie</span></a>
+    <nav class="top">
+      <a class="hit" href="../index.html#work"><span data-scramble data-colors="0">Work</span></a>
+      <a class="hit" href="../index.html#vibe"><span data-scramble data-colors="0">Vibe Coding</span></a>
+      <a class="hit" href="../index.html#about"><span data-scramble data-colors="0">About</span></a>
+      <a class="hit" href="../assets/docs/resume_gia.pdf" target="_blank" rel="noopener"><span data-scramble data-colors="0">Resume</span></a>
+    </nav>
+    <a class="back hit" href="../index.html#work"><span data-scramble data-colors="0">← All work</span></a>
+  </div>
+</header>
+
+<div class="scroller" id="scroller">
+  <div class="content-wrap">
+
+    <!-- ============ HERO ============ -->
+    <section class="case-top">
+      <a class="backbtn" href="../index.html#work" aria-label="Go back to selected works"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg></a>
+    </section>
+
+    <!-- ============ CASE BODY ============ -->
+    <div class="case">
+      <aside class="rail" aria-label="Sections">
+        <ol>
+          <li><button data-goto="#context"><span>01</span><span>Context</span></button></li>
+          <li><button data-goto="#ch1"><span>02</span><span>Ch.1 One page</span></button></li>
+          <li><button data-goto="#ch2"><span>03</span><span>Ch.2 Individual &amp; Business</span></button></li>
+          <li><button data-goto="#ch3"><span>04</span><span>Ch.3 Local 0→1</span></button></li>
+          <li><button data-goto="#systemize"><span>05</span><span>Ch.4 Systemize</span></button></li>
+          <li><button data-goto="#impact"><span>06</span><span>Impact</span></button></li>
+          <li><button data-goto="#reflection"><span>07</span><span>Reflection</span></button></li>
+        </ol>
+      </aside>
+
+      <div class="content">
+
+
+        <!-- CONTEXT -->
+        <section class="sec" id="context">
+          <div class="block hero">
+            <div class="crumb"><span data-scramble data-letter="20" data-colors="0">Case 02</span><b data-scramble data-letter="20" data-colors="0">Mobile Promote</b><span data-scramble data-letter="20" data-colors="0">TikTok · Self-serve advertising</span></div>
+            <h1 class="case-title">
+              <span data-scramble data-letter="30">Building delightful advertising</span>
+              <span class="acc" data-scramble data-start="350" data-letter="30">for creators &amp; small businesses</span>
+            </h1>
+            <p class="body hero-sub">One promotion product, two kinds of users: individuals who want reach, and small businesses who want customers.</p>
+            <figure class="cover">
+              <div class="frame" style="aspect-ratio:1582/884"><span class="chip">Final experience</span>
+                <video src="../assets/work_promote/upgrade/experience.mp4" poster="../assets/work_promote/upgrade/experience.jpg" muted loop playsinline autoplay></video></div>
+              <figcaption><b>Fig. 00</b><span>The DOU+ account upgrade: choose an account type → reuse a verified identity → upgraded.</span></figcaption>
+            </figure>
+            <div class="facts">
+              <div class="facts-l">
+                <div class="fact"><div class="k">Role</div><div class="v">Sole product designer<br />Design POC</div></div>
+                <div class="fact"><div class="k">Time</div><div class="v">2025 Q2 – Present</div></div>
+              </div>
+              <div class="fact"><div class="k">Impacts</div><div class="v">Drove a <b>22%</b> lift in overall conversion, a <b>33%</b> increase in 7-day purchase rate, and reached <b>300K</b> users.</div></div>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Context</span></div>
+            <h2 class="h2">Only 10 in 100 <span class="acc" data-scramble data-start="250" data-letter="26">finished the upgrade.</span></h2>
+            <p class="body">On DOU+, TikTok’s promotion tool, advanced features unlock only after an account is upgraded with a personal ID or a business license. About <strong>30K people a week</strong> reached the upgrade page. Most left.</p>
+            <figure>
+              <div class="frame diagram funnel stagger" role="img" aria-label="100 visitors land on the page, 69 leave; 31 start the upgrade, 21 leave in the flow; 10 upgrade">
+                <div class="fr st" style="--i:0"><div class="fl"><span class="fn" data-scramble data-letter="90">100</span><span class="fk">land on the page</span></div><div class="fbar"><i style="--w:100%"></i></div><div></div></div>
+                <div class="fc st" style="--i:1;--a:100%;--b:31%"><div></div><div class="ftrap"><i></i></div><div class="fdrop"><span class="fd">−69</span><span class="fk">left on the landing page</span></div></div>
+                <div class="fr st" style="--i:2"><div class="fl"><span class="fn">31</span><span class="fk">start the upgrade</span></div><div class="fbar"><i style="--w:31%"></i></div><div></div></div>
+                <div class="fc st" style="--i:3;--a:31%;--b:10%"><div></div><div class="ftrap"><i></i></div><div class="fdrop"><span class="fd">−21</span><span class="fk">left in the flow</span></div></div>
+                <div class="fr st win" style="--i:4"><div class="fl"><span class="fn acc">10</span><span class="fk">upgrade</span></div><div class="fbar"><i style="--w:10%"></i></div><div></div></div>
+              </div>
+              <figcaption><b>Fig. 01</b><span>The upgrade funnel before the redesign.</span></figcaption>
+            </figure>
+            <p class="body">The plan was a Shortcut that reuses verification from other platforms. It could only help the 21 who left the flow. <strong data-scramble data-start="350" data-letter="12">The 69 who left the landing page hadn’t been given a reason yet.</strong></p>
+            <ol class="dd-steps">
+              <li><button type="button" data-goto="#ch1"><span>Ch. 1</span>One page for everyone</button></li>
+              <li><button type="button" data-goto="#ch2"><span>Ch. 2</span>Individual &amp; Business</button></li>
+              <li><button type="button" data-goto="#ch3"><span>Ch. 3</span>Business splits: Local 0→1</button></li>
+              <li><button type="button" data-goto="#systemize"><span>Ch. 4</span>Systemize</button></li>
+            </ol>
+          </div>
+        </section>
+
+
+        <!-- CH1 ONE PAGE -->
+        <section class="sec" id="ch1">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Chapter 1</span></div>
+            <h2 class="h2 big"><span data-scramble data-letter="35">One page</span><br /><span class="acc" data-scramble data-start="200" data-letter="35">for everyone</span></h2>
+          </div>
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">First change · Test the page</span></div>
+            <h2 class="h2">Show the jump, <span class="acc" data-scramble data-start="250" data-letter="26">or explain the value?</span></h2>
+            <p class="body">Everyone saw the same upgrade page. I explored two ways to present the value — one that shows the jump at a glance, one that explains each benefit — and tested both against the original page.</p>
+            <figure>
+              <div class="phones p3">
+                <div class="ph"><div class="frame bare orig" style="aspect-ratio:592/1280"><img src="../assets/work_promote/upgrade/original-cropped.png" alt="The original upgrade landing page" loading="lazy" /></div><p class="tag">Original</p></div>
+                <div class="ph"><div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/test-a.png" alt="Option A: before vs. after, 3 to 6 capabilities" loading="lazy" /></div><p class="tag">A · Compare<small>One number pair carries the value</small></p></div>
+                <div class="ph"><div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/test-b.png" alt="Option B: why upgrade, benefit by benefit" loading="lazy" /></div><p class="tag">B · Explain<small>Each benefit gets its own reason</small></p></div>
+              </div>
+              <figcaption><b>Fig. 02</b><span>Test variants. A third direction — a pricing-style tier table — was dropped early: it made a free upgrade read like a paid plan.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="frame diagram">
+                <table class="ab">
+                  <thead><tr><th></th><th>Tap Upgrade</th><th>Start verification</th><th>Upgraded</th></tr></thead>
+                  <tbody>
+                    <tr class="win"><th>A · Compare</th><td>42%</td><td>33%</td><td><b>13.8%</b></td></tr>
+                    <tr><th>B · Explain <small>my bet</small></th><td>33%</td><td>26%</td><td>10.6%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <figcaption><b>Fig. 03</b><span>A/B test results. A beat B by +30% in upgrades.</span></figcaption>
+            </figure>
+            <p class="body">I bet on B: if I were handing over an ID, I’d want the details first. <strong data-scramble data-start="350" data-letter="12">I was wrong — the simpler version won.</strong> On a mobile page, most people decide in seconds.</p>
+            <p class="body">But not everyone. Business-license holders made up a larger share of B’s upgraders:</p>
+            <figure>
+              <div class="frame diagram split stagger">
+                <div class="st" style="--i:0"><span class="sk">A · Compare</span><div class="bar"><i style="--w:75%">ID 75%</i><i class="biz" style="--w:25%">License 25%</i></div></div>
+                <div class="st" style="--i:1"><span class="sk">B · Explain</span><div class="bar"><i style="--w:60%">ID 60%</i><i class="biz" style="--w:40%">License 40%</i></div></div>
+              </div>
+              <figcaption><b>Fig. 04</b><span>Verification document used by upgraders in each variant (ID = personal ID).</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="block insight">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Insight</span></div>
+            <h2 class="h2 big"><span data-scramble data-letter="35">Individuals upgrade for reach.</span><br /><span class="acc" data-scramble data-start="200" data-letter="35">Businesses upgrade for customers.</span></h2>
+            <p class="body">B lost, but it told me who reads the details. I pulled usage data after the upgrade: <strong data-scramble data-start="350" data-letter="12">the two groups used the same account in completely different ways.</strong></p>
+            <div class="trio duo">
+              <div class="card"><div class="k">Verified with a personal ID</div><h3>Wants reach</h3><p>Used longer promotion time.</p></div>
+              <div class="card"><div class="k">Verified with a business license</div><h3>Wants customers</h3><p>Used product-linked videos, lead marketing, and data analytics.</p></div>
+            </div>
+            <p class="quote">“Users keep asking why a personal ID and a business license unlock the same things.”<cite>Customer support</cite></p>
+          </div>
+        </section>
+
+
+        <!-- CH2 INDIVIDUAL & BUSINESS -->
+        <section class="sec" id="ch2">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Chapter 2</span></div>
+            <h2 class="h2 big"><span data-scramble data-letter="35">Individual</span><br /><span class="acc" data-scramble data-start="200" data-letter="35">&amp; Business</span></h2>
+            <p class="body">I brought the data to the team, and the upgrade was split in two — <strong data-scramble data-start="350" data-letter="12">Individual for reach, Business for sales</strong> — each with its own benefits. That raised the question I’d keep answering for the rest of the project: <strong>how much should stay shared, and how much needs to specialize?</strong></p>
+          </div>
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Design the choice</span></div>
+            <h2 class="h2">Goal first, <span class="acc" data-scramble data-start="250" data-letter="26">requirement second.</span></h2>
+            <p class="body">Nobody thinks “I’m an account type.” They think “I want more views” or “I want to sell this.” I explored four takes on the same card.</p>
+            <figure>
+              <div class="phones p5 scrollx">
+                <div class="ph"><div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/card-v1-tabs.png" alt="V1: tabs only" loading="lazy" /></div><p class="tag">V1 · Tabs<small>Reads as switching content, not a choice</small></p></div>
+                <div class="ph"><div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/card-v2-role.png" alt="V2: by role" loading="lazy" /></div><p class="tag">V2 · By role<small>Many people both post and run a shop</small></p></div>
+                <div class="ph"><div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/card-v3-document.png" alt="V3: by document" loading="lazy" /></div><p class="tag">V3 · By document<small>Asks for the cost before any benefit</small></p></div>
+                <div class="ph"><div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/card-v4-no-default.png" alt="V4: no default" loading="lazy" /></div><p class="tag">V4 · No default<small>An extra required step</small></p></div>
+                <div class="ph win"><div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/card-final-wire.png" alt="Final: side-by-side cards with goal and requirement" loading="lazy" /></div><p class="tag">Final<small>V2’s side-by-side cards + V4’s goal and requirement</small></p></div>
+              </div>
+              <figcaption><b>Fig. 05</b><span>Four takes on the account-type card, and the final combination.</span></figcaption>
+            </figure>
+            <div class="try">
+              <div class="try-wrap">
+                <div class="try-phone" id="livePhone">
+                  <iframe data-src="../assets/work_promote/upgrade/prototype/index.html?folio" title="DOU+ upgrade landing page — interactive prototype"></iframe>
+                </div>
+                <div class="try-me" id="tryMe" aria-hidden="true"><span class="tm-dot"></span><b>Try me</b><span class="tm-sub">Tap Business</span></div>
+              </div>
+              <div class="try-notes">
+                <p class="proto-note"><span class="live"></span><span>Interactive prototype — scroll, switch Individual / Business, open the FAQ.</span></p>
+                <h3 class="h3">What made the final card work</h3>
+                <ol class="notes">
+                  <li><b>“Best for” lists goals, not features.</b> People choose by what they want to do.</li>
+                  <li><b>“Verify with” sits under the goals.</b> The cost is stated before they commit — but after the benefit.</li>
+                  <li><b>Both cards are the same size.</b> Business is never hidden or secondary.</li>
+                  <li><b>Individual is selected by default.</b> The PM worried an extra choice would cost conversion; with a default, most people never pay that step.</li>
+                  <li><b>One mascot per identity.</b> Selected is full color with a pink outline; the other is gray, so the only colored thing is your choice.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Redesign the flow</span></div>
+            <h2 class="h2">Every field they don’t type <span class="acc" data-scramble data-start="250" data-letter="26">is friction removed.</span></h2>
+            <p class="body">Once people decide to upgrade, the job is to get out of their way. Scan the license and the fields fill themselves; “Scanned” tags show what to double-check; photo rules appear before upload, not after a failure; a three-step tracker and a review date set expectations.</p>
+            <figure>
+              <div class="ba-rows">
+                <div class="row"><span class="rk">Before</span>
+                  <div class="phones p3">
+                    <div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/before-method.png" alt="Before: choose a method" loading="lazy" /></div>
+                    <div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/before-form.png" alt="Before: ID form" loading="lazy" /></div>
+                    <div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/before-review.png" alt="Before: under review" loading="lazy" /></div>
+                  </div></div>
+                <div class="row"><span class="rk acc">After</span>
+                  <div class="phones p3">
+                    <div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/flow-method.png" alt="After: choose a verification method" loading="lazy" /></div>
+                    <div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/flow-scanned.png" alt="After: license scanned, fields filled" loading="lazy" /></div>
+                    <div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/flow-review.png" alt="After: in review with a date" loading="lazy" /></div>
+                  </div></div>
+              </div>
+              <figcaption><b>Fig. 06</b><span>Choose a method → submit info → in review, before and after.</span></figcaption>
+            </figure>
+            <p class="body">The PM wanted the Shortcut on the landing page. I moved it into the method step — <strong data-scramble data-start="350" data-letter="12">one decision at a time: first why, then how.</strong> To keep his goal of visibility, eligible users see it first, preselected and tagged “No review needed”.</p>
+            <figure>
+              <div class="shortcut">
+                <div class="phones p2">
+                  <div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/reuse-ind.png" alt="Reuse a verified personal ID" loading="lazy" /></div>
+                  <div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/reuse-biz.png" alt="Reuse a verified business" loading="lazy" /></div>
+                </div>
+                <div class="steps">
+                  <div><span class="sk">Before · everyone</span><ol><li>Choose a method</li><li>Submit info</li><li>In review, 1–3 business days</li><li>Upgraded</li></ol></div>
+                  <div class="on"><span class="sk">After · already verified</span><ol><li>Verified identity preselected</li><li class="x">Submit info</li><li class="x">In review</li><li>Upgraded right away</li></ol></div>
+                </div>
+              </div>
+              <figcaption><b>Fig. 07</b><span>Already verified on TikTok Shop? Reuse it — no upload, no review.</span></figcaption>
+            </figure>
+            <p class="body">I also designed the paths that go wrong. Someone who just handed over an ID and got rejected needs to know why, and what to do next.</p>
+            <figure>
+              <div class="phones p4 scrollx">
+                <div class="ph"><div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/edge-nothing.png" alt="Nothing selected" loading="lazy" /></div><p class="tag">Nothing selected<small>“Next” waits for a choice</small></p></div>
+                <div class="ph"><div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/edge-validation.png" alt="Form validation" loading="lazy" /></div><p class="tag">Validation<small>Inline error plus a toast</small></p></div>
+                <div class="ph"><div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/edge-cancel.png" alt="Cancel upgrade" loading="lazy" /></div><p class="tag">Cancel<small>Says exactly what will be lost</small></p></div>
+                <div class="ph"><div class="frame bare" style="aspect-ratio:786/1706"><img src="../assets/work_promote/upgrade/edge-rejected.png" alt="Review rejected" loading="lazy" /></div><p class="tag">Rejected<small>Reason on top, item to fix flagged</small></p></div>
+              </div>
+              <figcaption><b>Fig. 08</b><span>Edge cases and failure states.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Upgraded — now what?</span></div>
+            <h2 class="h2">The success page <span class="acc" data-scramble data-start="250" data-letter="26">points to the first campaign.</span></h2>
+            <p class="body">The upgrade is only worth it if people go on to use it. The success page restates what was just unlocked — three perks that follow the account type — and leads straight into “Start promoting”.</p>
+            <figure>
+              <div class="motion">
+                <div class="mo-phone frame bare" style="aspect-ratio:786/1706"><video data-src="../assets/work_promote/upgrade/success.mp4" poster="../assets/work_promote/upgrade/success.jpg" muted loop playsinline></video></div>
+                <ol class="timeline stagger">
+                  <li class="st" style="--i:0"><span>0–0.6s</span>Scrim fades in; the card rises and scales up</li>
+                  <li class="st" style="--i:1"><span>0.45s</span>The green circle bounces in</li>
+                  <li class="st" style="--i:2"><span>0.85s</span>The check mark draws</li>
+                  <li class="st" style="--i:3"><span>0.95s</span>A ripple and colored dots burst</li>
+                  <li class="st" style="--i:4"><span>1.3s</span>The title slides up</li>
+                  <li class="st" style="--i:5"><span>1.75–2.5s</span>Three benefits rise and unblur, 0.18s apart</li>
+                  <li class="st" style="--i:6"><span>2.45s</span>“Start promoting” appears</li>
+                  <li class="st" style="--i:7"><span>Reduce motion</span>The final state shows right away</li>
+                </ol>
+              </div>
+              <figcaption><b>Fig. 09</b><span>Success page motion prototype, about 3.2s.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Outcome</span></div>
+            <h2 class="h2">The extra choice <span class="acc" data-scramble data-start="250" data-letter="26">didn’t cost conversion.</span></h2>
+            <div class="stats">
+              <div class="stat"><div class="n" data-scramble data-letter="90">+30%</div><div class="t">Upgrades, A vs. B<small>Tested · A/B, chapter 1</small></div></div>
+              <div class="stat"><div class="n" data-scramble data-start="150" data-letter="90">+43%</div><div class="t">Upgrade conversion<small>Observed · pre/post, identity choice + Shortcut launch, 4 weeks</small></div></div>
+              <div class="stat"><div class="n" data-scramble data-start="300" data-letter="90">+33%</div><div class="t">7-day purchase conversion<small>Observed · pre/post, 4 weeks</small></div></div>
+            </div>
+            <p class="body note-line">Not yet measured: whether people pick the identity that fits them. Next time I’d track wrong-path and rejection rates from day one.</p>
+          </div>
+        </section>
+
+
+        <!-- CH3 SHOP & LOCAL -->
+        <section class="sec" id="ch3">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Chapter 3</span></div>
+            <h2 class="h2 big"><span data-scramble data-letter="35">Business splits again:</span><br /><span class="acc" data-scramble data-start="200" data-letter="35">Local from 0→1</span></h2>
+            <p class="body">Businesses weren’t one group either. Sellers wanted sales; local merchants wanted people through the door. DOU+ grew into separate promotion products for Commerce and Local Service, and <strong data-scramble data-start="350" data-letter="12">I designed Local from 0→1.</strong></p>
+            <figure>
+              <div class="frame nobox" style="aspect-ratio:1634/602"><img src="../assets/work_promote/ecosystem.png" alt="Before: one DOU+ tool. After: Content, Local Service, and Commerce" loading="lazy" /></div>
+              <figcaption><b>Fig. 10</b><span>Before: one DOU+ tool. After: Content, Local Service, and Commerce.</span></figcaption>
+            </figure>
+          </div>
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Separate · Start where users already are</span></div>
+            <h2 class="h2">Keep the door they know.</h2>
+            <p class="body">Rather than replacing DOU+ overnight, <strong data-scramble data-start="350" data-letter="12">I kept the familiar DOU+ entry point</strong> and introduced the new products behind it, step by step.</p>
+            <figure>
+              <div class="frame nobox" style="aspect-ratio:1920/1062">
+                <video data-src="../assets/work_promote/guidance.mp4" poster="../assets/work_promote/guidance.jpg" muted loop playsinline></video></div>
+              <figcaption><b>Fig. 11</b><span>The familiar DOU+ entry point, progressively introducing the new product structure.</span></figcaption>
+            </figure>
+          </div>
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Introduce change in context</span></div>
+            <h2 class="h2">Explain the new <span class="acc" data-scramble data-start="250" data-letter="26">when it matters.</span></h2>
+            <p class="body">New business capabilities were explained when they became relevant — instead of asking users to understand the whole ecosystem upfront.</p>
+            <figure>
+              <div class="frame marquee nobox"><div class="track">
+                <img src="../assets/work_promote/dux-dialog-1.jpg" alt="Guided onboarding dialog 1" />
+                <img src="../assets/work_promote/dux-dialog-2.jpg" alt="Guided onboarding dialog 2" />
+                <img src="../assets/work_promote/dux-dialog-3.jpg" alt="Guided onboarding dialog 3" />
+                <img src="../assets/work_promote/dux-dialog-4.jpg" alt="Guided onboarding dialog 4" />
+                <img src="../assets/work_promote/dux-dialog-1.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_promote/dux-dialog-2.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_promote/dux-dialog-3.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_promote/dux-dialog-4.jpg" alt="" aria-hidden="true" />
+              </div></div>
+              <figcaption><b>Fig. 12</b><span>Contextual dialogs introduce each new capability at the moment it applies.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Local · 0→1</span></div>
+            <h2 class="h2">One structure, <span class="acc" data-scramble data-start="250" data-letter="26">different decisions.</span></h2>
+            <p class="body">I redesigned DOU+ while building Local from 0→1. Merchants rarely thought like professional advertisers, so I restructured creation around decision priority: <strong data-scramble data-start="350" data-letter="12">start with intent, reveal only what matters, then complete the setup.</strong> That structure became the shared foundation for both products.</p>
+          </div>
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Local · Promotion object</span></div>
+            <h2 class="h2">Promote the business, <span class="acc" data-scramble data-start="250" data-letter="26">not just the content.</span></h2>
+            <p class="body">For creators, content was the product. For local merchants, content was the hook — the business was the destination.</p>
+            <figure>
+              <div class="frame" style="aspect-ratio:1440/810"><img src="../assets/work_promote/promotion-object.png" alt="Before and after: a creation flow that starts with the goal, then what to promote, then setup" loading="lazy" /></div>
+              <figcaption><b>Fig. 13</b><span>Before and after: creation starts with the goal, then what to promote, then setup.</span></figcaption>
+            </figure>
+          </div>
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Local · Measurement</span></div>
+            <h2 class="h2">Measure the business, <span class="acc" data-scramble data-start="250" data-letter="26">not just the ad.</span></h2>
+            <p class="body">Local merchants didn’t need more data. They needed a clearer line between advertising and business results.</p>
+            <figure>
+              <div class="frame" style="aspect-ratio:1440/810"><img src="../assets/work_promote/measurement.png" alt="Performance view connecting ad results to store visits, sales, and engagement" loading="lazy" /></div>
+              <figcaption><b>Fig. 14</b><span>Performance connected to store visits, sales, and engagement.</span></figcaption>
+            </figure>
+          </div>
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Local · Onboarding</span></div>
+            <h2 class="h2">Same onboarding problem. <span class="acc" data-scramble data-start="250" data-letter="26">Different decision.</span></h2>
+            <p class="body">Local merchants had to set up a business before their first promotion. On DOU+, upgrading was optional — so the page had to earn the decision, as <button type="button" class="inl" data-goto="#ch1">chapters 1–2 ↑</button> show.</p>
+            <figure>
+              <div class="frame" style="aspect-ratio:1440/810"><img src="../assets/work_promote/dou-vs-local.png" alt="DOU+ account upgrade compared with Local Service business setup" loading="lazy" /></div>
+              <figcaption><b>Fig. 15</b><span>DOU+ account upgrade compared with Local Service business setup.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+
+        <!-- CH4 SYSTEMIZE -->
+        <section class="sec" id="systemize">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Chapter 4 · Systemize</span></div>
+            <h2 class="h2 big"><span data-scramble data-letter="35">Codify what should</span><br /><span class="acc" data-scramble data-start="200" data-letter="35">stay shared</span></h2>
+            <p class="body">I kept deciding the same thing — what to share and what to specialize — across DOU+, Local, and Commerce. Those decisions needed a home: one design system all three could build on.</p>
+            <figure>
+              <div class="frame marquee tall"><div class="track">
+                <img src="../assets/work_promote/system-1.png" alt="Unified design system mockup 1" />
+                <img src="../assets/work_promote/system-2.png" alt="Unified design system mockup 2" />
+                <img src="../assets/work_promote/system-3.png" alt="Unified design system mockup 3" />
+                <img src="../assets/work_promote/system-4.png" alt="Unified design system mockup 4" />
+                <img src="../assets/work_promote/system-5.png" alt="Unified design system mockup 5" />
+                <img src="../assets/work_promote/system-1.png" alt="" aria-hidden="true" />
+                <img src="../assets/work_promote/system-2.png" alt="" aria-hidden="true" />
+                <img src="../assets/work_promote/system-3.png" alt="" aria-hidden="true" />
+                <img src="../assets/work_promote/system-4.png" alt="" aria-hidden="true" />
+                <img src="../assets/work_promote/system-5.png" alt="" aria-hidden="true" />
+              </div></div>
+              <figcaption><b>Fig. 16</b><span>The unified mobile design system across promotion products.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="gal">
+                <div class="gal-row q4">
+                  <div class="frame" style="aspect-ratio:2240/4800"><img src="../assets/work_promote/gallery-1.jpg" alt="Gallery image 1" loading="lazy" /></div>
+                  <div class="gal-col">
+                    <div class="frame" style="aspect-ratio:2240/2232"><img src="../assets/work_promote/gallery-2.jpg" alt="Gallery image 2" loading="lazy" /></div>
+                    <div class="frame" style="aspect-ratio:2240/2232"><img src="../assets/work_promote/gallery-3.jpg" alt="Gallery image 3" loading="lazy" /></div>
+                  </div>
+                  <div class="frame" style="aspect-ratio:2240/4800"><img src="../assets/work_promote/gallery-4.jpg" alt="Gallery image 4" loading="lazy" /></div>
+                  <div class="frame" style="aspect-ratio:2240/4800"><img src="../assets/work_promote/gallery-5.jpg" alt="Gallery image 5" loading="lazy" /></div>
+                </div>
+                <div class="gal-row q4">
+                  <div class="frame span2" style="aspect-ratio:1/1"><img src="../assets/work_promote/gallery-6.jpg" alt="Gallery image 6" loading="lazy" /></div>
+                  <div class="frame" style="aspect-ratio:2240/4800"><img src="../assets/work_promote/gallery-7.jpg" alt="Gallery image 7" loading="lazy" /></div>
+                  <div class="frame" style="aspect-ratio:2240/4800"><img src="../assets/work_promote/gallery-8.jpg" alt="Gallery image 8" loading="lazy" /></div>
+                </div>
+                <div class="gal-row">
+                  <div class="frame" style="aspect-ratio:1/1"><img src="../assets/work_promote/gallery-9.jpg" alt="Gallery image 9" loading="lazy" /></div>
+                  <div class="frame" style="aspect-ratio:1/1"><img src="../assets/work_promote/gallery-10.jpg" alt="Gallery image 10" loading="lazy" /></div>
+                </div>
+              </div>
+              <figcaption><b>Fig. 17</b><span>Screens built on the shared system.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 07 IMPACT -->
+        <section class="sec" id="impact">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Impact</span></div>
+            <h2 class="h2 big"><span data-scramble data-letter="35">From adoption to</span><br /><span class="acc" data-scramble data-start="200" data-letter="35">repeat advertising</span></h2>
+            <div class="stats">
+              <div class="stat"><div class="n" data-scramble data-letter="90">XXXK+</div><div class="t">Local merchants onboarded<small>Every two weeks · placeholder</small></div></div>
+              <div class="stat"><div class="n" data-scramble data-start="150" data-letter="90">+21%</div><div class="t">7-day first campaign conversion<small>Local promotion</small></div></div>
+              <div class="stat"><div class="n" data-scramble data-start="300" data-letter="90">+11.57%</div><div class="t">Campaigns per advertiser<small>Across mobile advertising</small></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08 REFLECTION -->
+        <section class="sec" id="reflection">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Reflection</span></div>
+            <h2 class="h2">From an advertising tool to <span class="acc" data-scramble data-start="250" data-letter="26">a business partner.</span></h2>
+            <p class="body">I made advertising easier once merchants decided to spend. The bigger opportunity sits before and after that decision: When should I advertise? What should I promote? What actually worked? The upgrade taught the same lesson — the best moment to ask is right when the need is real.</p>
+            <figure>
+              <div class="frame diagram stagger">
+                <div class="shift">
+                  <div class="st" style="--i:0">
+                    <div class="dg-k">Today</div>
+                    <div class="flow"><span>Decide to advertise</span><i>→</i><span>Configure</span><i>→</i><span>Launch</span><i>→</i><span>Measure</span></div>
+                  </div>
+                  <div class="st" style="--i:2">
+                    <div class="dg-k" style="color:var(--accent)">Next</div>
+                    <div class="flow next"><span>Understand the business</span><i>→</i><span>Recommend an action</span><i>→</i><span>Launch</span><i>→</i><span>Learn</span><i>→</i><span>Improve</span></div>
+                  </div>
+                </div>
+              </div>
+              <figcaption><b>Fig. 18</b><span>From configuring ads to partnering on business decisions.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+      <aside class="ticks" id="ticks" aria-hidden="true"></aside>
+    </div>
+
+    <!-- ============ NEXT ============ -->
+    <section class="more">
+      <div class="more-in">
+        <h2 class="more-h" data-scramble data-letter="30" data-colors="0">More Projects</h2>
+        <div class="more-grid">
+          <a class="more-card" href="giao.html">
+            <div class="frame" style="aspect-ratio:16/9"><video data-src="../assets/covers/giao.mp4" muted loop playsinline></video></div>
+            <div class="more-meta"><span>Giao</span><span>Side project ↗</span></div>
+          </a>
+          <a class="more-card" href="entertainment-oxygen.html">
+            <div class="frame" style="aspect-ratio:16/9"><img src="../assets/covers/eo.jpg" alt="Entertainment Oxygen" loading="lazy" /></div>
+            <div class="more-meta"><span>Entertainment Oxygen</span><span>B2B System Design ↗</span></div>
+          </a>
+        </div>
+        <div class="foot"><a href="../index.html#work">← All work</a><span>© 2026 Gia Xie</span><a href="https://www.linkedin.com/in/giaxie888" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="case.js"></script>
+<script>
+  // Lottie: hero plays at once; others play only while on screen. JSON fetched once, cloned per player.
+  (() => {
+    const els = [...document.querySelectorAll('[data-lottie]')];
+    if (!els.length || !window.lottie) return;
+    const cache = {};
+    const get = url => cache[url] || (cache[url] = fetch(url).then(r => r.json()));
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    els.forEach(el => {
+      get(el.dataset.lottie).then(data => {
+        const anim = lottie.loadAnimation({ container: el, renderer: 'svg', loop: true, autoplay: false,
+          animationData: JSON.parse(JSON.stringify(data)), rendererSettings: { preserveAspectRatio: 'xMidYMid meet' } });
+        if (reduce) return;
+        new IntersectionObserver(([e]) => e.isIntersecting ? anim.play() : anim.pause(), { threshold: 0.1 }).observe(el);
+      });
+    });
+  })();
+</script>
+<script>
+  /* live landing-page prototype: load near view; wheel turns it can't use keep scrolling the page */
+  (() => {
+    const box = document.getElementById('livePhone'); if (!box) return;
+    const frame = box.querySelector('iframe'), scroller = document.getElementById('scroller'); const tip = document.getElementById('tryMe');
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { frame.src = frame.dataset.src; o.disconnect(); } }, { rootMargin: '600px 0px' }).observe(box);
+    addEventListener('message', e => {
+      if (e.source !== frame.contentWindow || !e.data?.folio) return;
+      if (!e.data.touched && !e.data.wheel) return;
+      if (e.data.touched) { tip?.classList.add('gone'); return; }
+      scroller.dispatchEvent(new WheelEvent('wheel', { deltaY: e.data.wheel, bubbles: true, cancelable: true }));
+    });
+  })();
+</script>
+</body>
+</html>

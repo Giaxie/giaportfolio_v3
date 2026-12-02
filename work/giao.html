@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Giao — Gia Xie</title>
+<meta name="description" content="Giao — a tiny photo diary. Take two pictures, make a little collage, remember the day." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wdth,wght@12..36,75..150,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="case.css" />
+<style>
+  :root {
+    --accent: #9C8AFF;
+    --accent-fill: #8B74FF;
+    --accent-soft: #D9D1FF;
+    --on-fill: #140A3D;
+    --selection-bg: #8B74FF;
+  }
+  /* portrait media sits on a light "paper" stage, like the app itself */
+  .frame.stage { aspect-ratio: 16/10; background: #E6E5EB; }
+  .frame.stage > video { object-fit: contain; }
+  @media (max-width: 640px) { .frame.stage { aspect-ratio: 4/5; } }
+  .frame.phone { aspect-ratio: 720/1558; width: min(100%, 340px); margin: 0 auto; }
+  figure.center figcaption { justify-content: center; }
+  /* two-photo idea */
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 24px; }
+  .duo .shot { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 28px 12px 16px; outline: 1px solid var(--l4); outline-offset: -1px; }
+  .duo .shot:nth-child(1) { transform: rotate(-3deg); }
+  .duo .shot:nth-child(2) { transform: rotate(2.5deg); }
+  .duo svg { width: 56px; height: 56px; }
+  .duo .shot span { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; color: var(--l2); }
+  /* how it works steps */
+  .steps { padding: 40px 24px; align-items: center; }
+  .steps .flow { font-size: 13px; gap: 10px; }
+  .steps .flow span:last-of-type { background: var(--accent-fill); color: var(--on-fill); border-color: var(--accent-fill); font-weight: 500; }
+  /* little details stickers */
+  .stickers { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 12px; padding: 40px 24px; }
+  .stickers span { font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; outline: 1px solid var(--l4); color: var(--l1); }
+  .stickers span::first-letter { color: var(--accent); }
+  .stickers span:nth-child(1) { transform: rotate(-4deg); }
+  .stickers span:nth-child(2) { transform: rotate(3deg); }
+  .stickers span:nth-child(3) { transform: rotate(-2deg); background: var(--accent-fill); color: var(--on-fill); outline-color: var(--accent-fill); }
+  .stickers span:nth-child(3)::first-letter { color: var(--on-fill); }
+  .stickers span:nth-child(4) { transform: rotate(4deg); }
+  .stickers span:nth-child(5) { transform: rotate(-3deg); }
+  .stickers span:nth-child(6) { transform: rotate(2deg); }
+  .signoff { font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; color: var(--l3); line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<canvas id="reveal" aria-hidden="true"></canvas>
+
+<header>
+  <div class="bar">
+    <a class="logo hit" href="../index.html"><span data-scramble data-letter="40" data-colors="0">gia</span><span data-scramble data-letter="40" data-colors="0">.xie</span></a>
+    <nav class="top">
+      <a class="hit" href="../index.html#work"><span data-scramble data-colors="0">Work</span></a>
+      <a class="hit" href="../index.html#vibe"><span data-scramble data-colors="0">Vibe Coding</span></a>
+      <a class="hit" href="../index.html#about"><span data-scramble data-colors="0">About</span></a>
+      <a class="hit" href="../assets/docs/resume_gia.pdf" target="_blank" rel="noopener"><span data-scramble data-colors="0">Resume</span></a>
+    </nav>
+    <a class="back hit" href="../index.html#work"><span data-scramble data-colors="0">← All work</span></a>
+  </div>
+</header>
+
+<div class="scroller" id="scroller">
+  <div class="content-wrap">
+
+    <!-- ============ HERO ============ -->
+    <section class="case-top">
+      <a class="backbtn" href="../index.html#work" aria-label="Go back to selected works"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg></a>
+    </section>
+
+    <!-- ============ CASE BODY ============ -->
+    <div class="case">
+      <aside class="rail" aria-label="Sections">
+        <ol>
+          <li><button data-goto="#giao"><span>01</span><span>GIAO!</span></button></li>
+          <li><button data-goto="#idea"><span>02</span><span>The idea</span></button></li>
+          <li><button data-goto="#how"><span>03</span><span>How it works</span></button></li>
+          <li><button data-goto="#real"><span>04</span><span>Real product</span></button></li>
+          <li><button data-goto="#details"><span>05</span><span>Little details</span></button></li>
+          <li><button data-goto="#close"><span>06</span><span>Closing</span></button></li>
+        </ol>
+      </aside>
+
+      <div class="content">
+
+        <!-- 01 GIAO! -->
+        <section class="sec" id="giao">
+          <div class="block hero">
+            <div class="crumb"><span data-scramble data-letter="20" data-colors="0">Case 03</span><b data-scramble data-letter="20" data-colors="0">Giao</b><span data-scramble data-letter="20" data-colors="0">A tiny photo diary</span></div>
+            <h1 class="case-title">
+              <span data-scramble data-letter="30">GIAO! A tiny photo diary</span>
+              <span class="acc" data-scramble data-start="350" data-letter="30">for you + whatever’s happening around you.</span>
+            </h1>
+            <figure class="cover">
+              <div class="frame stage"><span class="chip">Product intro</span>
+                <video src="../assets/work_giao/promo.mp4" poster="../assets/work_giao/promo.jpg" muted loop playsinline autoplay preload="auto"></video></div>
+              <figcaption><b>Fig. 00</b><span>made for fun. built with AI. ✶</span></figcaption>
+            </figure>
+            <div class="facts">
+              <div class="facts-l">
+                <div class="fact"><div class="k">Role</div><div class="v">Designed + built<br />Side project</div></div>
+                <div class="fact"><div class="k">Time</div><div class="v">2026</div></div>
+              </div>
+              <div class="fact"><div class="k">Impacts</div><div class="v">Giao — a tiny photo diary. Take two pictures, make a little collage, remember the day. Made for fun, built with AI.</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 02 THE IDEA -->
+        <section class="sec" id="idea">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">The idea</span></div>
+            <h2 class="h2">Two photos. <span class="acc" data-scramble data-start="250" data-letter="26">One tiny memory.</span></h2>
+            <p class="body">Take a selfie. Capture what you’re seeing. <strong data-scramble data-start="350" data-letter="12">Giao cuts you out</strong> and turns both into a playful collage.</p>
+            <figure>
+              <div class="frame duo stagger">
+                <div class="shot st" style="--i:0">
+                  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="20" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="25" cy="28" r="2" fill="currentColor"/><circle cx="39" cy="28" r="2" fill="currentColor"/><path d="M24 36c3 5 13 5 16 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+                  <span>you</span>
+                </div>
+                <div class="shot st" style="--i:2">
+                  <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="16" width="40" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 36l12-8 8 6 6-4 14 10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="26" r="3" fill="currentColor"/></svg>
+                  <span>your world</span>
+                </div>
+              </div>
+              <figcaption><b>Fig. 01</b><span>you + your world.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 03 HOW IT WORKS -->
+        <section class="sec" id="how">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">How it works</span></div>
+            <figure>
+              <div class="frame diagram steps stagger">
+                <div class="flow st" style="--i:0"><span>You</span><i>→</i><span>Your world</span><i>→</i><span>✂ Cut + paste</span><i>→</i><span>✦ Shuffle</span><i>→</i><span>GIAO!</span></div>
+              </div>
+              <figcaption><b>Fig. 02</b><span>You → Your world → Cut + paste → Shuffle → GIAO!</span></figcaption>
+            </figure>
+            <p class="body"><strong data-scramble data-start="350" data-letter="12">Every Giao is a little different.</strong></p>
+          </div>
+        </section>
+
+        <!-- 04 REAL PRODUCT -->
+        <section class="sec" id="real">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Real product</span></div>
+            <h2 class="h2">okay but does it <span class="acc" data-scramble data-start="250" data-letter="26">actually work?</span></h2>
+            <figure class="center">
+              <div class="frame phone"><span class="chip">Screen recording</span>
+                <video data-src="../assets/work_giao/recording.mp4" poster="../assets/work_giao/recording.jpg" muted loop playsinline></video></div>
+              <figcaption><b>Fig. 03</b><span>Giao screen recording.</span></figcaption>
+            </figure>
+            <p class="body">Yep. I designed it, built it, and <strong data-scramble data-start="350" data-letter="12">shipped a working version.</strong></p>
+          </div>
+        </section>
+
+        <!-- 05 LITTLE DETAILS -->
+        <section class="sec" id="details">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Little details</span></div>
+            <figure>
+              <div class="frame stickers stagger">
+                <span class="st" style="--i:0">✦ automatic person cutout</span>
+                <span class="st" style="--i:1">✦ random doodle stickers</span>
+                <span class="st" style="--i:2">✦ shuffle it!!</span>
+                <span class="st" style="--i:3">✦ daily vibes</span>
+                <span class="st" style="--i:4">✦ save the chaos</span>
+                <span class="st" style="--i:5">✦ your days, collected</span>
+              </div>
+              <figcaption><b>Fig. 04</b><span>Little details.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 06 CLOSING -->
+        <section class="sec" id="close">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Closing</span></div>
+            <h2 class="h2 big"><span data-scramble data-letter="35">take two pics.</span><br /><span data-scramble data-start="150" data-letter="35">make a tiny mess.</span><br /><span class="acc" data-scramble data-start="300" data-letter="35">remember the day.</span></h2>
+            <h2 class="h2 big"><span class="acc" data-scramble data-start="450" data-letter="35">GIAO! ✶</span></h2>
+            <p class="signoff">Designed + built by Gia<br />2026</p>
+          </div>
+        </section>
+      </div>
+      <aside class="ticks" id="ticks" aria-hidden="true"></aside>
+    </div>
+
+    <!-- ============ NEXT ============ -->
+    <section class="more">
+      <div class="more-in">
+        <h2 class="more-h" data-scramble data-letter="30" data-colors="0">More Projects</h2>
+        <div class="more-grid">
+          <a class="more-card" href="entertainment-oxygen.html">
+            <div class="frame" style="aspect-ratio:16/9"><img src="../assets/covers/eo.jpg" alt="Entertainment Oxygen" loading="lazy" /></div>
+            <div class="more-meta"><span>Entertainment Oxygen</span><span>B2B System Design ↗</span></div>
+          </a>
+          <a class="more-card" href="ads-design-system.html">
+            <div class="frame" style="aspect-ratio:16/9"><img src="../assets/covers/ds.jpg" alt="Ads Design System" loading="lazy" /></div>
+            <div class="more-meta"><span>Ads Design System</span><span>TikTok ↗</span></div>
+          </a>
+        </div>
+        <div class="foot"><a href="../index.html#work">← All work</a><span>© 2026 Gia Xie</span><a href="https://www.linkedin.com/in/giaxie888" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="case.js"></script>
+</body>
+</html>

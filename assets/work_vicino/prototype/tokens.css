@@ -1,0 +1,751 @@
+/* ===================================================================
+   Vicino design tokens — TRUTH SOURCE.
+   This is the canonical token set (see /CANONICAL.md). Edit token values here.
+   The per-component handoff pages (components/<Name>/<Name>.html) and the
+   component browser (html-component-preview.html) link this file directly.
+   draft/pulse-app/tokens.css is a generated mirror, not a source;
+   `node scripts/verify.mjs` reports any other tokens.css that drifts from this.
+
+   LAYER MAP (three bands, top to bottom):
+     1. PRIMITIVES  — raw color ramps + structure scales. Theme-invariant:
+                      a future dark theme never rebinds this band. Components
+                      should not consume ramp steps directly for surfaces/text;
+                      reach for the semantic name instead.
+     2. SEMANTIC    — the meaning layer and the ONLY theming surface. A theme
+                      (dark) is defined by rebinding this band alone.
+     3. COMPONENT   — per-component composition tokens (card/button/panel).
+                      They resolve through layer 2, so themes come for free.
+   =================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&family=Newsreader:ital,opsz,wght@0,18..72,400..500;1,18..72,400..500&family=Geist+Mono:wght@500..700&display=swap');
+
+:root {
+  /* =================================================================
+     LAYER 1 · PRIMITIVES — color
+     ================================================================= */
+
+  --ink-900: #141416;
+  --ink-800: #1d1d1f;
+  --ink-700: #2f3135;
+  --ink-600: #44464a;
+
+  --color-primary-cyan: #49e0f5;
+  --color-green: #43ba51;
+  --color-blue: #3987f3;
+  --color-amber: #f19a08;
+  --color-red: #ef4444;
+  --color-purple: #6366f1;
+
+  --pulse-cyan: var(--color-primary-cyan);
+  --pulse-cyan-strong: #16a9bc;
+  --pulse-cyan-dark: #0d7685;
+
+  /* Ramp completion (owner approved 2026-07-14; standards-audit.md §2):
+     300/400/800/900 are OKLab-interpolated within each family — 300/400
+     between the 200↔500 anchors, 800/900 extrapolated past 700. Duties:
+     300/400 = dark-theme text tints and mid fills, 800/900 = dark-theme deep
+     surfaces and deepest emphasis. Light-theme duties are unchanged (50/100
+     soft fills, 200 lines, 500 base, 600/700 text). */
+  --cyan-50: #f0fdff;
+  --cyan-100: #e5fbff;
+  --cyan-200: #b8f3fb;
+  --cyan-300: #7ce8f7;
+  --cyan-400: #65e4f6;
+  --cyan-500: var(--pulse-cyan);
+  --cyan-600: #0ea5b8;
+  --cyan-700: var(--pulse-cyan-dark);
+  --cyan-800: #0a5561;
+  --cyan-900: #073a43;
+
+  /* Success ramp — real green (see the semantic block for its duties).
+     Status base = #43ba51. On white, use 600/700 for text (500 is a fill/dot). */
+  --success-50: #eff9f1;
+  --success-100: #d5f0da;
+  --success-200: #abe2b3;
+  --success-300: #80d088;
+  --success-400: #64c56d;
+  --success-500: var(--color-green);
+  --success-600: #2e9d40;
+  --success-700: #207d32;
+  --success-800: #166628;
+  --success-900: #0d531f;
+
+  /* --green-* is the real green ramp (positive / live / data-up), mirroring the
+     --success-* semantic alias. Honest naming: --green is green, --cyan is cyan —
+     never alias --green to cyan. If you need cyan, use --cyan-*. */
+  --green-50: var(--success-50);
+  --green-100: var(--success-100);
+  --green-200: var(--success-200);
+  --green-300: var(--success-300);
+  --green-400: var(--success-400);
+  --green-500: var(--success-500);
+  --green-600: var(--success-600);
+  --green-700: var(--success-700);
+  --green-800: var(--success-800);
+  --green-900: var(--success-900);
+
+  /* Semantic lightness ramps. Same 6 stops as cyan: 50/100 soft fills, 200
+     borders/lines, 500 the base, 600 text/dot on light, 700 deepest emphasis.
+     Dots are flat solid markers; no glow, halo, ping, pulse, or outward rings. */
+  /* Red is reserved for destructive actions, declining data, and hard
+     failure (a post that cannot ship): delete/remove, negative delta,
+     drop-off, loss, a metric moving down, or --generation-failed. Do not use
+     red for generic risk, urgency, waiting, or routing — those are amber. */
+  --red-50: #fef2f2;
+  --red-100: #fde4e4;
+  --red-200: #f9c9c9;
+  --red-300: #f9938e;
+  --red-400: #f56f6a;
+  --red-500: var(--color-red);
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+  --red-800: #a01515;
+  --red-900: #8a0e0e;
+
+  /* Status base = #f19a08. Amber on white is low-contrast: use 700 for text. */
+  --amber-50: #fef6e7;
+  --amber-100: #fce7be;
+  --amber-200: #f7ce84;
+  --amber-300: #f5b75c;
+  --amber-400: #f3a93e;
+  --amber-500: var(--color-amber);
+  --amber-600: #cc7f06;
+  --amber-700: #a1640b;
+  --amber-800: #82510c;
+  --amber-900: #68400b;
+
+  /* Status base = #3987f3. On white, use 600/700 for text. */
+  --blue-50: #eff5fe;
+  --blue-100: #d7e6fd;
+  --blue-200: #b0cdfa;
+  --blue-300: #7daff8;
+  --blue-400: #5d9bf6;
+  --blue-500: var(--color-blue);
+  --blue-600: #1f6fe0;
+  --blue-700: #1a57b0;
+  --blue-800: #16468e;
+  --blue-900: #123771;
+
+  --indigo-50: #f1f1fe;
+  --indigo-100: #e2e3fc;
+  --indigo-200: #c7c9f8;
+  --indigo-300: #a5a8fa;
+  --indigo-400: #8288f6;
+  --indigo-500: var(--color-purple);
+  --indigo-600: #4f46e5;
+  --indigo-700: #4338ca;
+  --indigo-800: #3a2eb6;
+  --indigo-900: #3324a5;
+
+  /* Single-hue shortcuts (legacy names; prefer the ramp or semantic name). */
+  --blue: var(--info);
+  --indigo: var(--color-purple);
+  --cyan: var(--cyan-600);
+  --green: var(--success);
+  --red: var(--color-red);
+  --orange: var(--color-amber);
+  --yellow: #f5b800;
+  --teal: #14b8a6;
+  --pink: #ec4899;
+
+  /* Platform brand glyph colours — external brand marks, EXEMPT from the Vicino
+     semantic ladder (they are not status/data/severity colours). One canonical
+     value per platform so IG/Pinterest stop rendering two different reds/pinks
+     across pages. Consume via var(--platform-<name>); do not re-hardcode. */
+  --platform-instagram: #d95b7f;
+  --platform-pinterest: #e60023;
+  --platform-youtube: #ff0033;
+  --platform-linkedin: #0a66c2;
+  --platform-facebook: #1877f2;
+  --platform-tiktok: #111827;
+  --platform-x: #0f0f0f;
+
+  /* =================================================================
+     LAYER 1 · PRIMITIVES — structure scales (theme-invariant)
+     ================================================================= */
+
+  /* Radius: TWO sizes (owner 2026-10-14 — the old 4/8/12/16/22/30/40 ladder
+     read as too many levels). Large = containers (panels, cards, drawers,
+     modals, popovers). Small = everything placed inside them (tiles, chips,
+     inputs, cells, inner blocks, media). Pills are full. The old step names
+     stay as aliases so nothing breaks, but they resolve to one of the two. */
+  --radius-large: 16px;
+  --radius-small: 8px;
+  --r-xs: var(--radius-small);
+  --r-sm: var(--radius-small);
+  --r-md: var(--radius-small);
+  --r-lg: var(--radius-large);
+  --r-xl: var(--radius-large);
+  --r-2xl: var(--radius-large);
+  --r-3xl: var(--radius-large);
+  --r-full: 9999px;
+
+  /* Shared control geometry. Use these for buttons, pills, chips, and handoffs. */
+  --control-height-xs: 28px; /* inline row moves: Save / Not now / Show less (brain + campaign 2026-09) */
+  --control-height-sm: 34px;
+  --control-height-md: 38px;
+  --control-height-lg: 44px;
+  --control-pad-x-sm: 16px;
+  --control-pad-x-md: 18px;
+  --control-pad-x-lg: 24px;
+  --control-gap: 7px;
+  --chip-height: 32px;
+  --chip-pad-x: 14px;
+  --chip-pad-x-compact: 12px;
+  --module-pad-x: clamp(28px, 3.6vw, 58px);
+  --module-pad-y: 28px;
+  --inner-card-radius: var(--radius-small);
+  --inner-media-radius: var(--radius-small);
+
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Arial, sans-serif;
+  --font-display: var(--font-sans);
+  /* Numbers stay in Manrope (font-variant-numeric: tabular-nums). The mono
+     face is for KEYS and CODE only — field keys (voice.tone), IDs, snippets —
+     never for body, labels, or figures. Adopted 2026-10-14 from the Brain and
+     Campaign prototypes, which both load Geist Mono for exactly this duty. */
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* The ONE exception to the single-typeface rule: Newsreader is a serif used
+     only for stylized report display titles above 64px (covers, report heroes).
+     Never for body, UI, labels, numbers, or any heading on the H1-H4 ladder.
+     Weight caps at medium (400-500); italic is available and on-brand here. */
+  --font-report: 'Newsreader', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --type-report-display: clamp(64px, 8vw, 96px);
+
+  /* Type scale. --fs-0 is the one step under the body floor: micro labels
+     only (status words inside pills, field keys, eyebrow tags) — never
+     running text. Adopted 2026-10-14 (brain + campaign both run 10px there);
+     9px is not a step. */
+  --fs-0: 10px;
+  --fs-1: 11px;
+  --fs-2: 12px;
+  --fs-3: 13px;
+  --fs-4: 14px;
+  --fs-5: 15px;
+  --fs-6: 17px;
+  --fs-7: 20px;
+  --fs-8: 24px;
+  /* Key data figures (KPI / metric numbers, cadence) use one standard size. */
+  --fs-figure: 32px;
+  --fs-9: 30px;
+  --fs-10: 42px;
+  --fs-11: 58px;
+
+  /* Heading system. Page entrances may use a stylized Manrope display title;
+     module and card headings stay calmer for reading. Hierarchy comes from
+     size, spacing, position, and structure — NOT from heavier weight. */
+  --type-page-display: 64px; /* expressive page entrance / workspace title */
+  --type-h1: 48px; /* primary page / large title */
+  --type-h2: 28px; /* section / sub title */
+  --type-h3: 21px; /* mid title — kept substantial, not a tiny step */
+  --type-h4: 18px; /* card title — kept substantial, not a tiny step */
+  /* Fixed gap between content headings and captions. Display page entrances
+     need a larger gap so the support line reads as its own calm row. */
+  --heading-gap: 8px;
+  --display-heading-gap: 20px;
+
+  --type-display: var(--type-page-display);
+  --type-headline: var(--type-h1);
+  --type-section: var(--type-h2);
+  --type-card-title: var(--type-h4);
+  --type-caption: 13px; /* description / supporting line under a title */
+  --type-body: 15px; /* 2026-10-14: the app, Brain, and Campaign all run 15; the 14 spec was the drift */
+  --type-supporting: 13px;
+  --type-meta: 12.5px;
+  --type-label: 11px;
+  --type-metric: 26px;
+  --type-page-title: var(--type-page-display);
+  --type-module-title: var(--type-h2);
+  --type-ui-title: var(--type-card-title);
+  --type-ui-body: var(--type-body);
+  --type-ui-supporting: var(--type-supporting);
+  --type-ui-meta: var(--type-meta);
+  --type-ui-label: var(--type-label);
+
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 650;
+  --fw-heavy: 700;
+  --fw-black: 760;
+
+  --lh-tight: 1.05;
+  --lh-snug: 1.2;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.62;
+  --tracking-display: 0;
+  --tracking-title: 0;
+  --tracking-ui: 0;
+  --tracking-label: 0.06em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+  --space-11: 72px;
+
+  --layout-rail: 220px;
+  /* Owner decision 2026-07-03: widened 56 -> 64 so the collapsed rail can hold
+     the expand chevron centered inside it, not clinging to the outer edge. */
+  --layout-rail-collapsed: 64px;
+  /* Owner decision 2026-07-01: one content band across the app, unified to
+     campaign's (1240 border-box with 56px side padding = 1128 visible). */
+  --layout-page-max: 1240px;
+  --layout-readable: 720px;
+  --layout-wide-readable: 960px;
+  --layout-pad-desktop: 48px;
+  --layout-pad-compact: 34px;
+  --layout-pad-mobile: 20px;
+  --grid-columns: 12;
+  --grid-gap: 24px;
+  --grid-gap-tight: 16px;
+  --grid-gap-loose: 32px;
+  --section-gap: 76px;
+  --section-gap-mobile: 52px;
+  --bp-mobile: 820px;
+  --bp-tablet: 1180px;
+  --bp-desktop: 1440px;
+  --bp-wide: 1728px;
+
+  /* Motion — roles are pinned in component-contracts.md "Motion contract".
+     Semantic tier names (2026-07-14) are the preferred consumption API; the
+     numeric --dur-* names remain as the raw scale underneath. */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-disclosure: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-1: 0.12s;
+  --dur-2: 0.18s;
+  --dur-3: 0.32s;
+  --dur-disclosure: 0.42s;
+  /* micro = hover tints, press scale, icon nudges (pairs with --ease) */
+  --motion-micro: var(--dur-1);
+  /* control = standard control state change: tab color, toggle (pairs with --ease) */
+  --motion-control: var(--dur-2);
+  /* entrance = reveals, panel/card entrances, settles (pairs with --ease-out) */
+  --motion-entrance: var(--dur-3);
+  /* disclosure = expand/collapse, both directions (pairs with --ease-disclosure) */
+  --motion-disclosure: var(--dur-disclosure);
+
+  /* =================================================================
+     LAYER 2 · SEMANTIC — the theming surface. A dark theme rebinds
+     ONLY tokens in this band (in its own file; verify-tokens treats
+     every declaration in THIS file as canonical light values).
+     ================================================================= */
+
+  /* Core surfaces: neutral command UI with cyan reserved for auxiliary status/highlight. */
+  --bg: #f4f7f7;
+  --canvas: #ffffff;
+  --surface: #f8faf9;
+  --surface-2: #ecf1f0;
+  /* AI surface: a white module that Vicino wrote (an insight, a read). The one
+     sanctioned gradient: soft cyan, green and indigo light spots of uneven
+     size, overlapping off-grid over a barely cyan ground; each faint enough
+     that body text keeps its contrast. */
+  --surface-ai:
+    radial-gradient(70% 95% at 14% 22%, color-mix(in srgb, var(--cyan-500) 13%, transparent), transparent 72%),
+    radial-gradient(28% 40% at 74% 9%, color-mix(in srgb, var(--indigo-300) 14%, transparent), transparent 75%),
+    radial-gradient(18% 26% at 47% 41%, color-mix(in srgb, var(--indigo-200) 15%, transparent), transparent 80%),
+    radial-gradient(62% 80% at 97% 68%, color-mix(in srgb, var(--green-400) 10%, transparent), transparent 72%),
+    radial-gradient(40% 55% at 33% 104%, color-mix(in srgb, var(--cyan-300) 15%, transparent), transparent 74%),
+    radial-gradient(22% 30% at 82% 97%, color-mix(in srgb, var(--indigo-300) 11%, transparent), transparent 80%),
+    color-mix(in srgb, var(--cyan-50) 40%, var(--canvas));
+  --surface-3: #e1e8e6;
+  --border: rgba(29, 29, 31, 0.08);
+  --border-strong: rgba(29, 29, 31, 0.16);
+
+  /* Text hierarchy. Lead with weight + tone, not size, to separate levels.
+     1 primary  → titles, key numbers, primary body
+     2 secondary→ standard body, descriptions
+     3 tertiary → supporting copy, meta, captions
+     4 quaternary→ labels, eyebrows, placeholder, quiet meta
+     5 disabled → disabled / faint, non-actionable text */
+  --text-1: var(--ink-800);
+  --text: var(--text-1);
+  --text-2: var(--ink-600);
+  --text-3: #5f6369;
+  --text-4: #8a8e95;
+  --text-5: #b1b5bb;
+
+  --ink: var(--ink-800);
+  --ink-2: var(--ink-700);
+  --ink-soft: rgba(29, 29, 31, 0.06);
+  --ink-line: rgba(29, 29, 31, 0.12);
+  --white-glass: rgba(255, 255, 255, 0.74);
+
+  --pulse-cyan-soft: #e5fbff;
+  --pulse-cyan-line: rgba(73, 224, 245, 0.42);
+
+  /* Legacy green/lime names remain as aliases until component class names are renamed. */
+  --pulse-lime: var(--pulse-cyan);
+  --pulse-lime-strong: var(--pulse-cyan-strong);
+  --pulse-lime-soft: var(--pulse-cyan-soft);
+  --pulse-lime-line: var(--pulse-cyan-line);
+
+  /* Success — real green for positive states: active/live, approved, completed,
+     published, on-track, delivered. Distinct from cyan ready semantics. */
+  --success: var(--success-600);
+  --success-soft: var(--success-100);
+  --success-line: var(--success-200);
+
+  /* Functional color only. Do not use blue as brand chrome. Status base = #3987f3. */
+  --info: var(--color-blue);
+  --info-soft: rgba(57, 135, 243, 0.11);
+  --info-line: rgba(57, 135, 243, 0.26);
+
+  --brand: var(--pulse-lime);
+  --brand-2: var(--pulse-lime-strong);
+  --brand-soft: var(--pulse-cyan-soft);
+  --navy-deep: var(--ink);
+
+  --amber: var(--amber-500);
+  --amber-soft: var(--amber-100);
+  --amber-line: var(--amber-200);
+
+  --cyan-soft: var(--cyan-100);
+  --green-soft: var(--success-soft);
+  --red-soft: rgba(239, 68, 68, 0.11);
+  --orange-soft: rgba(241, 154, 8, 0.14);
+  --blue-soft: var(--info-soft);
+  --indigo-soft: rgba(99, 102, 241, 0.12);
+
+  --perception: var(--ink);
+  --perception-soft: var(--ink-soft);
+  --creative: var(--pulse-lime);
+  --creative-soft: var(--pulse-lime-soft);
+
+  --severity-watch: var(--amber-200);
+  --severity-watch-ink: var(--amber-700);
+  --severity-watch-soft: var(--amber-50);
+  --severity-watch-line: var(--amber-200);
+  /* Legacy critical aliases resolve to amber/watch; red is data-decline only. */
+  --severity-critical: var(--severity-watch);
+  --severity-critical-soft: var(--severity-watch-soft);
+  --severity-critical-line: var(--severity-watch-line);
+  --severity-warning: var(--amber-600);
+  --severity-warning-soft: rgba(204, 127, 6, 0.14);
+  --severity-warning-line: rgba(204, 127, 6, 0.3);
+  --severity-info: var(--info);
+  --severity-info-soft: var(--info-soft);
+  --severity-info-line: var(--info-line);
+  --severity-positive: var(--success-500);
+  --severity-positive-soft: var(--success-50);
+  --severity-positive-line: var(--success-200);
+
+  /* Status tags:
+     green = positive / active-live / approved
+     blue = suggested action / scheduled
+     amber = risk / negative / on hold
+     cyan = ready (light cyan fill with #0D7685 text)
+     purple = in progress */
+  --status-live: var(--success-500);
+  --status-live-soft: var(--success-50);
+  --status-live-line: var(--success-200);
+  --status-ready: var(--cyan-700);
+  --status-ready-soft: var(--cyan-50);
+  --status-ready-line: var(--cyan-200);
+  --status-success: var(--success-500);
+  --status-success-soft: var(--success-50);
+  --status-success-line: var(--success-200);
+  --status-scheduled: var(--blue-500);
+  --status-scheduled-soft: var(--blue-50);
+  --status-scheduled-line: var(--blue-200);
+  --status-draft: var(--amber-500);
+  --status-draft-soft: var(--amber-50);
+  --status-draft-line: var(--amber-200);
+  --status-rendering: var(--indigo-500);
+  --status-rendering-soft: var(--indigo-50);
+  --status-rendering-line: var(--indigo-200);
+  --status-neutral: var(--text-4);
+  --status-neutral-soft: rgba(29, 29, 31, 0.045);
+  --status-neutral-line: rgba(29, 29, 31, 0.08);
+
+  /* Data status labels classify an insight or row result. They are larger,
+     outlined pills without dots, distinct from process/generation state. */
+  --data-status-risk: var(--amber-500);
+  --data-status-risk-soft: #fffaf2;
+  --data-status-risk-line: #f7dca8;
+  --data-status-action: var(--blue-500);
+  --data-status-action-soft: var(--blue-50);
+  --data-status-action-line: var(--blue-200);
+  --data-status-highlight: var(--success-500);
+  --data-status-highlight-soft: var(--success-50);
+  --data-status-highlight-line: var(--success-200);
+  --data-status-decline: var(--red-500);
+  --data-status-decline-soft: var(--red-50);
+  --data-status-decline-line: var(--red-200);
+
+  /* Data trends. Red appears only when the data itself is declining. */
+  --trend-up: var(--success-500);
+  --trend-up-soft: var(--success-50);
+  --trend-down: var(--red-500);
+  --trend-down-soft: var(--red-50);
+  --trend-stable: var(--blue-500);
+  --trend-stable-soft: var(--blue-50);
+
+  /* Diagram semantics. */
+  --diagram-neutral: var(--pulse-cyan);
+  --diagram-best: var(--success-500);
+  --diagram-worst: var(--amber-500);
+
+  /* Chart series (data-viz, owner decision 2026-07-07; brightened same day —
+     owner wants the airy read, so bright slots lean on the relief rule).
+     Categorical slots are assigned in FIXED order 1→N — never cycled past 6,
+     never re-ranked when a filter removes a series. Validated (CVD ΔE ≥ 12
+     adjacent) against white card surfaces; slots 1/3/6 sit below 3:1 by
+     design, so every chart MUST ship visible value labels / a value legend /
+     the DataTable twin (they all do). Slot 1 is the Vicino data hue;
+     single-series charts use slot 1 only. --chart-1-strong is the deeper step
+     for chart TEXT (word-cloud leads, emphasis captions) — fills stay bright.
+     --chart-muted is the in-family de-emphasis series ("Other" within the
+     same measure) — never an identity hue. Cross-story references (previous
+     period, benchmark, target, market) wear the gray CONTEXT role and a
+     co-equal peer wears the purple COMPARE role — see the comparison-role
+     block below. Red is NOT a series color (reserved for declining data);
+     status colors never double as series. */
+  /* Owner decision 2026-07-07 (3rd round): charts live in the BRIGHT band.
+     Series slots are each ramp's 500 base — fills never go darker than
+     --cyan-600 #0ea5b8 (still vivid); the deep desaturated teals read muddy
+     on large areas and are banned from marks. Slot 1 = the brand cyan base
+     itself for FILLS; thin marks (2px lines, small dots) can't carry #49e0f5
+     on white, so they wear --chart-1-line (cyan-600). --chart-1-strong is for
+     chart TEXT only. --chart-muted is the pale in-family step ("Other") —
+     gray enters charts only as the context ROLE below, never as a series
+     identity (owner decision 2026-07-10, half-reverting the 2026-07-08
+     "no gray in charts" rule). */
+  --chart-1: var(--cyan-500);
+  /* Thin marks (2px lines) — one bright step under the brand base; the old
+     cyan-600 line read muddy (owner). Markers on lines wear the deep
+     --chart-emphasis step. --chart-1-strong serves chart TEXT and sub-4px
+     micro-marks (Combo rug ticks) — never an area fill. */
+  --chart-1-line: #22cfe8;
+  --chart-1-strong: #17909f;
+  /* THE emphasized mark (peak bar, best slot, conversion end, endpoint and
+     vertex dots): the deepest in-family step, one anchor per chart, paired
+     with its pinned chip. Owner rule 2026-07-10: BLACK IN A PLOT NEEDS A
+     STATED REASON — industry convention emphasizes with the series hue's
+     deepest shade, and a black data mark reads as a foreign series. The two
+     reasons that hold today: read-out chrome (chips, tooltips, hero text,
+     rank digits — text/UI voice, not data) and the relationship-neutral
+     dual-scale line (see --chart-2-line). Anchor fills and marker dots had
+     no such reason, so they wear cyan-700 — the one sanctioned mark deeper
+     than the cyan-600 fill ceiling; anchor duty only, never a series
+     identity, never a large-area body fill. */
+  --chart-emphasis: var(--cyan-700);
+  /* Mono-cyan theme (owner decisions 2026-07-08 → 2026-07-10): black in a
+     plot needs a STATED REASON. 07-08 pulled ink from series duty (a black
+     co-equal series was the heaviest fill on the board and read as "the
+     highlighted side"); 07-10 pulled the unjustified black marks too
+     (anchor bars, endpoint/vertex dots → cyan-700; rug micro-ticks →
+     --chart-1-strong). Ink keeps only its reasoned duties: read-out CHROME
+     (pinned chips, tooltips, hero numbers, rank digits) and the
+     relationship-neutral dual-scale line (--chart-2-line).
+     Series identity is all in-family lightness steps: slot 2 is the deep
+     leg (cyan-600 — the family's only dark step, which is what keeps
+     grayscale/CVD separation working), slot 3 the airy light step.
+     Indigo/teal stay the 5-6 escape hatch; warm hues never enter charts. */
+  --chart-2: var(--cyan-600);
+  /* Series 2 at LINE weight (dual-scale pairings) KEEPS INK — a sanctioned
+     black under the "black needs a stated reason" rule: the second measure
+     has different units and makes no relationship claim, but every chart
+     hue now carries one (cyan = subject, purple = peer, gray = context),
+     so the relationship-neutral overlay wears ink at 2px line weight,
+     where it has no area heaviness (the financial-chart convention). */
+  --chart-2-line: var(--ink-900);
+  --chart-3: var(--cyan-300);
+  --chart-4: #22cfe8;
+  --chart-5: var(--indigo-500);
+  --chart-6: var(--teal);
+  --chart-muted: var(--cyan-200);
+  /* Same-measure light/deep duo (mirrored halves, in-family splits): the
+     airier pair — ~2.1:1 grayscale separation, the family's best without
+     ink. Two peer ENTITIES instead wear --chart-1 × --chart-compare (see
+     the comparison roles below). The brand 500 stays the single-series
+     voice. */
+  --chart-pair-light: var(--cyan-300);
+  --chart-pair-deep: var(--cyan-600);
+
+  /* Comparison roles (owner decision 2026-07-10 — M2 "color highlights +
+     neutral colors"; full study: design-system/chart-comparison-study.md).
+     GRAY CONTEXT = the reference that is not a peer: previous period,
+     benchmark, target, account average, market. A role, never an identity
+     slot — at most one gray layer per chart (an emphasis-form muted field
+     counts as one collectively) and the legend names the reference
+     ("Previous period", "Industry average"), never an entity.
+     PURPLE COMPARE = the co-equal peer in a head-to-head. Matched lightness
+     is a hard rule: fills pair --chart-1 × indigo-300 (deutan ΔE 18.7;
+     indigo-200 is banned next to cyan, ΔE 2.9), lines pair --chart-1-line ×
+     indigo-500 (ΔE 51.5). Purple never appears outside peer comparison —
+     mixing levels (indigo-500 fill beside bright cyan) fakes emphasis. */
+  --chart-context: #b1b5bb; /* the DS --text-5 value; the app holds --text-5 darker for text */
+  --chart-context-line: var(--text-4);
+  --chart-compare: var(--indigo-300);
+  --chart-compare-line: var(--indigo-500);
+
+  /* Sequential / ordinal brand-cyan ramp — magnitude (choropleth, value-
+     ramped bars) and ordered stages (funnel). Bright band only: tops out at
+     cyan-600, with the brand base as step 400. Adjacent steps lean on 2px
+     surface gaps + direct labels for separation. */
+  --chart-seq-100: var(--cyan-100);
+  --chart-seq-200: var(--cyan-200);
+  --chart-seq-300: var(--cyan-300);
+  --chart-seq-400: var(--cyan-500);
+  --chart-seq-500: #22cfe8;
+  --chart-seq-600: var(--cyan-600);
+
+  /* Generation status is process state: compact, dot-led, and separate from
+     data classification.
+     queued = neutral gray
+     scheduled = blue
+     in progress / generating / rendering / building = purple
+     ready = light cyan fill with #0D7685 text
+     approved / live / published / completed = green
+     on hold / blocked / needs attention = amber (a person is needed)
+     failed = red (2026-10-14: "failed owns the only red" — campaign r1
+       2026-09-05 and the brain "will not publish" notice agree: red marks
+       the one state that CANNOT SHIP; every other process state stays off red)
+     Campaign content stages map onto this ladder: Briefs = queued, Needs
+     approval = onhold, Generating = building, Review = ready, Scheduled,
+     Published, Held = onhold, Failed = failed. */
+  --generation-queued: var(--status-neutral);
+  --generation-queued-soft: var(--status-neutral-soft);
+  --generation-queued-line: var(--status-neutral-line);
+  --generation-scheduled: var(--blue-500);
+  --generation-scheduled-soft: var(--blue-50);
+  --generation-scheduled-line: var(--blue-200);
+  --generation-building: var(--indigo-500);
+  --generation-building-soft: var(--indigo-50);
+  --generation-building-line: var(--indigo-200);
+  --generation-ready: var(--cyan-700);
+  --generation-ready-soft: var(--cyan-50);
+  --generation-ready-line: var(--cyan-200);
+  --generation-published: var(--success-500);
+  --generation-published-soft: var(--success-50);
+  --generation-published-line: var(--success-200);
+  --generation-onhold: var(--amber-500);
+  --generation-onhold-soft: var(--amber-50);
+  --generation-onhold-line: var(--amber-200);
+  --generation-blocked: var(--amber-500);
+  --generation-blocked-soft: var(--amber-50);
+  --generation-blocked-line: var(--amber-200);
+  --generation-failed: var(--red-500);
+  --generation-failed-soft: var(--red-50);
+  --generation-failed-line: var(--red-200);
+
+  /* Shadow: TWO levels (owner 2026-10-14). Rest = the module panel's lift on
+     the page ground. Overlay = anything floating over content (popover,
+     modal, drawer, dock, notice, toast). Nothing else casts a shadow: cards
+     and tiles inside a panel are flat, hover changes a border, buttons are
+     flat. The old names stay as aliases resolving to one of the two. */
+  --shadow-rest: 0 1px 2px rgba(15, 23, 42, 0.035), 0 4px 10px rgba(15, 23, 42, 0.04);
+  --shadow-overlay: 0 2px 6px rgba(15, 23, 42, 0.05), 0 14px 30px rgba(15, 23, 42, 0.07);
+  --shadow-1: none;
+  --shadow-2: var(--shadow-rest);
+  --shadow-3: var(--shadow-overlay);
+  --shadow-panel: var(--shadow-overlay);
+  --shadow-dock: var(--shadow-overlay);
+
+  /* Owner decision 2026-07-04: the app uses flat SOLID cards, not glass — so
+     these "glass" surfaces are opaque white. (Any card's leftover backdrop-filter
+     is inert behind an opaque fill.) Name kept to avoid a repo-wide rename. */
+  --surface-glass: #ffffff;
+  --surface-glass-strong: #ffffff;
+  --surface-edge: rgba(29, 29, 31, 0.068);
+  --surface-edge-strong: rgba(29, 29, 31, 0.11);
+  --surface-highlight: none;
+  --surface-shadow-rest: var(--shadow-rest);
+  --surface-shadow-hover: var(--shadow-rest);
+
+  /* 2026-10-21: canvas gap + cyan-700 ring (5.3:1 on white, 4.9:1 on --bg);
+     the 42% cyan glow measured 1.23:1 and was an open WARN. */
+  --focus-ring: 0 0 0 2px var(--canvas), 0 0 0 4px var(--cyan-700);
+
+  /* Floating anchored layers — the ONE sanctioned frosted surface. A sticky
+     section bar, a floating row editor, a scene panel pinned over a board:
+     layers that hover over scrolling content and must show what moves under
+     them. Cards, panels, modals, and page grounds stay opaque (2026-07-04);
+     this exemption is for anchored overlays only (brain + campaign 2026-09). */
+  --surface-float: color-mix(in srgb, var(--canvas) 88%, transparent);
+  --float-blur: 14px;
+
+  /* Identity hues — a bounded set for naming THINGS (brain sections, fact
+     kinds, destinations). Like --platform-*, they are exempt from the status
+     ladder: identity only, never state, never a chart series. Each tile pairs
+     the hue at 15% for the fill and 62% toward ink for the glyph. */
+  --identity-1: #0891b2; /* cyan */
+  --identity-2: #7c3aed; /* violet */
+  --identity-3: #4338ca; /* indigo */
+  --identity-4: #be185d; /* pink */
+  --identity-5: #0f766e; /* teal */
+  --identity-6: #0369a1; /* blue */
+  --identity-7: #9a3412; /* terracotta */
+  --identity-8: #4d7c0f; /* lime */
+
+  /* Knowledge confidence — how sure the brain is about a fact / field. A
+     separate layer from status and generation (brain 2026-09, one vocabulary
+     shared by section meters, field pills, notices, tallies):
+     confirmed = a person confirmed it (green)
+     direct    = stated directly by a source (deep cyan)
+     supported = inferred with evidence (cyan)
+     inferred  = a guess (amber)
+     missing   = unknown / no answer yet (gray)
+     running   = brain is working on it (purple, in-progress) */
+  --confidence-confirmed: var(--success-500);
+  --confidence-direct: var(
+    --cyan-700
+  ); /* 2026-10-14: brain-sourced facts stay in the cyan family */
+  --confidence-supported: var(--cyan-500);
+  --confidence-inferred: var(--amber-400);
+  --confidence-missing: var(--text-5);
+  --confidence-running: var(--indigo-500);
+
+  /* =================================================================
+     LAYER 3 · COMPONENT — composition tokens; resolve through layer 2
+     ================================================================= */
+
+  --card-bg: var(--surface-glass);
+  --card-bg-strong: var(--surface-glass-strong);
+  /* 2026-10-21 (owner): a surface that tone already tells apart carries no
+     hairline — a card on the ground, a card inside a panel, a chart card.
+     The border stays in the box model (1px, transparent) so nothing shifts;
+     --surface-edge keeps its other duties (control rings, dashed empties). */
+  --card-border: transparent;
+  --card-radius: var(--radius-large);
+  /* Dense tile cards (section tiles, board cards, list rows) step down one
+     radius so they read as items, not panels (brain + campaign 2026-09). */
+  --card-radius-compact: var(--radius-small);
+  --card-shadow: var(--shadow-rest);
+  --card-shadow-hover: var(--shadow-rest);
+  /* Primary action is the brand cyan with ink text (owner direction
+     2026-10-14: the cyan was not reading as the primary colour). Ink stays
+     the rare anchor (.btn--dark). Hover/active darken the cyan toward ink;
+     ink text keeps ≥6:1 on every step. */
+  --button-primary-bg: var(--cyan-500);
+  --button-primary-bg-hover: color-mix(in srgb, var(--cyan-500) 86%, var(--ink-900));
+  --button-primary-bg-active: color-mix(in srgb, var(--cyan-500) 76%, var(--ink-900));
+  --button-primary-ink: var(--ink-900);
+  --button-dark: var(--ink-900);
+  --button-dark-hover: var(--ink-700);
+  --button-glass: rgba(255, 255, 255, 0.76);
+  --button-shadow-rest: none;
+  --button-shadow-hover: none;
+  --button-shadow-danger-hover: none;
+
+  /* Module panel — the white layer every module sits on. Inside a panel,
+     components consume the nested skin (Panel.css rebinds --card-* so cards
+     go flat on --surface); white never sits on white. */
+  --panel-module-bg: var(--canvas);
+  --panel-module-pad: 24px;
+  --panel-nested-bg: var(--surface);
+  --panel-bg: transparent;
+  --panel-border-color: transparent;
+  --panel-shadow: none;
+  --panel-radius: 0;
+  --panel-pad: 0;
+}

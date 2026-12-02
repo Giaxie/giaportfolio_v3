@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrade Landing Pages</title>
+<link rel="stylesheet" href="ds.css">
+<style>
+/* ---------- 文档外壳（与 identity-verification.html 一致） ---------- */
+body{background:#ECECEE}
+.wrap{padding:40px 48px 120px}
+.wrap>h1{font-size:30px;font-weight:800}
+.wrap>.sub{color:var(--text-3);margin-top:8px;max-width:900px}
+.flow-h{font-size:20px;font-weight:800;margin:44px 0 6px;display:flex;align-items:baseline;gap:10px}
+.flow-h em{font-style:normal;font-weight:400;color:var(--text-3);font-size:14px}
+.flow{display:flex;gap:28px;align-items:flex-start;overflow-x:auto;padding:16px 4px 8px}
+.shot{flex:none;width:393px}
+.note{margin-top:14px;font-size:13px;color:var(--text-2);line-height:19px}
+.note>b{display:flex;gap:8px;align-items:center;font-size:14px;color:#000;margin-bottom:4px}
+.note>b i{font-style:normal;background:#000;color:#fff;border-radius:4px;font-size:11px;padding:1px 6px}
+.note ul{padding-left:16px}
+
+/* ---------- 屏幕：首屏（固定 852 + 吸底按钮）/ 长图 ---------- */
+.phone{display:flex;flex-direction:column}
+.phone.vp{height:852px}
+.phone .body{flex:1;overflow:hidden;position:relative;background:var(--fill-1)}
+.lp-foot{padding:12px 16px 0;position:relative;z-index:2;background:#fff;box-shadow:0 -.5px 0 var(--line)}
+.lp-foot .t-small{text-align:center;margin-bottom:10px}
+.lp-foot .btn{font-size:17px;text-decoration:none}
+
+/* ---------- Landing 视觉语言 ---------- */
+:root{--lp-yellow:#FBEB35;--lp-cream:#FFFAE8}
+.lp-display{font-weight:900;letter-spacing:-.045em;line-height:1.02}
+
+/* 头图 · 红色火焰加号（方案 1、2） */
+.hr-red{position:relative;padding:0 16px 56px;overflow:hidden;background:var(--primary);color:#fff}
+.hr-red .flame{position:absolute;right:-42px;top:24px;width:206px;height:295px}
+.hr-red>*:not(.flame){position:relative;z-index:1}
+.hr-red .lock{font-size:16px;font-weight:800;letter-spacing:-.01em}
+.hr-red h2{font-size:38px;margin-top:10px;width:240px}
+.hr-red p{font-size:15px;line-height:21px;color:rgba(255,255,255,.88);margin-top:14px;width:250px}
+.hr-red p.sub2{font-size:16px;line-height:22px;font-weight:600;color:#fff;width:auto;max-width:330px}
+
+/* 头图 · 灰色 + 3D 人物（方案 3） */
+.hr-gray{position:relative;padding:0 16px 52px;overflow:hidden;color:#fff;background:linear-gradient(180deg,#565C67 0%,#4C525B 60%,#454A53 100%)}
+.hr-gray:before{content:"";position:absolute;right:-70px;top:30px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hr-gray .man{position:absolute;right:-8px;bottom:22px;width:180px}
+.hr-gray>*:not(.man){position:relative;z-index:1}
+.hr-gray h2{font-size:34px;margin-top:6px}
+.hr-gray .st{font-size:15px;line-height:20px;font-weight:600;margin-top:8px;width:196px}
+.hr-gray .in{font-size:13px;line-height:18px;color:rgba(255,255,255,.7);margin-top:10px;width:176px}
+
+/* 白卡 */
+.cc{background:#fff;border-radius:16px;margin:0 12px 12px;padding:18px 16px}
+.cc.first{margin-top:-28px;position:relative;z-index:2}
+.cc h3{font-size:18px;line-height:24px;font-weight:700}
+.cc .ds{font-size:14px;line-height:20px;color:var(--text-2);margin-top:6px}
+
+/* 方案 1 · 对比卡 */
+.cmp h3{text-align:center;font-weight:800;letter-spacing:-.02em}
+.big{display:flex;align-items:center;justify-content:center;gap:18px;margin:16px 0 18px}
+.big .n{font-size:64px;line-height:56px;font-weight:900;letter-spacing:-.04em;text-align:center}
+.big .n small{display:block;font-size:12px;line-height:16px;font-weight:600;letter-spacing:0;margin-top:6px}
+.big .n.b{color:#C4C4C4}.big .n.b small{color:var(--text-3)}
+.big .n.a{color:var(--primary)}.big .n.a small{color:#000}
+.big .arr{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-20px}
+.big .arr span{background:var(--lp-yellow);border-radius:999px;font-size:12px;font-weight:800;padding:2px 9px}
+.cols{display:flex;gap:8px}
+.colb{flex:1;border-radius:14px;padding:14px 12px}
+.colb.b{background:var(--fill-2);flex:.86}
+.colb.a{background:var(--lp-cream);box-shadow:inset 0 0 0 1.5px var(--lp-yellow)}
+.colb h4{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.colb.b h4{color:var(--text-3)}
+.colb ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.colb li{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:18px}
+.colb.b li{color:var(--text-3)}
+.colb.a li{font-weight:600}
+.mi{width:20px;height:20px;border-radius:50%;border:1.5px solid #C4C4C4;color:#C4C4C4;display:flex;align-items:center;justify-content:center;flex:none}
+.mi svg{width:11px;height:11px;stroke-width:2.6}
+.ychk{width:20px;height:20px;border-radius:6px;background:var(--lp-yellow);color:#000;display:flex;align-items:center;justify-content:center;flex:none}
+.ychk svg{width:13px;height:13px;stroke-width:2.6}
+.new{display:inline-block;font-size:9px;line-height:13px;font-weight:800;color:#fff;background:var(--primary);border-radius:3px;padding:0 4px;margin-left:4px;vertical-align:1px;letter-spacing:.04em}
+
+/* 方案 1B · 黑金头图：只换头图背景，内容白卡与方案 1 完全一致 */
+.hr-red.hr-bk{background:#0B0B0B}
+
+/* ============ 方案 4 · 按账户类型分流 ============ */
+/* 头图：沿用原型的红色火焰，底部渐隐进浅灰内容区 */
+.v4 .hr-red{padding-bottom:92px;background:linear-gradient(180deg,var(--primary) 0%,var(--primary) 58%,#FF6F8B 80%,var(--fill-2) 100%)}
+.v4 .hr-red h2{margin-top:4px}
+.v4 .hr-red p.sub2{margin-top:10px;max-width:300px}
+.v4 .sub-h{border-top:0;padding-top:0;margin-top:24px;font-size:17px;line-height:22px}
+/* 只显示当前账户类型对应的内容 */
+.v4:not(.biz) [data-for="biz"],.v4.biz [data-for="ind"]{display:none!important}
+
+/* 1 · 账户类型选择卡 */
+.scr.v4{background:linear-gradient(180deg,rgba(245,245,245,0) 190px,#F5F5F5 440px),linear-gradient(90deg,#F9E8EC,#FDDBE2)}
+.v4 .sb{background:none!important}
+.v4 .body{background:none}
+.hr4{position:relative;padding:0 24px 22px}
+.hr4>*{position:relative}
+.hr4 .art{position:absolute;right:0;top:8px;width:172.4px;height:150.6px;pointer-events:none}
+.hr4 .nav{margin:0 -12px}
+.hr4 h2{font-size:38px;line-height:42px;font-weight:800;letter-spacing:-.035em;margin-top:14px}
+.hr4 h2 em{font-style:normal;color:var(--primary)}
+.hr4 p{font-size:16px;line-height:22px;color:var(--text-2);margin-top:12px}
+.v4 .cc,.v4 .cc.first{background:#fff;border-radius:20px;margin:0 12px 16px;padding:22px 20px 24px}
+.v4 .cc h3{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.015em}
+.v4 .cc .ds{font-size:15px;line-height:21px;color:var(--text-3);margin-top:4px}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.acc .opt{position:relative;height:119px;border-radius:20px;padding:16px 14px;background:#F5F5F5;box-shadow:inset 0 0 0 1.5px transparent;overflow:hidden;cursor:pointer;transition:box-shadow .2s,background .2s}
+.acc .opt img{position:absolute;display:block;right:0;bottom:0}
+.acc .opt .m-on,.acc .opt.on .m-off{display:none}.acc .opt.on .m-on{display:block;right:2px;bottom:2px}
+.acc .opt b{display:block;position:relative;z-index:1;font-size:17px;line-height:22px;font-weight:600}
+.acc .opt small{display:block;position:relative;z-index:1;font-size:13px;line-height:18px;color:var(--text-3);margin-top:2px;white-space:nowrap}
+.acc [data-acc="ind"] img{width:128px;height:128px}
+.acc [data-acc="biz"] img{width:82.3px;height:86.6px}
+.acc .opt img{right:2px!important;bottom:2px!important}
+.acc [data-acc="ind"] img{right:-10px!important;bottom:-18px!important}.acc .opt .m-off{filter:grayscale(1) brightness(1.32) contrast(.5);opacity:.85}
+.acc .opt.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--primary)}
+.pn{position:relative;margin-top:16px;background:#F5F5F5;border-radius:20px;padding:13px 20px 0}
+.pn:before{content:"";position:absolute;top:-6px;left:calc(25% - 10px);width:14px;height:14px;border-radius:3px;background:#F5F5F5;transform:rotate(45deg);transition:left .28s cubic-bezier(.3,.9,.3,1)}
+.v4.biz .pn:before{left:calc(75% - 4px)}
+.pn .lb{font-size:13px;line-height:18px;font-weight:600;color:var(--text-3)}
+.pn ul{list-style:none;margin:1px 0 0;padding:0}
+.pn li{display:flex;align-items:center;gap:10px;font-size:15px;line-height:20px;margin-top:12px}
+.pn li svg{width:16px;height:16px;stroke-width:2.4;color:var(--teal);flex:none}
+.pn .vw{display:flex;align-items:center;justify-content:space-between;height:58px;margin-top:19px;border-top:.5px solid #DEDEE0}
+.pn .vw b{display:flex;align-items:center;gap:6px;font-size:15px;line-height:20px;font-weight:600}
+.pn .vw b svg{width:18px;height:18px;stroke-width:1.8}
+/* Best for v2：粉色底 + 3 列图标，压缩高度 */
+.v4 .pn{background:linear-gradient(180deg,#FFEEF2 0%,#FFF6F8 100%);padding:14px 14px 12px}
+.v4 .pn:before{background:#FFEEF2}
+.v4 .pn>.lb{color:#C2264A;padding-left:2px}
+.bf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.bf>div{display:flex;flex-direction:column;align-items:center;text-align:center}
+.bf .bi{width:36px;height:36px;border-radius:12px;background:#fff;color:var(--primary);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(254,44,85,.12)}
+.bf .bi svg{width:22px;height:22px;fill:currentColor}
+.bf b{font-size:13px;line-height:17px;font-weight:500;color:#E0204A;margin-top:7px;max-width:90px;min-height:34px}
+.v4 .pn .vw{height:40px;margin-top:14px;border-top:0;background:#fff;border-radius:12px;padding:0 12px}
+.v4 .pn .vw .lb{color:var(--text-3)}
+.ba{margin-top:18px}
+.ba h4{font-size:13px;line-height:18px;font-weight:700;text-align:center}
+.ba .rw{display:grid;grid-template-columns:128px 70px 122px;margin-top:16px;text-align:center}
+.ba .n i{display:block;font-style:normal;font-size:62px;line-height:60px;font-weight:900;letter-spacing:-.02em;color:#C4C4C4}
+.ba .n.a i{color:var(--primary)}
+.ba .n small{display:block;font-size:13px;line-height:18px;font-weight:600;color:var(--text-3);margin:6px -12px 0;white-space:nowrap}
+.ba .n.a small{color:#000}
+.ba .md{display:flex;flex-direction:column;align-items:center;padding-top:3px}
+.ba .md span{height:20px;padding:0 10px;border-radius:999px;background:#FFF337;font-size:12px;line-height:20px;font-weight:800}
+.ba .md svg{width:24px;height:24px;margin-top:9px;color:#000;stroke-width:2}
+.g6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:23px 8px;margin-top:25px;padding-top:25px;border-top:.5px solid var(--line)}
+.g6>div{display:flex;flex-direction:column;align-items:center;text-align:center}
+.g6 .ic{width:56px;height:56px;border-radius:18px;background:#F5F5F5;display:flex;align-items:center;justify-content:center;color:#B9B9BC}
+.g6 .ic svg{width:26px;height:26px;fill:currentColor}
+.g6 b{font-size:14px;line-height:18px;font-weight:500;margin-top:10px}
+.ft2{background:#F5F5F5;border-radius:20px;overflow:hidden;margin-top:16px}
+.ft2+.ft2{margin-top:12px}
+.ft2 .il{height:122px;position:relative;overflow:hidden;background:#E4E4E4}
+.ft2 .il.inq{background:#E4E4E4 url(assets/ill/ul-inquiry.png) center/202px 123px no-repeat}
+.ft2 .ph{position:absolute;left:50%;top:0;width:217px;height:110px;margin-left:-110px;border-radius:0 0 22px 22px;background:linear-gradient(180deg,#8B8C94 0%,#6B6C72 45%,#49494D 100%)}
+.ft2 .chip{position:absolute;left:11px;top:14px;height:22px;padding:0 8px 0 4px;background:#fff;border-radius:6px;display:flex;align-items:center;gap:5px;font-size:9.5px;line-height:1;font-weight:600;color:#000}
+.ft2 .chip i{width:15px;height:15px;border-radius:4px;background:#FFE6D2;display:flex;align-items:center;justify-content:center}
+.ft2 .chip i svg{width:11px;height:11px;fill:#FF8A1F}
+.ft2 .l1,.ft2 .l2{position:absolute;left:11px;height:10px;border-radius:2px;background:rgba(255,255,255,.18)}
+.ft2 .l1{top:48px;width:63px}.ft2 .l2{top:71px;width:135px}
+.ft2 .sd{position:absolute;right:11px;top:10px;display:flex;flex-direction:column;gap:13px}
+.ft2 .sd svg{width:25px;height:25px;fill:rgba(255,255,255,.38)}
+.ft2 .tx{padding:16px 20px 20px}
+.ft2 .tx b{display:block;font-size:17px;line-height:22px;font-weight:600}
+.ft2 .tx span{display:block;font-size:14px;line-height:20px;color:var(--text-2);margin-top:4px}
+.v4 .more{margin-top:44px;height:46px;font-size:16px}
+.v4.biz .more{margin-top:24px}
+.v4 .say{margin-left:-20px;margin-right:-20px}
+.v4 .say .l1 .tr{margin-left:20px}
+.v4 .lp-foot{box-shadow:0 -.5px 0 var(--line)}
+/* ---------- Option 4 · 可交互原型 ---------- */
+.lvwrap{gap:40px}
+.lvtips{width:300px;margin-top:0;padding-top:4px}.lvtips li{margin-top:6px}
+.scr.live{background:#F5F5F5;user-select:none;-webkit-user-select:none}
+.live img{-webkit-user-drag:none}
+.live .sb{position:relative;z-index:4;background:linear-gradient(90deg,#F9E8EC,#FDDBE2)!important}
+.live .sb:before{content:"";position:absolute;inset:0;background:#fff;opacity:var(--t,0);z-index:-1}
+.live .body{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;cursor:grab;background:linear-gradient(180deg,rgba(245,245,245,0) 136px,#F5F5F5 386px),linear-gradient(90deg,#F9E8EC,#FDDBE2);background-attachment:local}
+.live .body::-webkit-scrollbar{display:none}
+.live.drag .body{cursor:grabbing}
+.lvbar{position:absolute;left:0;right:0;top:54px;height:44px;z-index:4;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;box-shadow:0 .5px 0 var(--line);opacity:var(--t,0);transform:translateY(calc((1 - var(--t,0)) * -6px));pointer-events:none}
+.lvbar b{font-size:17px;font-weight:600}
+.live.scrolled .lvbar{pointer-events:auto}
+.live .acc .opt{transition:box-shadow .25s,background .25s,transform .18s cubic-bezier(.3,.9,.3,1)}
+.live .acc .opt:active{transform:scale(.97)}
+.live .acc .opt .m-on,.live .acc .opt .m-off{display:block!important;transition:opacity .28s,transform .42s cubic-bezier(.3,1.5,.5,1)}
+.live .acc .opt .m-on{right:2px;bottom:2px;opacity:0;transform:scale(.82) rotate(-4deg);transform-origin:80% 90%}
+.live .acc .opt.on .m-on{opacity:1;transform:none;animation:lvPop .62s cubic-bezier(.3,.7,.4,1) both}
+@keyframes lvPop{0%{transform:scale(.55) translateY(14px) rotate(-6deg)}45%{transform:scale(1.14) translateY(-8px) rotate(3deg)}68%{transform:scale(.94) translateY(2px) rotate(-1deg)}84%{transform:scale(1.03) translateY(-1px)}100%{transform:none}}
+.live .acc .opt.on .m-off{opacity:0}
+.live .pn:before{transition:left .34s cubic-bezier(.3,1.2,.4,1)}
+@keyframes lvIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes lvFade{from{opacity:0}to{opacity:1}}
+.live .body [data-for]{animation:lvIn .32s cubic-bezier(.2,.8,.3,1) both}
+.live .lp-foot [data-for]{animation:lvFade .25s both}
+.live details[open] p{animation:lvIn .25s both}
+.live .btn:active{transform:scale(.98)}.live .btn{transition:transform .15s}
+@media (prefers-reduced-motion:reduce){.live *{animation:none!important;transition:none!important}}
+/* 触控光标：白色圆 + 半透明中心 */
+.live,.live *{cursor:none!important}
+.tcur{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;pointer-events:none;z-index:9999;
+  background:rgba(255,255,255,.38);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.18);
+  backdrop-filter:blur(1px);opacity:0;transition:opacity .15s,width .15s,height .15s,margin .15s,background .15s}
+.tcur.on{opacity:1}
+.tcur.down{width:28px;height:28px;margin:-14px 0 0 -14px;background:rgba(255,255,255,.6)}
+.uk{display:flex;align-items:center;justify-content:space-between;margin-top:14px;background:#F7F7F8;border-radius:14px;padding:12px 24px}
+.uk .n{display:flex;align-items:center;gap:10px}
+.uk .n i{font-style:normal;font-size:44px;line-height:44px;font-weight:900;letter-spacing:-.04em}
+.uk .n small{font-size:12px;line-height:15px;font-weight:600}
+.uk .n.b i{color:#C4C4C4}.uk .n.b small{color:var(--text-3)}
+.uk .n.a i{color:var(--primary)}.uk .n.a small{color:#000}
+.uk .ar{display:flex;flex-direction:column;align-items:center;gap:2px}
+.uk .ar span{background:var(--lp-yellow);border-radius:999px;font-size:12px;line-height:16px;font-weight:800;padding:1px 8px}
+.uk .ar svg{width:22px;height:22px;color:#000}
+.sg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.sg>div{display:flex;flex-direction:column;align-items:center;gap:8px;background:#F8F8F8;border-radius:16px;padding:14px 4px 12px}
+.sg .art{width:40px;height:40px}
+.sg b{font-size:14px;line-height:18px;font-weight:600}
+.bl{margin-top:14px}
+.bl .r{display:flex;align-items:center;gap:14px;min-height:94px;box-sizing:border-box;background:#F8F8F8;border-radius:16px;padding:16px 14px 16px 16px}
+.bl .r+.r{margin-top:8px}
+.bl .tx{flex:1;min-width:0}
+.bl .hd{display:flex;align-items:baseline;gap:8px}
+.bl .no{font-size:15px;line-height:20px;font-weight:600;color:#BDBDBD;font-variant-numeric:tabular-nums}
+.bl b{font-size:16px;line-height:20px;font-weight:600;color:#000}
+.bl p{font-size:13px;line-height:18px;color:var(--text-2);margin:6px 0 0}
+.bl .art{width:52px;height:52px;flex:none}
+.sub-h{font-size:15px;line-height:20px;font-weight:700;margin-top:22px;padding-top:18px;border-top:.5px solid var(--line)}
+/* 个人：3 → 5 */
+.vs{display:flex;align-items:center;justify-content:space-around;margin-top:12px;background:var(--fill-2);border-radius:14px;padding:16px 8px 14px}
+.vs .n{font-size:56px;line-height:52px;font-weight:900;letter-spacing:-.04em;text-align:center}
+.vs .n small{display:block;font-size:12px;line-height:16px;font-weight:600;letter-spacing:0;margin-top:6px}
+.vs .n.b{color:#C4C4C4}.vs .n.b small{color:var(--text-3)}
+.vs .n.a{color:var(--primary)}.vs .n.a small{color:#000}
+.vs .arr{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:-20px}
+.vs .arr span{background:var(--lp-yellow);border-radius:999px;font-size:12px;font-weight:800;padding:2px 9px}
+/* 企业：Why upgrade? · 浅粉底大卡 + 白色子卡（参照 Campaign center 卡片） */
+.why{background:#FDF0F2;border-radius:20px;padding:16px 10px 10px;margin-top:12px}
+.why .q{font-size:16px;line-height:22px;color:#000;padding:0 6px}
+.why .it{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:16px;padding:14px;margin-top:8px}
+.why .q+.it{margin-top:14px}
+.why .it .ic{width:44px;height:44px;border-radius:10px;background:#FCE1E7;color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none}
+.why .it .ic svg{width:22px;height:22px;fill:currentColor}
+.why .it b{display:block;font-size:15px;line-height:20px;font-weight:600}
+.why .it span{display:block;font-size:14px;line-height:19px;color:var(--text-2);margin-top:2px}
+
+/* 方案 2 · 介绍 / 权益列表 / 认证材料 / FAQ */
+.ft{display:flex;gap:12px;align-items:flex-start;margin-top:16px}
+.ft{align-items:center;gap:14px}
+.ft .ti3{width:64px;height:64px;border-radius:14px;flex:none;object-fit:cover;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04)}
+.ft b{display:block;font-size:15px;font-weight:600}
+.ft span{font-size:13px;line-height:18px;color:var(--text-3)}
+/* What You Can Unlock · 3 列 × 2 行宫格：图标在上、文字在下 */
+.ug{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px;margin-top:18px}
+.ug .gi{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;font-size:13px;line-height:17px;font-weight:600}
+.ug .gi .ti{width:48px;height:48px;border-radius:14px;background:var(--primary-tint);color:var(--primary);display:flex;align-items:center;justify-content:center}
+/* Why 卡底部 · 查看全部能力入口 */
+.va{display:flex;align-items:center;justify-content:center;gap:2px;width:100%;height:44px;margin:16px 0 -6px;padding:0;background:none;border:0;border-top:.5px solid var(--line);font:inherit;font-size:14px;font-weight:600;color:var(--text-2);cursor:pointer}
+.va svg{color:var(--text-3)}
+/* 半屏弹层 · 全部能力（3 × 2 宫格） */
+.phone{position:relative}
+.sheet-wrap{position:absolute;inset:0;z-index:20;display:none}
+.phone.show-all .sheet-wrap{display:block}
+.sheet-wrap .mask{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:16px 16px 0 0;padding:8px 16px 34px}
+.sheet .grab{width:36px;height:5px;border-radius:3px;background:#D9D9D9;margin:0 auto 4px}
+.sheet .hd{display:flex;align-items:center;height:44px}
+.sheet .hd h3{font-size:17px;font-weight:700;flex:1;text-align:center;padding-left:24px}
+.sheet .hd svg{cursor:pointer}
+.sheet .ds{font-size:14px;line-height:20px;color:var(--text-3);text-align:center;margin-top:2px}
+.sheet .ug{margin:22px 0 26px}
+/* 升级案例 · 用户类型 Tab（静态展示） */
+.seg{display:flex;background:var(--fill-2);border-radius:10px;padding:3px;margin-top:14px}
+.seg span{flex:1;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:14px;font-weight:600;color:var(--text-3);cursor:pointer}
+.seg span.on{background:#fff;color:#000;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cases{display:none;margin-top:4px}
+.cases.on{display:block}
+.case{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:.5px solid var(--line)}
+.case:last-child{border-bottom:0;padding-bottom:4px}
+.case .av{width:40px;height:40px}
+.case .who{flex:1;min-width:0}
+.case .who b{display:block;font-size:15px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.case .who span{display:block;font-size:12px;line-height:16px;color:var(--text-3);margin-top:1px}
+.case .kpi{text-align:right;flex:none}
+.case .kpi .num{font-size:22px;line-height:26px;font-weight:900;letter-spacing:-.02em;color:var(--primary)}
+.case .kpi .lbl{font-family:inherit;letter-spacing:0;font-size:12px;line-height:16px;color:var(--text-2)}
+.say{margin:16px -16px 0;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.say .ln{overflow:hidden}
+.say .tr{display:flex;width:max-content;animation:mq 46s linear infinite}
+.say .l2 .tr{animation-duration:54s;animation-delay:-20s}
+.say .l1 .tr{margin-left:16px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.say .tr{animation:none}.say .l2 .tr{margin-left:-90px}}
+.say .q{display:flex;align-items:center;gap:12px;margin-right:10px;border-radius:999px;padding:8px 22px 8px 8px;background:#F5F5F5}
+.say .q .av{width:44px;height:44px}
+.say .q p{margin:0;font-size:14px;line-height:19px;font-weight:500;color:#000;max-width:220px}
+.case-fn{font-size:11px;line-height:14px;color:var(--text-4);margin-top:10px}
+.ul2{margin-top:6px}
+.ul2 .row{display:flex;align-items:center;gap:12px;height:52px;border-bottom:.5px solid var(--line);font-size:15px}
+.ul2 .row:last-child{border-bottom:0}
+.ul2 .row .ti{width:32px;height:32px;border-radius:50%;background:var(--fill-1);display:flex;align-items:center;justify-content:center;flex:none}
+.ul2 .row .ok{margin-left:auto;color:var(--success-text)}
+.mats{display:flex;gap:10px;margin-top:14px}
+.mat{flex:1;border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;font-size:14px;font-weight:600}
+.mat img{width:72px;height:72px;object-fit:contain;display:block;margin:0 auto 6px}
+.rv{display:flex;gap:8px;align-items:flex-start;background:var(--fill-2);border-radius:8px;padding:10px 12px;margin-top:12px;font-size:13px;line-height:18px;color:var(--text-2)}
+details{border-bottom:.5px solid var(--line)}
+details:last-child{border-bottom:0}
+summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:52px;font-size:15px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary svg{margin-left:auto;color:var(--text-3);transition:transform .2s}
+details[open] summary svg{transform:rotate(180deg)}
+details p{font-size:14px;line-height:20px;color:var(--text-2);padding:0 28px 14px 0;margin-top:-4px}
+
+/* 方案 3 · 笼统的“更多功能” */
+.vg{display:flex;gap:8px;margin-top:16px}
+.vg div{flex:1;background:var(--fill-2);border-radius:12px;padding:16px 6px;text-align:center;font-size:13px;font-weight:600}
+.vg svg{display:block;margin:0 auto 8px;color:var(--text-2)}
+
+/* 方案 2B */
+.kbc{overflow:hidden}
+.kbc:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--primary),rgba(254,44,85,.15))}
+.kt{display:flex;align-items:center;gap:12px;font-size:16px;line-height:22px;font-weight:700;white-space:nowrap}
+.kt:before,.kt:after{content:"";flex:1;height:1px}
+.kt:before{background:linear-gradient(90deg,rgba(0,0,0,0),var(--line))}
+.kt:after{background:linear-gradient(90deg,var(--line),rgba(0,0,0,0))}
+.kt em{font-style:normal;color:var(--primary)}
+.bnf2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.bnf{position:relative;overflow:hidden;background:#F5F5F7;border-radius:12px;padding:14px 14px 18px;min-height:128px}
+.bnf b{position:relative;display:block;font-size:16px;line-height:21px;font-weight:700;letter-spacing:-.01em}
+.bnf span{position:relative;display:block;font-size:13px;line-height:18px;color:var(--text-2);margin-top:6px}
+.bnf .dc{position:absolute;right:-14px;bottom:-14px;width:72px;height:72px;fill:none;stroke:#DCDCE0;stroke-width:4}
+.bnf .dc .r{stroke:rgba(254,44,85,.16)}
+.pv4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:20px}
+.pv{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;line-height:15px;font-weight:500;text-align:center;color:#000}
+.pic{position:relative;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.pic .sh{position:absolute;left:4px;top:2px;width:26px;height:26px;border-radius:9px;background:#E6E6E9}
+.pic svg{position:relative;width:36px;height:36px;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pic .k{stroke:#161823}.pic .r{stroke:var(--primary)}.pic .rf{fill:var(--primary);stroke:none}
+
+/* 模块探索 */
+.xsec{margin-top:72px;padding-top:40px;border-top:1px solid var(--line)}
+.xh{font-size:26px;line-height:32px;font-weight:800}
+.xfl{align-items:flex-start}
+.xsl{background:#F5F5F5;border-radius:28px;padding:16px 0 4px}
+.xsl .cc{margin:0 16px 12px;position:relative}
+.xsl .kbc{margin:0 16px 12px}
+.xsl.v4 .cc{margin:0 16px 12px}
+.xnote>b{flex-wrap:nowrap}
+.xv{margin-left:auto;flex:none;white-space:nowrap;font-size:11px;line-height:18px;font-weight:600;padding:0 8px;border-radius:999px;background:var(--fill-1);color:var(--text-3)}
+.xv.use{background:#E6F7F0;color:#0A8F62}
+.xpc h5{font-size:12px;line-height:16px;font-weight:700;margin-top:10px}
+.xpc h5.p{color:#0A8F62}.xpc h5.c{color:var(--primary)}
+.xpc ul{margin-top:2px}
+.xtb{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px;line-height:18px}
+.xtb th{text-align:left;font-weight:500;color:var(--text-2);padding:11px 0;width:38%}
+.xtb td{text-align:center;padding:11px 4px}
+.xtb tbody tr{border-top:.5px solid var(--line)}
+.xtb thead td{font-weight:700;font-size:14px;padding-bottom:10px}
+.xtb thead td small{display:block;font-size:11px;font-weight:500;color:var(--text-3)}
+.xtb td.b{color:var(--text-3)}
+.xtb td.a{background:var(--lp-cream);font-weight:600}
+.xtb thead td.a{border-radius:10px 10px 0 0}
+.xtb tbody tr:last-child td.a{border-radius:0 0 10px 10px}
+.xtb .mi,.xtb .ychk{margin:0 auto}
+.xone{font-size:14px;line-height:20px;color:var(--text-2);text-align:center;margin:18px 8px 4px}
+.xcar{display:flex;gap:10px;margin:16px -16px 0;padding:0 16px;overflow:hidden}
+.xcr{flex:none;width:150px;background:#F5F5F5;border-radius:16px;padding:14px}
+.xcr .ic{width:40px;height:40px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;color:#000}
+.xcr .ic svg{width:22px;height:22px;fill:currentColor}
+.xcr b{display:block;font-size:15px;line-height:20px;font-weight:700;margin-top:12px}
+.xcr span:not(.ic){display:block;font-size:13px;line-height:18px;color:var(--text-3);margin-top:4px}
+.xdots{display:flex;justify-content:center;gap:5px;margin-top:14px}
+.xdots i{width:6px;height:6px;border-radius:50%;background:#D9D9DC}.xdots i.on{width:16px;border-radius:3px;background:#000}
+.xwhy{flex:none;width:560px;background:#fff;border-radius:20px;padding:24px 28px}
+.xwhy h4{font-size:18px;line-height:24px;font-weight:800}
+.xwhy ol{margin-top:12px;padding-left:20px;font-size:14px;line-height:21px;color:var(--text-2)}
+.xwhy ol li{margin-top:8px}.xwhy ol b{color:#000}
+.xmx{width:100%;border-collapse:collapse;margin-top:22px;font-size:13px;line-height:18px}
+.xmx th{text-align:left;font-weight:500;padding:9px 8px 9px 0}
+.xmx td{text-align:center;width:44px;font-weight:700;padding:9px 0}
+.xmx thead td{font-size:12px;color:var(--text-3)}
+.xmx tbody tr{border-top:.5px solid var(--line)}
+.xmx td.f{background:#E6F7F0;color:#0A8F62}
+.xmx thead td.f{border-radius:8px 8px 0 0}.xmx tbody tr:last-child td.f{border-radius:0 0 8px 8px}
+.xmx i{font-style:normal}.xmx i.y{color:#0A8F62}.xmx i.p{color:#B57A00}.xmx i.n{color:#C4C4C4}
+.xleg{font-size:12px;color:var(--text-3);margin-top:10px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<symbol id="b-target" viewBox="0 0 24 24"><circle cx="12" cy="10.5" r="8"/><circle cx="12" cy="10.5" r="4.6" fill="#fff"/><circle cx="12" cy="10.5" r="2.2"/><path d="M8.3 17.2L6.6 21M15.7 17.2l1.7 3.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol><symbol id="b-users" viewBox="0 0 24 24"><circle cx="9" cy="7.3" r="3.8"/><path d="M2.4 19.2c0-3.7 2.9-6.2 6.6-6.2s6.6 2.5 6.6 6.2v.4a1 1 0 01-1 1H3.4a1 1 0 01-1-1z"/><path d="M16 4.3a3.6 3.6 0 010 6.4M18.2 13.6c1.9.9 3.1 2.8 3.3 5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="b-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2"/></symbol><symbol id="b-bag" viewBox="0 0 24 24"><path d="M9 8.5V7a3 3 0 016 0v1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4.6 8h14.8l-1.3 11.6a2 2 0 01-2 1.8H7.9a2 2 0 01-2-1.8z"/><path d="M9.3 13.2a2.7 2.7 0 005.4 0" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></symbol><symbol id="b-chat" viewBox="0 0 24 24"><path d="M12 2.8a9.2 9.2 0 00-8 13.8L2.9 21l4.5-1.2A9.2 9.2 0 1012 2.8z"/><path d="M8 9.6h8M8 12.8h8M8 16h4.8" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></symbol><symbol id="b-store" viewBox="0 0 24 24"><path d="M5.5 3h13a1 1 0 011 1v16h1.5v1.5H3V20h1.5V4a1 1 0 011-1z"/><path d="M8 6.5h1.6M11.2 6.5h1.6M14.4 6.5H16M8 9.5h1.6M11.2 9.5h1.6M14.4 9.5H16" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 20v-4.5a2.5 2.5 0 015 0V20" fill="#fff"/><path d="M12 13v7" stroke="currentColor" stroke-width="1.4"/></symbol><symbol id="back" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M13 5l8 7-8 7v-4c-5 0-8 1.5-10 5 0-6 3-10 10-11z"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="arrowr" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="shop" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 016 0V8"/></symbol>
+<symbol id="trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+<symbol id="headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M18.5 19c0 1.5-1.5 2.5-4 2.5H12"/></symbol>
+<symbol id="signal" viewBox="0 0 18 12"><rect fill="currentColor" x=".3" y="7.6" width="3.2" height="4.4" rx="1"/><rect fill="currentColor" x="5" y="5.2" width="3.2" height="6.8" rx="1"/><rect fill="currentColor" x="9.7" y="2.6" width="3.2" height="9.4" rx="1"/><rect fill="currentColor" x="14.4" y="0" width="3.2" height="12" rx="1"/></symbol>
+<symbol id="wifi" viewBox="0 0 17 12.3"><path fill="currentColor" stroke="currentColor" stroke-width=".35" stroke-linejoin="round" d="M8.5 12.1L5.74 9.44A3.9 3.9 0 0 1 11.26 9.44ZM2.98 6.68A7.8 7.8 0 0 1 14.02 6.68L12.46 8.24A5.6 5.6 0 0 0 4.54 8.24ZM0.23 3.93A11.7 11.7 0 0 1 16.77 3.93L15.22 5.48A9.5 9.5 0 0 0 1.78 5.48Z"/></symbol>
+<symbol id="battery" viewBox="0 0 28 13"><rect x=".5" y=".5" width="24" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".35"/><rect x="2" y="2" width="21" height="9" rx="2.4" fill="currentColor"/><path d="M26 4.4v4.2c.9-.3 1.5-1.1 1.5-2.1s-.6-1.8-1.5-2.1z" fill="currentColor" opacity=".4"/></symbol>
+<symbol id="flameplus" viewBox="0 0 250 358"><defs><linearGradient id="fpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity=".16"/></linearGradient></defs><path fill="url(#fpg)" d="M128 358C58 358 4 306 4 236c0-48 22-74 38-100 8-13 12-26 14-40 6 14 4 34 14 36 10 2 14-20 26-38 20-30 54-38 88-42 36-4 52-18 46-52 30 14 40 52 22 82-8 14-6 26 4 32 V300c-18 36-62 58-128 58z"/><path fill="#FE2C55" d="M110 140h40l-8 152h-40zM58 212h146l-4 34H54z"/></symbol>
+<symbol id="goldplus" viewBox="0 0 250 358"><path fill="#FFB020" fill-opacity=".16" d="M128 358C58 358 4 306 4 236c0-48 22-74 38-100 8-13 12-26 14-40 6 14 4 34 14 36 10 2 14-20 26-38 20-30 54-38 88-42 36-4 52-18 46-52 30 14 40 52 22 82-8 14-6 26 4 32 V300c-18 36-62 58-128 58z"/><path fill="#FFB020" d="M110 140h40l-8 152h-40zM58 212h146l-4 34H54z"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5"/><path d="M15.5 5.2a3.5 3.5 0 010 6.6M18 14.4c1.9.8 3.1 2.6 3.5 5.1"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><rect x="7" y="3.5" width="13.5" height="11" rx="2"/><path d="M4 8v9.5a2 2 0 002 2h11"/><path d="M12.5 7l3.5 2-3.5 2z"/></symbol>
+<symbol id="idc" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.5-1.5 1.7-2.3 3.2-2.3s2.7.8 3.2 2.3M14.5 10h4M14.5 13.5h3"/></symbol>
+<symbol id="lic" viewBox="0 0 24 24"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5M9 12h7M9 15.5h7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 9.5l4 2.5-4 2.5z"/></symbol>
+<symbol id="shopvid" viewBox="0 0 24 24"><rect x="2.5" y="5" width="13" height="12" rx="2.5"/><path d="M7.5 8.8l3.5 2.2-3.5 2.2z"/><path d="M14 12.5h7l-.8 7h-5.4z"/><path d="M15.8 12.5v-1a1.7 1.7 0 013.4 0v1"/></symbol>
+<symbol id="f-bag" viewBox="0 0 24 24"><path d="M8.2 7V6.3a3.8 3.8 0 017.6 0V7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M4.8 7.2h14.4l-.9 12.6a2.4 2.4 0 01-2.4 2.2H8.1a2.4 2.4 0 01-2.4-2.2z"/></symbol>
+<symbol id="f-users" viewBox="0 0 24 24"><circle cx="9" cy="7.3" r="3.9"/><path d="M1.6 19.6c0-3.9 3.2-6.6 7.4-6.6s7.4 2.7 7.4 6.6v.9H1.6z"/><circle cx="17" cy="8" r="3.2"/><path d="M17.3 13.1c3 .2 5.1 2.5 5.1 5.8v1.6h-4.6v-.9c0-2.6-.9-4.8-2.6-6.2.6-.2 1.3-.3 2.1-.3z"/></symbol>
+<symbol id="a-traffic" viewBox="0 0 48 48"><defs><linearGradient id="ga1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A93"/><stop offset="1" stop-color="#FE2C55"/></linearGradient></defs><ellipse cx="24" cy="44" rx="13" ry="2" fill="#000" opacity=".07"/><path fill="#D81F45" d="M13 29h6l2.2 8.6a2 2 0 0 1-1.9 2.4h-2.2a2 2 0 0 1-1.9-1.5z"/><path fill="url(#ga1)" d="M10 18h7l15-8.5v27L17 28h-7a4 4 0 0 1-4-4v-2a4 4 0 0 1 4-4z"/><path fill="#fff" opacity=".4" d="M17 18l15-8.5v3L17 20.5z"/><path d="M37 18.5a7 7 0 0 1 0 9M40.5 15a12 12 0 0 1 0 16" fill="none" stroke="#25D9E8" stroke-width="2.6" stroke-linecap="round"/></symbol>
+<symbol id="a-runs" viewBox="0 0 48 48"><defs><linearGradient id="ga2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A93"/><stop offset="1" stop-color="#FE2C55"/></linearGradient></defs><ellipse cx="24" cy="44" rx="13" ry="2" fill="#000" opacity=".07"/><rect x="20" y="4" width="8" height="5" rx="1.5" fill="#D81F45"/><circle cx="24" cy="25" r="16" fill="url(#ga2)"/><circle cx="24" cy="25" r="11.5" fill="#fff"/><path d="M24 13.5a11.5 11.5 0 0 1 11.5 11.5" fill="none" stroke="#25D9E8" stroke-width="3" stroke-linecap="round"/><path d="M24 18.5V25l4.5 3" fill="none" stroke="#FE2C55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="25" r="1.8" fill="#FE2C55"/></symbol>
+<symbol id="a-formats" viewBox="0 0 48 48"><defs><linearGradient id="ga3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A93"/><stop offset="1" stop-color="#FE2C55"/></linearGradient></defs><ellipse cx="24" cy="44" rx="13" ry="2" fill="#000" opacity=".07"/><rect x="13" y="5" width="25" height="31" rx="5" fill="#25D9E8" transform="rotate(12 25 20)"/><rect x="9" y="9" width="25" height="32" rx="5" fill="url(#ga3)"/><rect x="9" y="9" width="25" height="10" rx="5" fill="#fff" opacity=".18"/><path d="M18.5 19.5v11.5l9.5-5.75z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+<symbol id="a-shop" viewBox="0 0 48 48"><defs><linearGradient id="ga4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A93"/><stop offset="1" stop-color="#FE2C55"/></linearGradient></defs><ellipse cx="24" cy="44" rx="13" ry="2" fill="#000" opacity=".07"/><path d="M17 18v-4a7 7 0 0 1 14 0v4" fill="none" stroke="#D81F45" stroke-width="3" stroke-linecap="round"/><path fill="url(#ga4)" d="M11.5 16h25a2 2 0 0 1 2 1.9l1.3 19.6a4 4 0 0 1-4 4.3H12.2a4 4 0 0 1-4-4.3l1.3-19.6a2 2 0 0 1 2-1.9z"/><path fill="#fff" opacity=".25" d="M11.5 16h25a2 2 0 0 1 2 1.9l.2 3.1H9.3l.2-3.1a2 2 0 0 1 2-1.9z"/><path fill="#25D9E8" d="M24 23.5l2.2 4.4 4.8.7-3.5 3.4.8 4.8-4.3-2.3-4.3 2.3.8-4.8-3.5-3.4 4.8-.7z"/></symbol>
+<symbol id="a-leads" viewBox="0 0 48 48"><defs><linearGradient id="ga5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A93"/><stop offset="1" stop-color="#FE2C55"/></linearGradient></defs><ellipse cx="24" cy="44" rx="13" ry="2" fill="#000" opacity=".07"/><path fill="#25D9E8" d="M24 8h14a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5h-1v4l-5-4h-8a5 5 0 0 1-5-5v-8a5 5 0 0 1 5-5z"/><path fill="url(#ga5)" d="M10 15h18a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5H18l-6.5 5v-5H10a5 5 0 0 1-5-5V20a5 5 0 0 1 5-5z"/><circle cx="12.5" cy="25.5" r="2.2" fill="#fff"/><circle cx="19" cy="25.5" r="2.2" fill="#fff"/><circle cx="25.5" cy="25.5" r="2.2" fill="#fff"/></symbol>
+<symbol id="a-insights" viewBox="0 0 48 48"><defs><linearGradient id="ga6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A93"/><stop offset="1" stop-color="#FE2C55"/></linearGradient></defs><ellipse cx="24" cy="44" rx="13" ry="2" fill="#000" opacity=".07"/><rect x="7" y="27" width="9" height="14" rx="2.5" fill="url(#ga6)"/><rect x="19.5" y="20" width="9" height="21" rx="2.5" fill="url(#ga6)"/><rect x="32" y="12" width="9" height="29" rx="2.5" fill="url(#ga6)"/><path d="M7 19L17 12l7 5 13-11" fill="none" stroke="#25D9E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 6h6v6" fill="none" stroke="#25D9E8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="u-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.5-3.8 3.4-6 7.2-6s6.700 2.200 7.200 6"/></symbol>
+<symbol id="u-store" viewBox="0 0 24 24"><path d="M4 10v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-9"/><path d="M3 9l1.800-4.400A1 1 0 0 1 5.700 4h12.600a1 1 0 0 1 .9.600L21 9a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M10 20v-4.500a2 2 0 0 1 4 0V20"/></symbol>
+<symbol id="d-id" viewBox="0 0 72 52"><rect x="1" y="5" width="62" height="42" rx="7" fill="#fff" stroke="#E1E1E3"/><circle cx="17" cy="22" r="7.500" fill="#E6E6E8"/><rect x="30" y="15.500" width="24" height="5" rx="2.500" fill="#D6D6D9"/><rect x="30" y="24.500" width="16" height="4" rx="2" fill="#EBEBED"/><rect x="9.500" y="36" width="34" height="4" rx="2" fill="#EBEBED"/><circle cx="60" cy="41" r="9.500" fill="#fff"/><circle cx="60" cy="41" r="7.500" fill="#FE2C55"/><path d="M56.600 41.200l2.300 2.300 4.400-4.600" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="d-lic" viewBox="0 0 72 52"><rect x="12" y="1" width="42" height="50" rx="6" fill="#fff" stroke="#E1E1E3"/><rect x="22" y="9" width="22" height="5" rx="2.500" fill="#D6D6D9"/><rect x="19" y="20" width="28" height="4" rx="2" fill="#EBEBED"/><rect x="19" y="27.500" width="28" height="4" rx="2" fill="#EBEBED"/><rect x="19" y="35" width="15" height="4" rx="2" fill="#EBEBED"/><circle cx="52" cy="40" r="9.500" fill="#fff"/><circle cx="52" cy="40" r="7.500" fill="#FE2C55"/><path d="M48.600 40.200l2.300 2.300 4.400-4.600" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="m-heart" viewBox="0 0 24 24"><path d="M12 21s-8.500-5.200-8.500-11.200A4.800 4.800 0 0 1 12 6.700a4.800 4.800 0 0 1 8.500 3.100C20.500 15.800 12 21 12 21z"/></symbol>
+<symbol id="m-chat" viewBox="0 0 24 24"><path d="M12 3.500c5 0 9 3.400 9 7.700s-4 7.700-9 7.700c-.8 0-1.600-.1-2.300-.3L5 21l.8-4C4.100 15.600 3 13.500 3 11.200c0-4.300 4-7.700 9-7.700z"/></symbol>
+<symbol id="m-share" viewBox="0 0 24 24"><path d="M13.500 4l8 7.500-8 7.500v-4.500c-5 0-8.500 1.500-11 5 .5-6 4-10.500 11-11z"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .6-1.5 1.2-1.5 2.5M12 17v.3"/></symbol>
+<symbol id="g-play" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 100 20 10 10 0 000-20zm-2.200 5.700l6.600 4.300-6.600 4.300z"/></symbol>
+<symbol id="g-hour" viewBox="0 0 24 24"><path d="M5.500 2.500h13v2.300h-13zM5.500 19.200h13v2.300h-13z"/><path d="M7.200 6h9.600c0 3-1.900 4.600-3.400 6 1.500 1.400 3.400 3 3.400 6H7.200c0-3 1.900-4.600 3.400-6-1.500-1.400-3.400-3-3.400-6z"/></symbol>
+<symbol id="g-book" viewBox="0 0 24 24"><path d="M2.500 4.500h7.300c.9 0 1.700.4 2.200 1 .5-.6 1.300-1 2.200-1h7.300v13.500h-6l-3.500 2.500-3.500-2.500h-6z"/></symbol>
+<symbol id="g-users" viewBox="0 0 24 24"><circle cx="9" cy="7.600" r="3.900"/><path d="M1.800 20.500c0-4 3.200-6.700 7.200-6.700s7.200 2.700 7.200 6.700z"/><path d="M15.300 4.100a3.900 3.900 0 010 7 6 6 0 000-7zM17.200 14.200c2.900.7 5 3 5 6.300h-3.700c0-2.400-.5-4.600-1.300-6.300z"/></symbol>
+<symbol id="g-bars" viewBox="0 0 24 24"><path d="M4 12.500h4.200V19H4zM9.900 8.500h4.200V19H9.900zM15.800 4.500H20V19h-4.200zM2.500 20h19v1.600h-19z"/></symbol>
+<symbol id="g-head" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.300" d="M5.200 13v-1.700a6.800 6.800 0 0113.600 0V13"/><rect x="3" y="11.300" width="4.800" height="7.200" rx="2.200"/><rect x="16.200" y="11.300" width="4.800" height="7.200" rx="2.200"/><path fill="none" stroke="currentColor" stroke-width="1.800" d="M18.700 17.500c0 2.300-1.900 3.600-4.900 3.600H12"/></symbol>
+<symbol id="f-cart" viewBox="0 0 24 24"><path d="M2.500 3.500h3l.6 2.500H21.500l-2.200 8.500H7.800L5 5.500H2.500zM9 20.800a1.800 1.800 0 100-3.600 1.800 1.800 0 000 3.600zM17.500 20.800a1.800 1.800 0 100-3.600 1.800 1.800 0 000 3.600z"/></symbol>
+<symbol id="megaphone" viewBox="0 0 24 24"><path d="M4 10v4h3l7 5V5L7 10z"/><path d="M17.5 9a4 4 0 010 6"/></symbol>
+<symbol id="tool" viewBox="0 0 24 24"><rect x="4" y="12" width="3.5" height="8" rx="1"/><rect x="10.25" y="7" width="3.5" height="13" rx="1"/><rect x="16.5" y="3.5" width="3.5" height="16.5" rx="1"/></symbol>
+<symbol id="sparkle" viewBox="0 0 24 24"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></symbol>
+<symbol id="lead" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8.5h6M9 12.5h6M9 16.5h3"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="3" y="5.5" width="13" height="13" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/></symbol>
+<symbol id="checkc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.7L16 9.5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
+<!-- 吉他剪影（案例卡片封面装饰） -->
+<symbol id="guitar" viewBox="0 0 120 120"><g fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M70 50l30-30M96 14l10 10M92 18l3 3M98 24l3 3"/><path d="M62 44c-6-6-16-4-19 3-2 4-6 6-10 6-9 1-17 7-17 18 0 15 15 30 30 30 11 0 17-8 18-17 0-4 2-8 6-10 7-3 9-13 3-19z"/><circle cx="48" cy="72" r="7"/><path d="M58 62l10-10"/></g></symbol>
+</defs></svg>
+
+
+<div class="wrap">
+<h1>Account Upgrade Landing Page · Options</h1>
+<p class="sub">Every option is an entry point to “upgrade → identity verification”. Components, type sizes and icons come from the <a href="index.html" style="color:var(--link)">Mobile Design System</a>. Options 1 and 2 use a red flame hero, Option 3 uses a grey 3D character hero, and Option 4 is the latest version. The bottom button leads to the <a href="identity-verification.html" style="color:var(--link)">identity verification flow</a>. Sketches, wireframes and the account type card explorations are in <a href="landing-explorations.html" style="color:var(--link)">Process and Card Explorations</a>.</p>
+
+<div class="flow-h">Option 4 · Interactive prototype <em>Real phone size (393 × 852). Scroll with the trackpad or drag with the mouse, tap the account cards, open the FAQ</em></div>
+<div class="flow lvwrap"><div class="shot"><div class="scr phone vp v4 live" id="live4"></div></div>
+<div class="note lvtips"><b><i>▶</i>Try it</b><ul><li>Inside the phone the mouse pointer becomes a round touch dot (white ring, see-through center), and it shrinks when you press.</li><li><b>Scroll</b>: trackpad or mouse wheel, or click and drag the page like a finger. Drags keep some momentum.</li><li><b>Account type</b>: tap Individual / Business. The outline, mascot (springs in with a bounce), panel pointer, panel content, benefits, cases and button text all switch together with a short fade.</li><li><b>Top bar</b>: after the title scrolls away, a white bar with the page title fades in.</li><li><b>FAQ</b>: tap a question to expand or collapse it.</li><li>“Upgrade as Individual / Business” opens the identity verification flow. “View benefit details” is not wired yet.</li></ul></div></div>
+<div class="flow-h">Option 4 · Unlock More with DOU+ <em>Refined prototype · choose an account type first, then benefits, cases and the button follow</em></div>
+<div class="flow" id="flow4"></div>
+
+<div class="flow-h">Option 1 · Unlock More with DOU+ <em>Benefit comparison · 3 → 6 · red flame hero</em></div>
+<div class="flow" id="flow1"></div>
+
+<div class="flow-h">Option 1B · Unlock More with DOU+ <em>Hero exploration for Option 1 · black background + gold flame plus, same content</em></div>
+<div class="flow" id="flow1b"></div>
+
+<div class="flow-h">Option 2 · Upgrade Account <em>Full introduction + benefit list + verification documents + FAQ · red flame hero</em></div>
+<div class="flow" id="flow2"></div>
+
+<div class="flow-h">Option 2B · Upgrade Account <em>Option 2 with a new first card: Key Benefits (2 tiles) + Exclusive Privileges (4 icons) · the rest is the same as Option 2</em></div>
+<div class="flow" id="flow2b"></div>
+
+<div class="flow-h">Option 3 · Upgrade Account <em>Control version: only says “unlock more features” without naming the benefits · grey 3D character hero</em></div>
+<div class="flow" id="flow3"></div>
+
+
+<!-- ======================= 模块探索 ======================= -->
+<div class="xsec" id="modx">
+<h2 class="xh">Module explorations · What you’ll unlock</h2>
+<p class="sub">The benefits area went through two module types before Option 4. Each got three explorations. The final version combines the strongest part of each.</p>
+<div class="flow-h">Module 1 · Before vs. after comparison <em>Show the gain by comparing today with after the upgrade</em></div>
+<div class="flow xfl"><div class="shot"><div class="xsl"><div class="cc cmp">
+      <h3>Before vs. after upgrade</h3>
+      <div class="big">
+        <div class="n b">3<small>Basic capabilities</small></div>
+        <div class="arr"><span>2×</span><svg class="i s28" style="color:#000"><use href="#arrowr"/></svg></div>
+        <div class="n a">6<small>Expanded capabilities</small></div>
+      </div>
+      <div class="cols">
+        <div class="colb b">
+          <h4>Before upgrade</h4>
+          <ul>
+            <li><span class="mi"><svg class="i"><use href="#minus"/></svg></span>Standard Traffic</li>
+            <li><span class="mi"><svg class="i"><use href="#minus"/></svg></span>Short-term Promotion</li>
+            <li><span class="mi"><svg class="i"><use href="#minus"/></svg></span>Content Promotion</li>
+          </ul>
+        </div>
+        <div class="colb a">
+          <h4>After upgrade</h4>
+          <ul>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>More Traffic Options</span></li>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>Longer Promotion</span></li>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>Product Promotion</span></li>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>Customer Support</span></li>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>Lead Collection</span></li>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>Video Ads Promotion</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    </div>
+<div class="note xnote"><b><i>1A</i>Two-column checklist<span class="xv ">Not used</span></b><div class="xpc"><h5 class="p">Pros</h5><ul><li>The 3 → 6 headline shows the gain right away.</li><li>Every capability is named, before and after.</li></ul><h5 class="c">Cons</h5><ul><li>The card is very tall (about 480pt). The CTA and cases drop far below the fold.</li><li>Half the card lists what users already have, framed with grey minus icons.</li><li>Before and after items don’t line up, so it’s hard to tell what actually changed.</li></ul></div></div></div><div class="shot"><div class="xsl"><div class="cc cmp"><h3>Before vs. after upgrade</h3>
+<table class="xtb"><thead><tr><th></th><td class="b">Before<small>3 features</small></td><td class="a">After<small>6 features</small></td></tr></thead><tbody><tr><th>Traffic</th><td class="b">Standard</td><td class="a">More options</td></tr><tr><th>Run length</th><td class="b">Short-term</td><td class="a">Longer</td></tr><tr><th>Promotion</th><td class="b">Content</td><td class="a">Content + product</td></tr><tr><th>Customer support</th><td class="b"><span class="mi"><svg class="i"><use href="#minus"/></svg></span></td><td class="a"><span class="ychk"><svg class="i"><use href="#check"/></svg></span></td></tr><tr><th>Lead collection</th><td class="b"><span class="mi"><svg class="i"><use href="#minus"/></svg></span></td><td class="a"><span class="ychk"><svg class="i"><use href="#check"/></svg></span></td></tr><tr><th>Video ads</th><td class="b"><span class="mi"><svg class="i"><use href="#minus"/></svg></span></td><td class="a"><span class="ychk"><svg class="i"><use href="#check"/></svg></span></td></tr></tbody></table></div></div>
+<div class="note xnote"><b><i>1B</i>Comparison table<span class="xv ">Not used</span></b><div class="xpc"><h5 class="p">Pros</h5><ul><li>Each row compares the same thing, so the change is easy to read.</li><li>Column headers keep the 3 vs. 6 count.</li></ul><h5 class="c">Cons</h5><ul><li>Reads like a pricing table: dense and technical on a phone.</li><li>Three rows are just a minus vs. a check, which stresses what users lack.</li><li>Still tall, and the first column needs short labels that lose meaning.</li></ul></div></div></div><div class="shot"><div class="xsl"><div class="cc"><div class="ba" style="margin-top:4px"><h4>Before vs. after upgrade</h4><div class="rw"><div class="n"><i>3</i><small>Basic capabilities</small></div><div class="md"><span>2×</span><svg class="i"><use href="#arrowr"/></svg></div><div class="n a"><i>6</i><small>Expanded capabilities</small></div></div></div>
+<p class="xone">Double your promotion tools, from traffic to customer support.</p></div></div>
+<div class="note xnote"><b><i>1C</i>Numbers only<span class="xv use">Kept in final</span></b><div class="xpc"><h5 class="p">Pros</h5><ul><li>Shortest version. The 3 → 2× → 6 headline is the whole message.</li><li>Fits on the first screen next to the hero.</li></ul><h5 class="c">Cons</h5><ul><li>Abstract: users don’t know what the 3 extra capabilities are.</li><li>“2×” is a claim without proof, which can feel like marketing.</li></ul></div></div></div></div>
+<div class="flow-h">Module 2 · Benefits and privileges <em>Show the gain by listing what you get</em></div>
+<div class="flow xfl"><div class="shot"><div class="xsl"><div class="cc kbc">
+      <div class="kt"><span><em>Key Benefits</em> of Upgrade</span></div>
+      <div class="bnf2">
+        <div class="bnf"><svg class="dc" viewBox="0 0 60 60"><circle cx="30" cy="30" r="20"/><circle class="r" cx="30" cy="30" r="8"/><circle cx="12" cy="44" r="7"/><circle cx="48" cy="44" r="7"/></svg><b>Smarter promotion</b><span>Unlock more traffic and keep growing, right after you upgrade.</span></div>
+        <div class="bnf"><svg class="dc" viewBox="0 0 60 60"><circle cx="30" cy="30" r="20"/><circle class="r" cx="30" cy="30" r="8"/><path d="M30 2v12M30 46v12M2 30h12M46 30h12"/></svg><b>Longer promotion</b><span>Run campaigns longer with pro ad tools that are easier to manage.</span></div>
+      </div>
+      <div class="kt" style="margin-top:26px"><span><em>Exclusive Privileges</em> of Upgrade</span></div>
+      <div class="pv4"><div class="pv"><span class="pic"><i class="sh"></i><svg viewBox="0 0 36 36"><path class="k" d="M7 21v-4a11 11 0 0 1 22 0v4"/><rect class="k" x="5" y="19" width="6" height="9" rx="3"/><rect class="k" x="25" y="19" width="6" height="9" rx="3"/><path class="r" d="M28 28c0 3-3 4.5-7 4.5"/><circle class="rf" cx="19.5" cy="32.5" r="2"/></svg></span>Customer support</div><div class="pv"><span class="pic"><i class="sh"></i><svg viewBox="0 0 36 36"><path class="k" d="M9 5h18v26l-9-6-9 6z"/><path class="rf" d="M18 10.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"/></svg></span>E-commerce</div><div class="pv"><span class="pic"><i class="sh"></i><svg viewBox="0 0 36 36"><circle class="k" cx="18" cy="18" r="13"/><path class="r" d="M12.5 23v-7a2.5 2.5 0 0 1 5 0v4a2.5 2.5 0 0 0 5 0v-7"/><circle class="rf" cx="12.5" cy="23.5" r="1.8"/><circle class="rf" cx="22.5" cy="12.5" r="1.8"/></svg></span>Local stores</div><div class="pv"><span class="pic"><i class="sh"></i><svg viewBox="0 0 36 36"><rect class="k" x="5" y="5" width="26" height="26" rx="7"/><path class="k" d="M12 24v-4M18 24v-11"/><path class="r" d="M24 24v-7"/></svg></span>Lead insights</div></div>
+    </div>
+
+    </div>
+<div class="note xnote"><b><i>2A</i>Key benefits + exclusive privileges<span class="xv ">Not used</span></b><div class="xpc"><h5 class="p">Pros</h5><ul><li>Clear two-level hierarchy: two headline benefits, then four extras.</li><li>Red keywords and icons make it feel premium.</li></ul><h5 class="c">Cons</h5><ul><li>The split is arbitrary. Why is “Longer promotion” a benefit but “Customer support” a privilege?</li><li>Two section titles for one idea make the card long.</li><li>Decorative icons inside the tiles and the grey blocks behind the icons add noise.</li><li>No sense of how much more you get.</li></ul></div></div></div><div class="shot"><div class="xsl"><div class="cc">
+      <h3>Why Upgrade Your Account?</h3>
+      <div class="ds">Get more advertising features and services.</div>
+      <div class="ft"><img class="ti3" src="assets/ill/why-promo.png" alt=""><div><b>More Promotion Options</b><span>Promote product-linked content, and local business offerings.</span></div></div>
+      <div class="ft"><img class="ti3" src="assets/ill/why-tools.png" alt=""><div><b>Advanced Advertising Tools</b><span>Manage customer leads, analyze campaign performance.</span></div></div>
+      <div class="ft"><img class="ti3" src="assets/ill/why-support.png" alt=""><div><b>Additional Services</b><span>Access customer support and additional services.</span></div></div>
+    </div>
+
+    </div>
+<div class="note xnote"><b><i>2B</i>Illustrated rows<span class="xv ">Not used</span></b><div class="xpc"><h5 class="p">Pros</h5><ul><li>Friendly illustrations, with a description for each item.</li><li>Easy to scan from top to bottom.</li></ul><h5 class="c">Cons</h5><ul><li>Groups 6 capabilities into 3 vague themes, so specific features get lost.</li><li>Three large illustrations are heavy, and the style doesn’t match the rest of the page.</li><li>No comparison with today.</li></ul></div></div></div><div class="shot"><div class="xsl"><div class="cc"><h3>What you’ll unlock</h3><div class="ds">6 features after you upgrade.</div><div class="xcar"><div class="xcr"><span class="ic"><svg><use href="#g-play"/></svg></span><b>More traffic</b><span>Reach more people with each promotion.</span></div><div class="xcr"><span class="ic"><svg><use href="#g-hour"/></svg></span><b>Longer runs</b><span>Keep campaigns live for longer.</span></div><div class="xcr"><span class="ic"><svg><use href="#g-users"/></svg></span><b>More targeting</b><span>Pick who sees your videos.</span></div><div class="xcr"><span class="ic"><svg><use href="#g-head"/></svg></span><b>Priority support</b><span>Get help from a real person.</span></div></div><div class="xdots"><i class="on"></i><i></i><i></i></div></div></div>
+<div class="note xnote"><b><i>2C</i>Swipeable cards<span class="xv ">Not used</span></b><div class="xpc"><h5 class="p">Pros</h5><ul><li>Each feature gets a title and a short description.</li><li>Takes little vertical space.</li></ul><h5 class="c">Cons</h5><ul><li>Only about 2 of 6 cards are visible. Most users won’t swipe, so most features go unseen.</li><li>Horizontal scrolling competes with the case carousel further down.</li><li>No comparison with today.</li></ul></div></div></div></div>
+<div class="flow-h">Final · What you’ll unlock <em>Used in Option 4</em></div>
+<div class="flow xfl"><div class="shot"><div class="xsl v4"><div class="cc"><h3>What you’ll unlock</h3>
+      <div class="ba"><h4>Before vs. after upgrade</h4><div class="rw"><div class="n"><i>3</i><small>Basic capabilities</small></div><div class="md"><span>2×</span><svg class="i"><use href="#arrowr"/></svg></div><div class="n a"><i>6</i><small>Expanded capabilities</small></div></div></div>
+      <div class="g6">
+        <div><span class="ic"><svg><use href="#g-play"/></svg></span><b>More traffic</b></div><div><span class="ic"><svg><use href="#g-hour"/></svg></span><b>Longer runs</b></div><div><span class="ic"><svg><use href="#g-book"/></svg></span><b>Ad academy</b></div><div><span class="ic"><svg><use href="#g-users"/></svg></span><b>More targeting</b></div><div><span class="ic"><svg><use href="#g-bars"/></svg></span><b>Ad insights</b></div><div><span class="ic"><svg><use href="#g-head"/></svg></span><b>Priority support</b></div>
+      </div>
+      <button class="btn sec pill block more">View benefit details</button></div></div>
+<div class="note xnote"><b><i>✓</i>Final · Numbers + icon grid (Option 4)<span class="xv use">Used</span></b><div class="xpc"><h5 class="p">From Module 1</h5><ul><li>The 3 → 2× → 6 headline (1C).</li></ul><h5 class="p">From Module 2</h5><ul><li>Naming each capability with an icon (2A), laid out as one flat grid instead of two groups.</li></ul></div></div></div>
+<div class="xwhy"><h4>Why this is the final version</h4><ol>
+<li><b>Keep the headline from 1C.</b> “3 → 2× → 6” is the fastest way to say upgrading doubles what you can do. 1A and 1C both lead with it.</li>
+<li><b>Drop the “Before” list.</b> It only repeats what users already have, doubles the height, and frames the page around what they lack.</li>
+<li><b>Take the icons from Module 2, not its split.</b> All 6 capabilities sit at the same level in a 3-column grid, one icon and a two-word label each. The 6 tiles prove the “6” in the headline, which 1C couldn’t.</li>
+<li><b>Move descriptions behind “View benefit details”.</b> The card stays about the height of one screen, so cases and the FAQ come up sooner. Users who want detail tap once.</li>
+<li><b>One structure for both account types.</b> Business keeps the same card and swaps the grid for two feature cards, drawn with the same Design System v2 tiles.</li>
+</ol><table class="xmx"><thead><tr><th></th><td>1A</td><td>1B</td><td>1C</td><td>2A</td><td>2B</td><td>2C</td><td class="f">Final</td></tr></thead><tbody><tr><th>Shows how much you gain (3 → 6)</th><td><i class="y">✓</i></td><td><i class="y">✓</i></td><td><i class="y">✓</i></td><td><i class="n">–</i></td><td><i class="n">–</i></td><td><i class="n">–</i></td><td class="f"><i class="y">✓</i></td></tr><tr><th>Names every capability</th><td><i class="y">✓</i></td><td><i class="y">✓</i></td><td><i class="n">–</i></td><td><i class="y">✓</i></td><td><i class="p">~</i></td><td><i class="p">~</i></td><td class="f"><i class="y">✓</i></td></tr><tr><th>Scannable at a glance</th><td><i class="n">–</i></td><td><i class="p">~</i></td><td><i class="y">✓</i></td><td><i class="p">~</i></td><td><i class="n">–</i></td><td><i class="n">–</i></td><td class="f"><i class="y">✓</i></td></tr><tr><th>Positive framing (no list of what you lack)</th><td><i class="n">–</i></td><td><i class="n">–</i></td><td><i class="y">✓</i></td><td><i class="y">✓</i></td><td><i class="y">✓</i></td><td><i class="y">✓</i></td><td class="f"><i class="y">✓</i></td></tr><tr><th>One flat structure, nothing hidden</th><td><i class="y">✓</i></td><td><i class="y">✓</i></td><td><i class="y">✓</i></td><td><i class="n">–</i></td><td><i class="y">✓</i></td><td><i class="n">–</i></td><td class="f"><i class="y">✓</i></td></tr></tbody></table><div class="xleg">✓ yes · ~ partly · – no</div></div></div>
+</div>
+</div>
+
+<!-- ============ 方案 4 · 按账户类型分流 ============ -->
+<template id="tpl4">
+  <div class="sb"><span>9:41</span><span class="r"><svg style="width:18px;height:12px"><use href="#signal"/></svg><svg style="width:17px;height:12.3px"><use href="#wifi"/></svg><svg style="width:28px;height:13px"><use href="#battery"/></svg></span></div>
+  <div class="body">
+    <div class="hr4">
+      <img class="art" src="assets/ill/ul-hero.png" alt="">
+      <div class="nav" style="padding:0;height:44px"><svg class="i"><use href="#back"/></svg><div class="r"><svg class="i"><use href="#help"/></svg></div></div>
+      <h2>Unlock more<br>with <em>DOU+</em></h2>
+      <p>Verify your account to promote in more ways.</p>
+    </div>
+    <!-- 1 · 选择账户类型：身份 → 适合的目的 + 认证材料 -->
+    <div class="cc first">
+      <h3>Choose your account type</h3>
+      <div class="acc">
+        <div class="opt on" data-acc="ind"><b>Individual</b><small>Creator account</small><img class="m-on" src="assets/ill/ul-ind-note.png" alt=""><img class="m-off" src="assets/ill/ul-ind-note.png" alt=""></div>
+        <div class="opt" data-acc="biz"><b>Business</b><small>Verified shop</small><img class="m-on" src="assets/ill/ul-biz-t.png" alt=""><img class="m-off" src="assets/ill/ul-biz-t.png" alt=""></div>
+      </div>
+      <div class="pn">
+        <div class="lb" data-for="ind">Promote like a pro</div><div class="lb" data-for="biz">Grow your business</div>
+        <div class="bf" data-for="ind"><div><span class="bi"><svg><use href="#b-target"/></svg></span><b>Advanced targeting</b></div><div><span class="bi"><svg><use href="#b-users"/></svg></span><b>Deeper insights</b></div><div><span class="bi"><svg><use href="#b-grid"/></svg></span><b>More control</b></div></div><div class="bf" data-for="biz"><div><span class="bi"><svg><use href="#b-bag"/></svg></span><b>Sell products</b></div><div><span class="bi"><svg><use href="#b-chat"/></svg></span><b>Get leads</b></div><div><span class="bi"><svg><use href="#b-store"/></svg></span><b>Promote store</b></div></div>
+        <div class="vw"><span class="lb">Verify with</span><b data-for="ind"><svg class="i"><use href="#lic"/></svg>Personal ID</b><b data-for="biz"><svg class="i"><use href="#lic"/></svg>Business license</b></div>
+      </div>
+    </div>
+
+    <!-- 2 · 权益：随账户类型切换 -->
+    <div class="cc">
+      <h3>What you’ll unlock</h3>
+      <div class="ba" data-for="ind"><h4>Before vs. after upgrade</h4><div class="rw"><div class="n"><i>3</i><small>Basic capabilities</small></div><div class="md"><span>2×</span><svg class="i"><use href="#arrowr"/></svg></div><div class="n a"><i>6</i><small>Expanded capabilities</small></div></div></div>
+      <div class="ds" data-for="biz">Turn video views into real customers.</div>
+      <div class="g6" data-for="ind">
+        <div><span class="ic"><svg><use href="#g-play"/></svg></span><b>More traffic</b></div><div><span class="ic"><svg><use href="#g-hour"/></svg></span><b>Longer runs</b></div><div><span class="ic"><svg><use href="#g-book"/></svg></span><b>Ad academy</b></div><div><span class="ic"><svg><use href="#g-users"/></svg></span><b>More targeting</b></div><div><span class="ic"><svg><use href="#g-bars"/></svg></span><b>Ad insights</b></div><div><span class="ic"><svg><use href="#g-head"/></svg></span><b>Priority support</b></div>
+      </div>
+      <div data-for="biz">
+        <div class="ft2"><div class="il"><div class="ph"><span class="chip"><i><svg><use href="#f-cart"/></svg></i>Your product</span><i class="l1"></i><i class="l2"></i><span class="sd"><svg><use href="#m-chat"/></svg><svg><use href="#m-share"/></svg></span></div></div><div class="tx"><b>Promote shoppable videos</b><span>Add product links so viewers can shop right away.</span></div></div>
+        <div class="ft2"><div class="il inq"></div><div class="tx"><b>Customer inquiries</b><span>Collect and manage leads in one place.</span></div></div>
+      </div>
+      <button class="btn sec pill block more">View benefit details</button>
+    </div>
+
+    <div class="cc">
+      <h3 data-for="ind">What other creators are saying</h3>
+      <h3 data-for="biz">Who’s growing after upgrading</h3>
+      <div class="ds" data-for="ind">Hear from creators who upgraded.</div>
+      <div class="ds" data-for="biz">See how businesses like yours grew.</div>
+      <div class="say" data-for="ind">
+        <div class="ln l1"><div class="tr"><div class="q"><span class="av img3"></span><p>“Longer runs kept my tutorials trending all week.”</p></div><div class="q"><span class="av img2"></span><p>“New ad formats helped me reach new travelers.”</p></div><div class="q"><span class="av img5"></span><p>“My recipes finally reach people beyond my followers.”</p></div><div class="q" aria-hidden="true"><span class="av img3"></span><p>“Longer runs kept my tutorials trending all week.”</p></div><div class="q" aria-hidden="true"><span class="av img2"></span><p>“New ad formats helped me reach new travelers.”</p></div><div class="q" aria-hidden="true"><span class="av img5"></span><p>“My recipes finally reach people beyond my followers.”</p></div></div></div>
+        <div class="ln l2"><div class="tr"><div class="q"><span class="av img8"></span><p>“Upgrading took minutes. My views doubled in a week.”</p></div><div class="q"><span class="av img7"></span><p>“I can promote my best videos for longer now.”</p></div><div class="q"><span class="av img6"></span><p>“More traffic made my growth feel steady.”</p></div><div class="q" aria-hidden="true"><span class="av img8"></span><p>“Upgrading took minutes. My views doubled in a week.”</p></div><div class="q" aria-hidden="true"><span class="av img7"></span><p>“I can promote my best videos for longer now.”</p></div><div class="q" aria-hidden="true"><span class="av img6"></span><p>“More traffic made my growth feel steady.”</p></div></div></div>
+      </div>
+      <div class="cases on" data-for="biz">
+          <div class="case"><span class="av img1"></span><div class="who"><b>Bloom &amp; Co. Florist</b><span>Local shop · 30 days</span></div><div class="kpi"><div class="num">3.2×</div><div class="lbl">Store visits</div></div></div>
+          <div class="case"><span class="av img4"></span><div class="who"><b>Lin's Noodle House</b><span>Restaurant · 30 days</span></div><div class="kpi"><div class="num">1,280</div><div class="lbl">Customer leads</div></div></div>
+          <div class="case"><span class="av img6"></span><div class="who"><b>Nova Home Decor</b><span>Home goods · 30 days</span></div><div class="kpi"><div class="num">2.6×</div><div class="lbl">Ad ROI</div></div></div>
+      </div>
+      <div class="case-fn">Results vary by account. Examples are for illustration only.</div>
+    </div>
+
+    <div class="cc" style="padding-bottom:4px">
+      <h3>Frequently asked questions</h3>
+      <div style="margin-top:4px">
+        <details class="q1"><summary>Who can upgrade their account?<svg class="i s18"><use href="#down"/></svg></summary><p>Individuals and businesses can upgrade. Individuals verify with a personal ID, and businesses verify with a business license.</p></details>
+        <details><summary>What documents are required?<svg class="i s18"><use href="#down"/></svg></summary><p>A valid government-issued personal ID, such as a national ID card or passport, or a valid business license.</p></details>
+        <details><summary>How long does verification take?<svg class="i s18"><use href="#down"/></svg></summary><p>Most reviews are completed within 3 business days. We'll notify you as soon as there's a result.</p></details>
+        <details><summary>What happens after upgrading?<svg class="i s18"><use href="#down"/></svg></summary><p>You'll get access to advanced advertising tools and additional promotion services. Available features may vary by account eligibility.</p></details>
+      </div>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+  <div class="lp-foot">
+    <div class="t-small">Verification required · Review takes up to 3 days</div>
+    <a class="btn pri pill block" href="identity-verification.html"><span data-for="ind">Upgrade as Individual</span><span data-for="biz">Upgrade as Business</span></a>
+  </div>
+  <div class="home-ind" style="background:#fff"><i></i></div>
+</template>
+
+<!-- ============ 方案 1 ============ -->
+<template id="tpl1">
+  <div class="sb dark" style="background:var(--primary)"><span>9:41</span><span class="r"><svg style="width:18px;height:12px"><use href="#signal"/></svg><svg style="width:17px;height:12.3px"><use href="#wifi"/></svg><svg style="width:28px;height:13px"><use href="#battery"/></svg></span></div>
+  <div class="body">
+    <div class="hr-red">
+      <svg class="flame"><use href="#flameplus"/></svg>
+      <div class="nav" style="padding:0;height:44px;margin-bottom:8px"><svg class="i"><use href="#back"/></svg><div class="r"><svg class="i"><use href="#share"/></svg></div></div>
+      <h2 class="lp-display">Unlock More with DOU+</h2>
+      <p class="sub2">Unlock more promotion features and grow your business.</p>
+    </div>
+    <div class="cc first cmp">
+      <h3>Before vs. after upgrade</h3>
+      <div class="big">
+        <div class="n b">3<small>Basic capabilities</small></div>
+        <div class="arr"><span>2×</span><svg class="i s28" style="color:#000"><use href="#arrowr"/></svg></div>
+        <div class="n a">6<small>Expanded capabilities</small></div>
+      </div>
+      <div class="cols">
+        <div class="colb b">
+          <h4>Before upgrade</h4>
+          <ul>
+            <li><span class="mi"><svg class="i"><use href="#minus"/></svg></span>Standard Traffic</li>
+            <li><span class="mi"><svg class="i"><use href="#minus"/></svg></span>Short-term Promotion</li>
+            <li><span class="mi"><svg class="i"><use href="#minus"/></svg></span>Content Promotion</li>
+          </ul>
+        </div>
+        <div class="colb a">
+          <h4>After upgrade</h4>
+          <ul>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>More Traffic Options</span></li>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>Longer Promotion</span></li>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>Product Promotion</span></li>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>Customer Support</span></li>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>Lead Collection</span></li>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>Video Ads Promotion</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+  <div class="lp-foot">
+    <div class="t-small">Verification required. Available features may vary by account eligibility.</div>
+    <a class="btn pri pill block" href="identity-verification.html">Upgrade for Free</a>
+  </div>
+  <div class="home-ind" style="background:#fff"><i></i></div>
+</template>
+
+<!-- ============ 方案 1B · 黑金 ============ -->
+<template id="tpl1b">
+  <div class="sb dark" style="background:#0B0B0B"><span>9:41</span><span class="r"><svg style="width:18px;height:12px"><use href="#signal"/></svg><svg style="width:17px;height:12.3px"><use href="#wifi"/></svg><svg style="width:28px;height:13px"><use href="#battery"/></svg></span></div>
+  <div class="body">
+    <div class="hr-red hr-bk">
+      <svg class="flame"><use href="#goldplus"/></svg>
+      <div class="nav" style="padding:0;height:44px;margin-bottom:8px"><svg class="i"><use href="#back"/></svg><div class="r"><svg class="i"><use href="#share"/></svg></div></div>
+      <h2 class="lp-display">Unlock More with DOU+</h2>
+      <p class="sub2">Unlock more promotion features and grow your business.</p>
+    </div>
+    <div class="cc first cmp">
+      <h3>Before vs. after upgrade</h3>
+      <div class="big">
+        <div class="n b">3<small>Basic capabilities</small></div>
+        <div class="arr"><span>2×</span><svg class="i s28" style="color:#000"><use href="#arrowr"/></svg></div>
+        <div class="n a">6<small>Expanded capabilities</small></div>
+      </div>
+      <div class="cols">
+        <div class="colb b">
+          <h4>Before upgrade</h4>
+          <ul>
+            <li><span class="mi"><svg class="i"><use href="#minus"/></svg></span>Standard Traffic</li>
+            <li><span class="mi"><svg class="i"><use href="#minus"/></svg></span>Short-term Promotion</li>
+            <li><span class="mi"><svg class="i"><use href="#minus"/></svg></span>Content Promotion</li>
+          </ul>
+        </div>
+        <div class="colb a">
+          <h4>After upgrade</h4>
+          <ul>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>More Traffic Options</span></li>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>Longer Promotion</span></li>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>Product Promotion</span></li>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>Customer Support</span></li>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>Lead Collection</span></li>
+            <li><span class="ychk"><svg class="i"><use href="#check"/></svg></span><span>Video Ads Promotion</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+  <div class="lp-foot">
+    <div class="t-small">Verification required. Available features may vary by account eligibility.</div>
+    <a class="btn pri pill block" href="identity-verification.html">Upgrade for Free</a>
+  </div>
+  <div class="home-ind" style="background:#fff"><i></i></div>
+</template>
+
+<!-- ============ 方案 2 ============ -->
+<template id="tpl2">
+  <div class="sb dark" style="background:var(--primary)"><span>9:41</span><span class="r"><svg style="width:18px;height:12px"><use href="#signal"/></svg><svg style="width:17px;height:12.3px"><use href="#wifi"/></svg><svg style="width:28px;height:13px"><use href="#battery"/></svg></span></div>
+  <div class="body">
+    <div class="hr-red">
+      <svg class="flame"><use href="#flameplus"/></svg>
+      <div class="nav" style="padding:0;height:44px;margin-bottom:8px"><svg class="i"><use href="#back"/></svg><div class="r"><svg class="i"><use href="#share"/></svg></div></div>
+      <h2 class="lp-display">Upgrade Account</h2>
+      <p class="sub2">Unlock more promotion features and grow your business.</p>
+    </div>
+
+    <div class="cc first">
+      <h3>Why Upgrade Your Account?</h3>
+      <div class="ds">Get more advertising features and services.</div>
+      <div class="ft"><img class="ti3" src="assets/ill/why-promo.png" alt=""><div><b>More Promotion Options</b><span>Promote product-linked content, and local business offerings.</span></div></div>
+      <div class="ft"><img class="ti3" src="assets/ill/why-tools.png" alt=""><div><b>Advanced Advertising Tools</b><span>Manage customer leads, analyze campaign performance.</span></div></div>
+      <div class="ft"><img class="ti3" src="assets/ill/why-support.png" alt=""><div><b>Additional Services</b><span>Access customer support and additional services.</span></div></div>
+      <button class="va" data-act="show-all">View All Features<svg class="i s16"><use href="#chev"/></svg></button>
+    </div>
+
+    <div class="cc">
+      <h3>Who's Growing After Upgrading</h3>
+      <div class="ds">See how accounts like yours grew after upgrading.</div>
+      <div class="seg"><span class="on" data-tab="0">Individual Creators</span><span data-tab="1">Business Owners</span></div>
+      <div class="cases on">
+          <div class="case"><span class="av img3"></span><div class="who"><b>Mia Chen</b><span>Beauty creator · 30 days</span></div><div class="kpi"><div class="num">+240%</div><div class="lbl">Video views</div></div></div>
+          <div class="case"><span class="av img2"></span><div class="who"><b>Kai Travels</b><span>Travel vlogger · 30 days</span></div><div class="kpi"><div class="num">3.1×</div><div class="lbl">New followers</div></div></div>
+          <div class="case"><span class="av img5"></span><div class="who"><b>Lena Cooks</b><span>Food creator · 30 days</span></div><div class="kpi"><div class="num">+186%</div><div class="lbl">Profile visits</div></div></div>
+      </div>
+      <div class="cases">
+          <div class="case"><span class="av img1"></span><div class="who"><b>Bloom &amp; Co. Florist</b><span>Local shop · 30 days</span></div><div class="kpi"><div class="num">3.2×</div><div class="lbl">Store visits</div></div></div>
+          <div class="case"><span class="av img4"></span><div class="who"><b>Lin's Noodle House</b><span>Restaurant · 30 days</span></div><div class="kpi"><div class="num">1,280</div><div class="lbl">Customer leads</div></div></div>
+          <div class="case"><span class="av img6"></span><div class="who"><b>Nova Home Decor</b><span>Home goods · 30 days</span></div><div class="kpi"><div class="num">2.6×</div><div class="lbl">Ad ROI</div></div></div>
+      </div>
+      <div class="case-fn">Results vary by account. Examples are for illustration only.</div>
+    </div>
+
+    <div class="cc">
+      <h3>How to Upgrade</h3>
+      <div class="ds">To upgrade your account, you need to complete identity verification.</div>
+      <div class="mats">
+        <div class="mat"><img src="assets/ill/verify-id.png" alt="">Personal ID</div>
+        <div class="mat"><img src="assets/ill/verify-business.png" alt="">Business License</div>
+      </div>
+      <div class="rv"><svg class="i s16" style="margin-top:1px"><use href="#info"/></svg>After you submit your information, you'll need to wait for the review result.</div>
+    </div>
+
+    <div class="cc" style="padding-bottom:4px">
+      <h3>Frequently Asked Questions</h3>
+      <div style="margin-top:4px">
+        <details class="q1"><summary>Who can upgrade their account?<svg class="i s18"><use href="#down"/></svg></summary><p>Individuals and businesses can upgrade. Individuals verify with a personal ID, and businesses verify with a business license.</p></details>
+        <details><summary>What documents are required?<svg class="i s18"><use href="#down"/></svg></summary><p>A valid government-issued personal ID, such as a national ID card or passport, or a valid business license.</p></details>
+        <details><summary>How long does verification take?<svg class="i s18"><use href="#down"/></svg></summary><p>Most reviews are completed within 3 business days. We'll notify you as soon as there's a result.</p></details>
+        <details><summary>What happens after upgrading?<svg class="i s18"><use href="#down"/></svg></summary><p>You'll get access to advanced advertising tools and additional promotion services. Available features may vary by account eligibility.</p></details>
+      </div>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+  <div class="lp-foot">
+    <div class="t-small">Account verification is required to access advanced features.</div>
+    <a class="btn pri pill block" href="identity-verification.html">Upgrade Now</a>
+  </div>
+  <div class="home-ind" style="background:#fff"><i></i></div>
+  <div class="sheet-wrap">
+    <div class="mask" data-act="hide-all"></div>
+    <div class="sheet">
+      <div class="grab"></div>
+      <div class="hd"><h3>All Features</h3><svg class="i" data-act="hide-all"><use href="#close"/></svg></div>
+      <div class="ds">Unlock these features after upgrading.</div>
+      <div class="ug">
+        <div class="gi"><span class="ti"><svg class="i"><use href="#trend"/></svg></span>Richer Traffic</div>
+        <div class="gi"><span class="ti"><svg class="i"><use href="#clock"/></svg></span>Longer Cycle</div>
+        <div class="gi"><span class="ti"><svg class="i"><use href="#shop"/></svg></span>Lead Collection</div>
+        <div class="gi"><span class="ti"><svg class="i"><use href="#headset"/></svg></span>Customer Support</div>
+        <div class="gi"><span class="ti"><svg class="i"><use href="#lead"/></svg></span>Business Analyze</div>
+        <div class="gi"><span class="ti"><svg class="i"><use href="#video"/></svg></span>Video Ads Promotion</div>
+      </div>
+      <a class="btn pri pill block" href="identity-verification.html" style="font-size:17px;text-decoration:none">Upgrade Now</a>
+    </div>
+  </div>
+</template>
+
+<!-- ===== 方案 2B：Key Benefits + Exclusive Privileges ===== -->
+<template id="tpl2b">
+  <div class="sb dark" style="background:var(--primary)"><span>9:41</span><span class="r"><svg style="width:18px;height:12px"><use href="#signal"/></svg><svg style="width:17px;height:12.3px"><use href="#wifi"/></svg><svg style="width:28px;height:13px"><use href="#battery"/></svg></span></div>
+  <div class="body">
+    <div class="hr-red">
+      <svg class="flame"><use href="#flameplus"/></svg>
+      <div class="nav" style="padding:0;height:44px;margin-bottom:8px"><svg class="i"><use href="#back"/></svg><div class="r"><svg class="i"><use href="#share"/></svg></div></div>
+      <h2 class="lp-display">Upgrade Account</h2>
+      <p class="sub2">Unlock more promotion features and grow your business.</p>
+    </div>
+
+    <div class="cc first kbc">
+      <div class="kt"><span><em>Key Benefits</em> of Upgrade</span></div>
+      <div class="bnf2">
+        <div class="bnf"><svg class="dc" viewBox="0 0 60 60"><circle cx="30" cy="30" r="20"/><circle class="r" cx="30" cy="30" r="8"/><circle cx="12" cy="44" r="7"/><circle cx="48" cy="44" r="7"/></svg><b>Smarter promotion</b><span>Unlock more traffic and keep growing, right after you upgrade.</span></div>
+        <div class="bnf"><svg class="dc" viewBox="0 0 60 60"><circle cx="30" cy="30" r="20"/><circle class="r" cx="30" cy="30" r="8"/><path d="M30 2v12M30 46v12M2 30h12M46 30h12"/></svg><b>Longer promotion</b><span>Run campaigns longer with pro ad tools that are easier to manage.</span></div>
+      </div>
+      <div class="kt" style="margin-top:26px"><span><em>Exclusive Privileges</em> of Upgrade</span></div>
+      <div class="pv4"><div class="pv"><span class="pic"><i class="sh"></i><svg viewBox="0 0 36 36"><path class="k" d="M7 21v-4a11 11 0 0 1 22 0v4"/><rect class="k" x="5" y="19" width="6" height="9" rx="3"/><rect class="k" x="25" y="19" width="6" height="9" rx="3"/><path class="r" d="M28 28c0 3-3 4.5-7 4.5"/><circle class="rf" cx="19.5" cy="32.5" r="2"/></svg></span>Customer support</div><div class="pv"><span class="pic"><i class="sh"></i><svg viewBox="0 0 36 36"><path class="k" d="M9 5h18v26l-9-6-9 6z"/><path class="rf" d="M18 10.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z"/></svg></span>E-commerce</div><div class="pv"><span class="pic"><i class="sh"></i><svg viewBox="0 0 36 36"><circle class="k" cx="18" cy="18" r="13"/><path class="r" d="M12.5 23v-7a2.5 2.5 0 0 1 5 0v4a2.5 2.5 0 0 0 5 0v-7"/><circle class="rf" cx="12.5" cy="23.5" r="1.8"/><circle class="rf" cx="22.5" cy="12.5" r="1.8"/></svg></span>Local stores</div><div class="pv"><span class="pic"><i class="sh"></i><svg viewBox="0 0 36 36"><rect class="k" x="5" y="5" width="26" height="26" rx="7"/><path class="k" d="M12 24v-4M18 24v-11"/><path class="r" d="M24 24v-7"/></svg></span>Lead insights</div></div>
+      <button class="va" data-act="show-all">View All Features<svg class="i s16"><use href="#chev"/></svg></button>
+    </div>
+
+    <div class="cc">
+      <h3>Who's Growing After Upgrading</h3>
+      <div class="ds">See how accounts like yours grew after upgrading.</div>
+      <div class="seg"><span class="on" data-tab="0">Individual Creators</span><span data-tab="1">Business Owners</span></div>
+      <div class="cases on">
+          <div class="case"><span class="av img3"></span><div class="who"><b>Mia Chen</b><span>Beauty creator · 30 days</span></div><div class="kpi"><div class="num">+240%</div><div class="lbl">Video views</div></div></div>
+          <div class="case"><span class="av img2"></span><div class="who"><b>Kai Travels</b><span>Travel vlogger · 30 days</span></div><div class="kpi"><div class="num">3.1×</div><div class="lbl">New followers</div></div></div>
+          <div class="case"><span class="av img5"></span><div class="who"><b>Lena Cooks</b><span>Food creator · 30 days</span></div><div class="kpi"><div class="num">+186%</div><div class="lbl">Profile visits</div></div></div>
+      </div>
+      <div class="cases">
+          <div class="case"><span class="av img1"></span><div class="who"><b>Bloom &amp; Co. Florist</b><span>Local shop · 30 days</span></div><div class="kpi"><div class="num">3.2×</div><div class="lbl">Store visits</div></div></div>
+          <div class="case"><span class="av img4"></span><div class="who"><b>Lin's Noodle House</b><span>Restaurant · 30 days</span></div><div class="kpi"><div class="num">1,280</div><div class="lbl">Customer leads</div></div></div>
+          <div class="case"><span class="av img6"></span><div class="who"><b>Nova Home Decor</b><span>Home goods · 30 days</span></div><div class="kpi"><div class="num">2.6×</div><div class="lbl">Ad ROI</div></div></div>
+      </div>
+      <div class="case-fn">Results vary by account. Examples are for illustration only.</div>
+    </div>
+
+    <div class="cc">
+      <h3>How to Upgrade</h3>
+      <div class="ds">To upgrade your account, you need to complete identity verification.</div>
+      <div class="mats">
+        <div class="mat"><img src="assets/ill/verify-id.png" alt="">Personal ID</div>
+        <div class="mat"><img src="assets/ill/verify-business.png" alt="">Business License</div>
+      </div>
+      <div class="rv"><svg class="i s16" style="margin-top:1px"><use href="#info"/></svg>After you submit your information, you'll need to wait for the review result.</div>
+    </div>
+
+    <div class="cc" style="padding-bottom:4px">
+      <h3>Frequently Asked Questions</h3>
+      <div style="margin-top:4px">
+        <details class="q1"><summary>Who can upgrade their account?<svg class="i s18"><use href="#down"/></svg></summary><p>Individuals and businesses can upgrade. Individuals verify with a personal ID, and businesses verify with a business license.</p></details>
+        <details><summary>What documents are required?<svg class="i s18"><use href="#down"/></svg></summary><p>A valid government-issued personal ID, such as a national ID card or passport, or a valid business license.</p></details>
+        <details><summary>How long does verification take?<svg class="i s18"><use href="#down"/></svg></summary><p>Most reviews are completed within 3 business days. We'll notify you as soon as there's a result.</p></details>
+        <details><summary>What happens after upgrading?<svg class="i s18"><use href="#down"/></svg></summary><p>You'll get access to advanced advertising tools and additional promotion services. Available features may vary by account eligibility.</p></details>
+      </div>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+  <div class="lp-foot">
+    <div class="t-small">Account verification is required to access advanced features.</div>
+    <a class="btn pri pill block" href="identity-verification.html">Upgrade Now</a>
+  </div>
+  <div class="home-ind" style="background:#fff"><i></i></div>
+  <div class="sheet-wrap">
+    <div class="mask" data-act="hide-all"></div>
+    <div class="sheet">
+      <div class="grab"></div>
+      <div class="hd"><h3>All Features</h3><svg class="i" data-act="hide-all"><use href="#close"/></svg></div>
+      <div class="ds">Unlock these features after upgrading.</div>
+      <div class="ug">
+        <div class="gi"><span class="ti"><svg class="i"><use href="#trend"/></svg></span>Richer Traffic</div>
+        <div class="gi"><span class="ti"><svg class="i"><use href="#clock"/></svg></span>Longer Cycle</div>
+        <div class="gi"><span class="ti"><svg class="i"><use href="#shop"/></svg></span>Lead Collection</div>
+        <div class="gi"><span class="ti"><svg class="i"><use href="#headset"/></svg></span>Customer Support</div>
+        <div class="gi"><span class="ti"><svg class="i"><use href="#lead"/></svg></span>Business Analyze</div>
+        <div class="gi"><span class="ti"><svg class="i"><use href="#video"/></svg></span>Video Ads Promotion</div>
+      </div>
+      <a class="btn pri pill block" href="identity-verification.html" style="font-size:17px;text-decoration:none">Upgrade Now</a>
+    </div>
+  </div>
+</template>
+
+<!-- ============ 方案 3 ============ -->
+<template id="tpl3">
+  <div class="sb" style="background:#565C67;color:#fff"><span>9:41</span><span class="r"><svg style="width:18px;height:12px"><use href="#signal"/></svg><svg style="width:17px;height:12.3px"><use href="#wifi"/></svg><svg style="width:28px;height:13px"><use href="#battery"/></svg></span></div>
+  <div class="body">
+    <div class="hr-gray">
+      <img class="man" src="assets/ill/real-upgrade-man.png" alt="">
+      <div class="nav" style="padding:0;height:44px;margin-bottom:10px"><svg class="i" style="color:#fff"><use href="#back"/></svg><div class="r"><svg class="i" style="color:#fff"><use href="#help"/></svg></div></div>
+      <h2 class="lp-display">Upgrade<br>Account</h2>
+      <div class="st">Upgrade to unlock more features.</div>
+    </div>
+    <div class="cc first">
+      <h3>Unlock More Features</h3>
+      <div class="ds">Upgraded accounts get access to more features and services.</div>
+      <div class="vg">
+        <div><svg class="i"><use href="#sparkle"/></svg>More features</div>
+        <div><svg class="i"><use href="#tool"/></svg>More tools</div>
+        <div><svg class="i"><use href="#headset"/></svg>More services</div>
+      </div>
+    </div>
+    <div class="cc">
+      <h3>How to Upgrade</h3>
+      <div class="ds">Complete identity verification to upgrade your account.</div>
+    </div>
+    <div class="cc" style="padding-bottom:4px">
+      <h3>Frequently Asked Questions</h3>
+      <div style="margin-top:4px">
+        <details><summary>Who can upgrade their account?<svg class="i s18"><use href="#down"/></svg></summary><p>Individuals and businesses can upgrade. Individuals verify with a personal ID, and businesses verify with a business license.</p></details>
+        <details><summary>What documents are required?<svg class="i s18"><use href="#down"/></svg></summary><p>A valid government-issued personal ID, such as a national ID card or passport, or a valid business license.</p></details>
+        <details><summary>How long does verification take?<svg class="i s18"><use href="#down"/></svg></summary><p>Most reviews are completed within 3 business days. We'll notify you as soon as there's a result.</p></details>
+        <details><summary>What happens after upgrading?<svg class="i s18"><use href="#down"/></svg></summary><p>You'll get access to advanced advertising tools and additional promotion services. Available features may vary by account eligibility.</p></details>
+      </div>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+  <div class="lp-foot">
+    <div class="t-small">Account verification is required to access advanced features.</div>
+    <a class="btn pri pill block" href="identity-verification.html">Upgrade Now</a>
+  </div>
+  <div class="home-ind" style="background:#fff"><i></i></div>
+</template>
+
+<script>
+function selTab(tab){const cc=tab.closest('.cc');
+  cc.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===tab));
+  cc.querySelectorAll('.cases').forEach((x,i)=>x.classList.toggle('on',i==+tab.dataset.tab));}
+function setAcc(ph,acc){
+  ph.classList.toggle('biz',acc==='biz');
+  ph.querySelectorAll('[data-acc]').forEach(x=>x.classList.toggle('on',x.dataset.acc===acc));
+  const t=ph.querySelector('[data-tab="'+(acc==='biz'?1:0)+'"]'); if(t) selTab(t);}
+const notes={
+ 4:[
+  ['1','First screen · Individual creator','<li>Rebuilt from the final Figma design: a light pink gradient across the top fades down into light grey, with a 3D coin illustration to the right of the title.</li><li>Account type: two 119pt-tall selection cards with the name and a one-line description at the top left and a mascot at the bottom right. Selected = white background + red outline + colored mascot. Unselected = light grey background + grey mascot.</li><li>The light pink panel below points at the selected account type with a small pointer: a heading (“Promote like a pro” / “Grow your business”) and three goals as solid red icons with short labels in one row, then a white “Verify with” strip. It is about 36pt shorter than the earlier checklist.</li><li>The illustrations are cropped from Figma screenshots for now and are low resolution. Replace assets/ill/ul-*.png with proper exports.</li>','vp'],
+  ['2','Full page · Individual creator','<li>“What you’ll unlock”: “Before vs. after upgrade” with a grey 3 → red 6, and a yellow “2×” pill plus an arrow in between.</li><li>Below is a 2 × 3 grid: 56pt light grey rounded tiles + solid grey icons + names, followed by a grey pill button “View benefit details” (not wired to a sheet yet).</li><li>“What other creators are saying”: two rows of light grey quote pills scroll slowly sideways.</li>','long'],
+  ['3','Full page · Business · FAQ expanded','<li>The Business card subtitle is now “Verified shop”.</li><li>“What you’ll unlock” has two feature cards: Shoppable videos (grey video mock + “Your product” label) and Customer inquiries (the illustration from Figma).</li><li>Below are 3 business cases, and the first FAQ item is expanded.</li>','long','biz']],
+ 1:[
+  ['1','First screen','<li>Red flame “+” hero (same as Option 2): the DOU+ badge is removed, and a 600-weight subtitle sits under the title and may overlap the plus.</li><li>The comparison card moves up 28pt over the hero, so the big <b>3 → 6</b> is visible on the first screen.</li><li>“Upgrade for Free” and the note stick to the bottom.</li>'],
+  ['2','Full page','<li>Before upgrade: grey background + grey minus. After upgrade: off-white background + yellow check.</li>']],
+ '1b':[
+  ['1','First screen','<li>Only the hero changes: black #0B0B0B background + gold (#FFB020) flame plus, same composition as Option 1, for a black-and-gold feel.</li><li>The white card, comparison content and sticky button are identical to Option 1.</li>'],
+  ['2','Full page','<li>Same as Option 1.</li>']],
+ 2:[
+  ['1','First screen','<li>Same red flame hero as Option 1: title + 600-weight subtitle.</li><li>The first white card “Why Upgrade Your Account?” moves up over the hero. The content area is light grey with white cards.</li><li>A “View All Features” entry at the bottom of the Why card opens a half-screen sheet.</li><li>“Upgrade Now” sticks to the bottom.</li>'],
+  ['2','Full page · FAQ expanded','<li>“Who’s Growing After Upgrading” cases: a segmented tab switches between Individual Creators and Business Owners, each showing 3 static cases (avatar + name / type + red figure on the right).</li><li>“How to Upgrade”: the two verification documents reuse the illustrations from the verification flow, with a note below that review takes time.</li><li>FAQ items expand and collapse on tap (the first one is expanded here, and you can tap them in the browser).</li>'],
+  ['3','All features · Half-screen sheet','<li>Tapping “View All Features” opens a 3 × 2 grid with icons on top and names below.</li><li>Tap the scrim or the × at the top right to close. The sheet also has “Upgrade Now”.</li>']],
+ '2b':[
+  ['1','First screen','<li>Same red flame hero as Option 2. Only the first white card changes.</li><li>The card has a thin red gradient line on top. Section titles are centered between two fading hairlines, with the key words in red: “<b>Key Benefits</b> of Upgrade” and “<b>Exclusive Privileges</b> of Upgrade”.</li><li>Key Benefits: two light grey 12pt tiles, each with a bold title, a short description and a faint line icon cropped at the bottom right.</li><li>Exclusive Privileges: 4 icons in one row (black outline + red accent, with a light grey rounded block offset behind) and a short title under each: Customer support / E-commerce / Local stores / Lead insights.</li><li>“View All Features” stays at the bottom of the card and opens the same sheet as Option 2.</li>'],
+  ['2','Full page · FAQ expanded','<li>Everything below the first card is the same as Option 2: growth cases (Individual Creators / Business Owners tabs), How to Upgrade, and FAQ.</li>']],
+ 3:[
+  ['1','First screen','<li>Grey hero + 3D character illustration.</li><li>The copy only says “unlock more features”: More features / More tools / More services. Users can’t tell what they would actually gain.</li><li>This is the control version, used to compare against Options 1 and 2 and see how much “naming the benefits” affects conversion.</li>'],
+  ['2','Full page','<li>No before/after comparison, no specific benefits and no explanation of verification documents.</li><li>An FAQ is added at the bottom (4 questions, expand / collapse), with the same content as Option 2.</li>']]
+};
+for(const k of [4,1,'1b',2,'2b',3]){
+  const tpl=document.getElementById('tpl'+k), flow=document.getElementById('flow'+k);
+  for(const [no,label,li,mode,acc] of notes[k]){
+    const shot=document.createElement('div'); shot.className='shot';
+    const scr=document.createElement('div');
+    scr.className='scr phone '+(mode||(no==='2'?'long':'vp'))+(k===2&&no==='3'?' show-all':'')+(k===4?' v4':'');
+    scr.appendChild(tpl.content.cloneNode(true));
+    if(((k===2||k==='2b')&&no==='2')||(k===4&&no==='3')){const d=scr.querySelector('details.q1'); if(d) d.open=true;}
+    if(acc) setAcc(scr,acc);
+    shot.appendChild(scr);
+    shot.insertAdjacentHTML('beforeend',`<div class="note"><b><i>${no}</i>${label}</b><ul>${li}</ul></div>`);
+    flow.appendChild(shot);
+  }
+}
+/* ---------- 可交互原型 ---------- */
+(function(){
+  const ph=document.getElementById('live4'); if(!ph) return;
+  ph.appendChild(document.getElementById('tpl4').content.cloneNode(true));
+  ph.insertAdjacentHTML('beforeend','<div class="lvbar"><svg class="i"><use href="#back"/></svg><b>Unlock more with DOU+</b><svg class="i"><use href="#help"/></svg></div>');
+  const sc=ph.querySelector('.body');
+  // 标题栏随滚动连续淡入淡出（100→150pt），回到顶部必然归零
+  let tk=0;
+  const upd=()=>{tk=0;const y=sc.scrollTop,t=Math.min(1,Math.max(0,(y-100)/50));ph.style.setProperty('--t',t.toFixed(3));ph.classList.toggle('scrolled',t>.5);};
+  sc.addEventListener('scroll',()=>{if(!tk) tk=requestAnimationFrame(upd);},{passive:true});
+  upd();
+  // 鼠标拖拽滚动 + 惯性
+  let down=false,moved=0,lastY=0,lastT=0,v=0,raf=0;
+  sc.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('summary')) return;
+    down=true;moved=0;lastY=e.clientY;lastT=performance.now();v=0;cancelAnimationFrame(raf);
+  });
+  window.addEventListener('pointermove',e=>{
+    if(!down) return;
+    const dy=e.clientY-lastY,now=performance.now();
+    moved+=Math.abs(dy);
+    if(moved>4) ph.classList.add('drag');
+    sc.scrollTop-=dy; v=dy/Math.max(1,now-lastT); lastY=e.clientY; lastT=now;
+  });
+  window.addEventListener('pointerup',()=>{
+    if(!down) return; down=false; ph.classList.remove('drag');
+    if(performance.now()-lastT>80) v=0;
+    let vel=v*16;
+    const step=()=>{ if(Math.abs(vel)<.3) return; sc.scrollTop-=vel; vel*=.94; raf=requestAnimationFrame(step); };
+    step();
+  });
+  // 触控光标
+  const cur=document.createElement('div'); cur.className='tcur'; document.body.appendChild(cur);
+  ph.addEventListener('pointermove',e=>{ if(e.pointerType!=='mouse') return; cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`; cur.classList.add('on'); });
+  ph.addEventListener('pointerleave',()=>cur.classList.remove('on','down'));
+  ph.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse') cur.classList.add('down'); });
+  window.addEventListener('pointerup',()=>cur.classList.remove('down'));
+  window.addEventListener('pointermove',e=>{ if(down) cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`; });
+  // 拖动后不触发点击
+  ph.addEventListener('click',e=>{ if(moved>6){e.stopPropagation();e.preventDefault();moved=0;} },true);
+})();
+document.addEventListener('click',e=>{
+  const tab=e.target.closest('[data-tab]');
+  if(tab){selTab(tab);return;}
+  const op=e.target.closest('[data-acc]');
+  if(op){setAcc(op.closest('.phone'),op.dataset.acc);return;}
+  const t=e.target.closest('[data-act]'); if(!t) return;
+  const ph=t.closest('.phone'); if(!ph) return;
+  ph.classList.toggle('show-all',t.dataset.act==='show-all');
+});
+</script>
+
+<!-- ?folio: Gia's portfolio shows only the interactive phone (Option 4) -->
+<style>
+  html.folio, html.folio body { background: transparent !important; overflow: hidden; margin: 0; }
+  html.folio .wrap { padding: 0 !important; margin: 0 !important; max-width: none !important; }
+  html.folio .wrap > *:not(.lvwrap), html.folio .lvtips { display: none !important; }
+  html.folio .lvwrap { display: block !important; padding: 0 !important; margin: 0 !important; background: transparent !important; }
+  html.folio .lvwrap .shot { margin: 0 !important; background: transparent !important; box-shadow: none !important; }
+</style>
+<script>
+(() => {
+  if (!new URLSearchParams(location.search).has('folio')) return;
+  document.documentElement.classList.add('folio');
+  // the CTA would leave for the verification flow; keep the reader on the landing page
+  document.addEventListener('click', e => { const a = e.target.closest('a[href]'); if (a) e.preventDefault(); }, true);
+  // tell the portfolio the reader has touched the prototype (hides its "Try me" hint)
+  addEventListener('pointerdown', () => parent.postMessage({ folio: true, touched: true }, '*'), { once: true });
+  // wheel turns the phone can't use go back to the portfolio page
+  const canScroll = (el, dy) => {
+    for (; el && el !== document.body; el = el.parentElement) {
+      const o = getComputedStyle(el).overflowY;
+      if ((o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight + 1)
+        if (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1) return true;
+    }
+    return false;
+  };
+  addEventListener('wheel', e => {
+    if (canScroll(e.target, e.deltaY)) return;
+    e.preventDefault();
+    parent.postMessage({ folio: true, wheel: e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY }, '*');
+  }, { passive: false });
+})();
+</script>
+</body>
+</html>

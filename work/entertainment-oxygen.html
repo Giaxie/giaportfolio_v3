@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Entertainment Oxygen — Gia Xie</title>
+<meta name="description" content="Case study: Entertainment Oxygen — From Execution to Influence: Design at EO. Gia Xie rebuilt EO's brand and product experience to support scalability." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wdth,wght@12..36,75..150,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="case.css" />
+<style>
+  :root { --accent: #B39BFF; --accent-fill: #9B7BFF; --accent-soft: #DDD2FF; --on-fill: #130733; --selection-bg: #9B7BFF; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tabs button { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; color: var(--l2); background: transparent; border: 0; outline: 1px solid var(--l4); outline-offset: -1px; padding: 8px 12px; cursor: pointer; transition: color .3s, background .3s; }
+  .tabs button:hover { color: var(--l1); }
+  .tabs button[aria-selected="true"] { background: var(--accent-fill); color: var(--on-fill); outline-color: var(--accent-fill); }
+  .gallery { display: grid; gap: 16px; }
+  @media (min-width: 768px) { .gallery { grid-template-columns: 1fr 1fr; } }
+  .proto iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+
+<canvas id="reveal" aria-hidden="true"></canvas>
+
+<header>
+  <div class="bar">
+    <a class="logo hit" href="../index.html"><span data-scramble data-letter="40" data-colors="0">gia</span><span data-scramble data-letter="40" data-colors="0">.xie</span></a>
+    <nav class="top">
+      <a class="hit" href="../index.html#work"><span data-scramble data-colors="0">Work</span></a>
+      <a class="hit" href="../index.html#vibe"><span data-scramble data-colors="0">Vibe Coding</span></a>
+      <a class="hit" href="../index.html#about"><span data-scramble data-colors="0">About</span></a>
+      <a class="hit" href="../assets/docs/resume_gia.pdf" target="_blank" rel="noopener"><span data-scramble data-colors="0">Resume</span></a>
+    </nav>
+    <a class="back hit" href="../index.html#work"><span data-scramble data-colors="0">← All work</span></a>
+  </div>
+</header>
+
+<div class="scroller" id="scroller">
+  <div class="content-wrap">
+
+    <!-- ============ HERO ============ -->
+    <section class="case-top">
+      <a class="backbtn" href="../index.html#work" aria-label="Go back to selected works"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg></a>
+    </section>
+
+    <!-- ============ CASE BODY ============ -->
+    <div class="case">
+      <aside class="rail" aria-label="Sections">
+        <ol>
+          <li><button data-goto="#context"><span>01</span><span>Context</span></button></li>
+          <li><button data-goto="#the-gap"><span>02</span><span>The Gap</span></button></li>
+          <li><button data-goto="#design-challenge"><span>03</span><span>Design Challenge</span></button></li>
+          <li><button data-goto="#solution"><span>04</span><span>Solution</span></button></li>
+          <li><button data-goto="#outcome"><span>05</span><span>Outcome &amp; Reflection</span></button></li>
+        </ol>
+      </aside>
+
+      <div class="content">
+
+        <!-- 01 CONTEXT -->
+        <section class="sec" id="context">
+          <div class="block hero">
+            <div class="crumb"><span data-scramble data-letter="20" data-colors="0">Case 04</span><b data-scramble data-letter="20" data-colors="0">Entertainment Oxygen</b><span data-scramble data-letter="20" data-colors="0">Brand &amp; product system</span></div>
+            <h1 class="case-title">
+              <span data-scramble data-letter="30">From Execution to Influence:</span>
+              <span class="acc" data-scramble data-start="350" data-letter="30">Design at EO</span>
+            </h1>
+            <figure class="cover">
+              <div class="frame" style="aspect-ratio:2000/1207"><img src="../assets/work_eo/header.jpg" alt="EO hero" /></div>
+              <figcaption><b>Fig. 00</b><span>Entertainment Oxygen — eoFlix and CineLot.</span></figcaption>
+            </figure>
+            <div class="facts">
+              <div class="facts-l">
+                <div class="fact"><div class="k">Role</div><div class="v">Lead Product Designer</div></div>
+                <div class="fact"><div class="k">Time</div><div class="v">2025</div></div>
+              </div>
+              <div class="fact"><div class="k">Impacts</div><div class="v">Rebuilt EO’s brand and product experience to support scalability, improve user trust, and align XFN workflows.</div></div>
+            </div>
+          </div>
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Context</span></div>
+            <h2 class="h2">A Growing Platform in the <span class="acc" data-scramble data-start="250" data-letter="26">Film Industry</span></h2>
+            <p class="body">Entertainment Oxygen (EO) is a digital platform founded in 2022, providing online services for the film industry, including festival management, film distribution, and creator support. Before I joined, the platform had already been operating for some time, serving filmmakers and festival organizers. While the core business was functional and growing, <strong data-scramble data-start="350" data-letter="12">the product and brand foundation had not been systematically designed to scale.</strong></p>
+            <figure>
+              <div class="frame" style="aspect-ratio:1080/416"><img src="../assets/work_eo/context.jpg" alt="EO platform context" loading="lazy" /></div>
+              <figcaption><b>Fig. 01</b><span>EO platform context.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 02 THE GAP -->
+        <section class="sec" id="the-gap">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">The problem</span></div>
+            <h2 class="h2">Scaling Pressure Exposed <span class="acc" data-scramble data-start="250" data-letter="26">Gaps in Brand &amp; Experience</span></h2>
+            <p class="body">As competition in the film platform space intensified, EO began to face increasing pressure—not only in terms of product capability, but also in how it presented itself as a brand. The lack of a cohesive design system, polished user experience, and structured workflow started to impact both user perception and internal efficiency, <strong data-scramble data-start="350" data-letter="12">making it harder for EO to compete and scale effectively.</strong></p>
+            <figure>
+              <div class="frame marquee"><div class="track">
+                <img src="../assets/work_eo/c1.png" alt="Brand and experience gap 1" />
+                <img src="../assets/work_eo/c2.png" alt="Brand and experience gap 2" />
+                <img src="../assets/work_eo/c3.png" alt="Brand and experience gap 3" />
+                <img src="../assets/work_eo/c1.png" alt="" aria-hidden="true" />
+                <img src="../assets/work_eo/c2.png" alt="" aria-hidden="true" />
+                <img src="../assets/work_eo/c3.png" alt="" aria-hidden="true" />
+              </div></div>
+              <figcaption><b>Fig. 02</b><span>Brand and experience gaps in the existing product.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 03 DESIGN CHALLENGE -->
+        <section class="sec" id="design-challenge">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Defining the Brand Identity</span></div>
+            <h2 class="h2">Unifying EO’s Ecosystem Under <span class="acc" data-scramble data-start="250" data-letter="26">One Visual System</span></h2>
+            <p class="body">EO includes two core products—eoFlix (film viewing &amp; creator platform) and CineLot (festival B2B platform). I defined a unified brand direction and redesigned the logo system to create <strong data-scramble data-start="350" data-letter="12">a consistent and scalable identity across both.</strong></p>
+            <figure>
+              <div class="frame" style="aspect-ratio:2000/1124"><img src="../assets/work_eo/logo-system.jpg" alt="EO brand logo overview" loading="lazy" /></div>
+              <figcaption><b>Fig. 03</b><span>EO brand logo overview.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="frame" style="aspect-ratio:3/2"><span class="chip">Brand motion</span>
+                <video data-src="../assets/work_eo/brand-motion.mp4" poster="../assets/work_eo/brand-motion.jpg" muted loop playsinline></video></div>
+              <figcaption><b>Fig. 04</b><span>The new brand in motion across EO’s products.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="pair">
+                <div class="frame" style="aspect-ratio:2000/966"><span class="chip">eoFlix</span><img src="../assets/work_eo/eoflix-logo.jpg" alt="eoFlix logo" loading="lazy" /></div>
+                <div class="frame" style="aspect-ratio:2000/966"><span class="chip">CineLot</span><img src="../assets/work_eo/cinelot-logo.jpg" alt="CineLot logo" loading="lazy" /></div>
+              </div>
+              <figcaption><b>Fig. 05</b><span>eoFlix and CineLot logos.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="frame proto" style="aspect-ratio:16/9"><span class="chip">Prototype</span>
+                <iframe data-proto="https://embed.figma.com/proto/Hro35jpiFmaX1ZXFwdqRx9/prototype?node-id=446-5777&amp;p=f&amp;viewport=170%2C-86%2C0.15&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=446%3A64&amp;embed-host=share" title="EO brand prototype" allowfullscreen></iframe></div>
+              <figcaption><b>Fig. 06</b><span>EO brand prototype (interactive).</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 04 SOLUTION -->
+        <section class="sec" id="solution">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Building the product experience</span></div>
+            <h2 class="h2">Creating a <span class="acc" data-scramble data-start="250" data-letter="26">Cohesive Interface</span></h2>
+            <p class="body">Based on the new brand, I redesigned key product pages to improve clarity and consistency. This resulted in a more polished experience and <strong data-scramble data-start="350" data-letter="12">a stronger sense of product trust.</strong></p>
+            <figure>
+              <div class="tabs" role="tablist" aria-label="Product experience views">
+                <button role="tab" aria-selected="true" data-src="../assets/work_eo/browsing.jpg" data-alt="Festival browsing experience">Browsing</button>
+                <button role="tab" aria-selected="false" data-src="../assets/work_eo/details.jpg" data-alt="Product details">Details</button>
+                <button role="tab" aria-selected="false" data-src="../assets/work_eo/monetization.jpg" data-alt="Monetization">Monetization</button>
+              </div>
+              <div class="frame" id="tabframe" role="tabpanel" style="aspect-ratio:2000/702"><img src="../assets/work_eo/browsing.jpg" alt="Festival browsing experience" loading="lazy" /></div>
+              <figcaption><b>Fig. 07</b><span>Key product pages: browsing, details, and monetization.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 05 OUTCOME -->
+        <section class="sec" id="outcome">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Outcome &amp; Reflection</span></div>
+            <h2 class="h2">A stronger foundation <span class="acc" data-scramble data-start="250" data-letter="26">for EO to scale</span></h2>
+            <p class="body">The work established a clearer brand system and more consistent product experience across EO’s ecosystem—giving the team <strong data-scramble data-start="350" data-letter="12">a shared visual language</strong> and a stronger foundation for future growth.</p>
+            <figure>
+              <div class="gallery">
+                <div class="frame" style="aspect-ratio:4/3"><img src="../assets/work_eo/m1.jpg" alt="EO gallery 1" loading="lazy" /></div>
+                <div class="frame" style="aspect-ratio:4/3"><img src="../assets/work_eo/m2.jpg" alt="EO gallery 2" loading="lazy" /></div>
+                <div class="frame" style="aspect-ratio:4/3"><img src="../assets/work_eo/m3.jpg" alt="EO gallery 3" loading="lazy" /></div>
+                <div class="frame" style="aspect-ratio:4/3"><img src="../assets/work_eo/m4.jpg" alt="EO gallery 4" loading="lazy" /></div>
+                <div class="frame" style="aspect-ratio:4/3"><img src="../assets/work_eo/m5.jpg" alt="EO gallery 5" loading="lazy" /></div>
+                <div class="frame" style="aspect-ratio:4/3"><img src="../assets/work_eo/m6.jpg" alt="EO gallery 6" loading="lazy" /></div>
+                <div class="frame" style="aspect-ratio:4/3"><img src="../assets/work_eo/m7.jpg" alt="EO gallery 7" loading="lazy" /></div>
+                <div class="frame" style="aspect-ratio:4/3"><img src="../assets/work_eo/m8.jpg" alt="EO gallery 8" loading="lazy" /></div>
+              </div>
+              <figcaption><b>Fig. 08</b><span>Gallery.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+      <aside class="ticks" id="ticks" aria-hidden="true"></aside>
+    </div>
+
+    <!-- ============ NEXT ============ -->
+    <section class="more">
+      <div class="more-in">
+        <h2 class="more-h" data-scramble data-letter="30" data-colors="0">More Projects</h2>
+        <div class="more-grid">
+          <a class="more-card" href="ads-design-system.html">
+            <div class="frame" style="aspect-ratio:16/9"><img src="../assets/covers/ds.jpg" alt="Ads Design System" loading="lazy" /></div>
+            <div class="more-meta"><span>Ads Design System</span><span>TikTok ↗</span></div>
+          </a>
+          <a class="more-card" href="vicino-ai.html">
+            <div class="frame" style="aspect-ratio:16/9"><img src="../assets/covers/vicino.jpg" alt="Vicino AI" loading="lazy" /></div>
+            <div class="more-meta"><span>Vicino AI</span><span>Founding Designer ↗</span></div>
+          </a>
+        </div>
+        <div class="foot"><a href="../index.html#work">← All work</a><span>© 2026 Gia Xie</span><a href="https://www.linkedin.com/in/giaxie888" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="case.js"></script>
+<script>
+(() => {
+  // product experience tabs: swap the image inside one frame
+  const img = document.querySelector('#tabframe img');
+  const btns = document.querySelectorAll('.tabs button');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
+    img.src = b.dataset.src; img.alt = b.dataset.alt;
+  }));
+  btns.forEach(b => { const i = new Image(); i.src = b.dataset.src; });
+  // load the Figma prototype only when it nears the viewport
+  const f = document.querySelector('iframe[data-proto]');
+  if (f) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.src = f.dataset.proto; o.disconnect(); } }, { root: document.getElementById('scroller'), rootMargin: '600px 0px' }).observe(f);
+})();
+</script>
+</body>
+</html>

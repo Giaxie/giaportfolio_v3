@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mobile Promote — Gia Xie</title>
+<meta name="description" content="Building mobile advertising for local businesses at TikTok: helping local businesses grow through scalable, easy-to-use advertising without adding complexity." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wdth,wght@12..36,75..150,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="case.css" />
+<style>
+  :root {
+    --accent: #FE2C55;
+    --accent-fill: #FE2C55;
+    --accent-soft: #FFA3B5;
+    --on-fill: #2B0009;
+    --selection-bg: #FE2C55;
+  }
+  .hero-sub { max-width: 720px; }
+  .fact .v b { color: var(--l1); font-weight: 600; }
+  .lottie { position: absolute; inset: 0; }
+  .lottie svg { display: block; }
+  .marquee.tall img { height: clamp(260px, 34vw, 480px); box-shadow: none; }
+  /* research barriers */
+  .barrier .fig { font-weight: 700; font-variation-settings: "wdth" 120; font-size: clamp(36px, 4vw, 52px); line-height: 1; color: var(--accent); }
+  .barrier .meter { height: 4px; background: var(--l4); margin: 6px 0 4px; }
+  .barrier .meter i { display: block; height: 100%; width: var(--w); background: var(--accent-fill); }
+  .barrier h3 { margin-top: 8px; }
+  .stat .t small { display: block; color: var(--l3); }
+  .stat .n { font-size: clamp(40px, 4.6vw, 72px); white-space: nowrap; }
+  /* gallery */
+  .gal { display: grid; gap: 12px; }
+  .gal-row { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  .gal-col { display: grid; gap: 12px; align-content: start; }
+  @media (min-width: 640px) { .gal-row { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .gal-row.q4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .gal-row .span2 { grid-column: span 2; } }
+  /* reflection shift */
+  .shift { display: grid; gap: 24px; }
+  @media (min-width: 768px) { .shift { grid-template-columns: 1fr 1fr; gap: 0; } .shift > div + div { border-left: 1px solid var(--l4); padding-left: 24px; } .shift > div:first-child { padding-right: 24px; } }
+  .shift .flow { justify-content: flex-start; }
+  .shift .flow.next span { border-color: var(--accent-fill); color: var(--l1); }
+</style>
+</head>
+<body>
+
+<canvas id="reveal" aria-hidden="true"></canvas>
+
+<header>
+  <div class="bar">
+    <a class="logo hit" href="../index.html"><span data-scramble data-letter="40" data-colors="0">gia</span><span data-scramble data-letter="40" data-colors="0">.xie</span></a>
+    <nav class="top">
+      <a class="hit" href="../index.html#work"><span data-scramble data-colors="0">Work</span></a>
+      <a class="hit" href="../index.html#vibe"><span data-scramble data-colors="0">Vibe Coding</span></a>
+      <a class="hit" href="../index.html#about"><span data-scramble data-colors="0">About</span></a>
+      <a class="hit" href="../assets/docs/resume_gia.pdf" target="_blank" rel="noopener"><span data-scramble data-colors="0">Resume</span></a>
+    </nav>
+    <a class="back hit" href="../index.html#work"><span data-scramble data-colors="0">← All work</span></a>
+  </div>
+</header>
+
+<div class="scroller" id="scroller">
+  <div class="content-wrap">
+
+    <!-- ============ HERO ============ -->
+    <section class="case-top">
+      <a class="backbtn" href="../index.html#work" aria-label="Go back to selected works"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg></a>
+    </section>
+
+    <!-- ============ CASE BODY ============ -->
+    <div class="case">
+      <aside class="rail" aria-label="Sections">
+        <ol>
+          <li><button data-goto="#context"><span>01</span><span>Context</span></button></li>
+          <li><button data-goto="#ecosystem"><span>02</span><span>Ecosystem</span></button></li>
+          <li><button data-goto="#research"><span>03</span><span>Research</span></button></li>
+          <li><button data-goto="#separate"><span>04</span><span>01 Separate</span></button></li>
+          <li><button data-goto="#share"><span>05</span><span>02 Share</span></button></li>
+          <li><button data-goto="#systemize"><span>06</span><span>03 Systemize</span></button></li>
+          <li><button data-goto="#impact"><span>07</span><span>Impact</span></button></li>
+          <li><button data-goto="#reflection"><span>08</span><span>Reflection</span></button></li>
+        </ol>
+      </aside>
+
+      <div class="content">
+
+        <!-- 01 CONTEXT -->
+        <section class="sec" id="context">
+          <div class="block hero">
+            <div class="crumb"><span data-scramble data-letter="20" data-colors="0">Case 02</span><b data-scramble data-letter="20" data-colors="0">Mobile Promote</b><span data-scramble data-letter="20" data-colors="0">Advertising for local businesses</span></div>
+            <h1 class="case-title">
+              <span data-scramble data-letter="30">Building mobile advertising</span>
+              <span class="acc" data-scramble data-start="350" data-letter="30">for local businesses</span>
+            </h1>
+            <p class="body hero-sub">Helping local businesses grow through scalable, easy-to-use advertising—without adding complexity.</p>
+            <figure class="cover">
+              <div class="frame" style="aspect-ratio:2134/1200"><span class="chip">Mobile Promote</span>
+                <div class="lottie" data-lottie="../assets/work_promote/hero.json" aria-label="Mobile Promote product animation"></div></div>
+              <figcaption><b>Fig. 00</b><span>Mobile Promote, TikTok’s self-serve promotion tool.</span></figcaption>
+            </figure>
+            <div class="facts">
+              <div class="facts-l">
+                <div class="fact"><div class="k">Role</div><div class="v">Sole Product designer<br />Design POC</div></div>
+                <div class="fact"><div class="k">Time</div><div class="v">2025 Q2 - Present</div></div>
+              </div>
+              <div class="fact"><div class="k">Impacts</div><div class="v">Drove a <b>22%</b> lift in overall conversion, a <b>33%</b> increase in 7-day purchase rate, and reached <b>300K</b> users.</div></div>
+            </div>
+          </div>
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Context</span></div>
+            <h2 class="h2">What is <span class="acc" data-scramble data-start="250" data-letter="26">Mobile Promote?</span></h2>
+            <p class="body">Mobile Promote is TikTok’s self-serve promotion tool that helps creators, merchants, and local businesses boost content visibility and drive growth. As promotion scenarios expanded, separate tools were built across teams, creating fragmented flows and inconsistent user experiences.</p>
+            <figure>
+              <div class="pair">
+                <div class="frame" style="aspect-ratio:1056/741"><img src="../assets/work_promote/context-goal.jpg" alt="Promote goal and pack selection on mobile" loading="lazy" /></div>
+                <div class="frame" style="aspect-ratio:1056/741"><img src="../assets/work_promote/context-audience.jpg" alt="Content creator and business owner audiences" loading="lazy" /></div>
+              </div>
+              <figcaption><b>Fig. 01</b><span>Promote goal and pack selection on mobile; content creator and business owner audiences.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 02 ECOSYSTEM -->
+        <section class="sec" id="ecosystem">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">From one product to three businesses</span></div>
+            <h2 class="h2">What Started as Content Boosting Became a <span class="acc" data-scramble data-start="250" data-letter="26">Broader Advertising Ecosystem</span></h2>
+            <figure>
+              <div class="frame" style="aspect-ratio:1634/602"><img src="../assets/work_promote/ecosystem.png" alt="Before: one DOU+ tool. After: Content, Local Service, and Commerce" loading="lazy" /></div>
+              <figcaption><b>Fig. 02</b><span>Before: one DOU+ tool. After: Content, Local Service, and Commerce.</span></figcaption>
+            </figure>
+          </div>
+          <div class="block">
+            <p class="quote">How much should stay shared — and how much needs to specialize?</p>
+          </div>
+        </section>
+
+        <!-- 03 RESEARCH -->
+        <section class="sec" id="research">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Research and problem</span></div>
+            <h2 class="h2">Same Barriers. <span class="acc" data-scramble data-start="250" data-letter="26">Different Paths to Value.</span></h2>
+            <div class="cards" style="--cols:3;margin-top:42px">
+              <div class="card barrier">
+                <div class="fig" data-scramble data-letter="90">~6</div>
+                <div class="meter" style="--w:20%"><i></i></div>
+                <div class="k">Days / month</div>
+                <h3>Advertising is a side job.</h3>
+                <p>Local SMBs needed simplicity, not professional-level control.</p>
+              </div>
+              <div class="card barrier">
+                <div class="fig" data-scramble data-start="150" data-letter="90">35%</div>
+                <div class="meter" style="--w:35%"><i></i></div>
+                <div class="k">Top barrier</div>
+                <h3>Their biggest fear was wasted spend.</h3>
+                <p>Results below expectations stopped continued advertising.</p>
+              </div>
+              <div class="card barrier">
+                <div class="fig">≠</div>
+                <div class="meter" style="--w:0%"><i></i></div>
+                <div class="k">Different outcomes</div>
+                <h3>Success meant something different.</h3>
+                <p>Content → Attention<br />Local → Store Visits<br />Commerce → Sales</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 SEPARATE -->
+        <section class="sec" id="separate">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">01 · Separate</span></div>
+            <h2 class="h2 big"><span data-scramble data-letter="35">Evolve Without</span><br /><span class="acc" data-scramble data-start="200" data-letter="35">Breaking Familiarity</span></h2>
+          </div>
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">First principle</span></div>
+            <h2 class="h2">Start Where Users <span class="acc" data-scramble data-start="250" data-letter="26">Already Know</span></h2>
+            <p class="body">Rather than replacing DOU+ overnight, <strong data-scramble data-start="350" data-letter="12">we kept the familiar entry point</strong> and progressively introduced the new product structure.</p>
+            <figure>
+              <div class="frame" style="aspect-ratio:1920/1062"><span class="chip">Guidance</span>
+                <video data-src="../assets/work_promote/guidance.mp4" poster="../assets/work_promote/guidance.jpg" muted loop playsinline></video></div>
+              <figcaption><b>Fig. 03</b><span>The familiar DOU+ entry point, progressively introducing the new product structure.</span></figcaption>
+            </figure>
+          </div>
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Second principle</span></div>
+            <h2 class="h2">Introduce Change <span class="acc" data-scramble data-start="250" data-letter="26">in Context</span></h2>
+            <p class="body">New business capabilities were explained when they became relevant — instead of asking users to understand the entire ecosystem upfront.</p>
+            <figure>
+              <div class="frame marquee"><div class="track">
+                <img src="../assets/work_promote/dux-dialog-1.jpg" alt="Guided onboarding dialog 1" />
+                <img src="../assets/work_promote/dux-dialog-2.jpg" alt="Guided onboarding dialog 2" />
+                <img src="../assets/work_promote/dux-dialog-3.jpg" alt="Guided onboarding dialog 3" />
+                <img src="../assets/work_promote/dux-dialog-4.jpg" alt="Guided onboarding dialog 4" />
+                <img src="../assets/work_promote/dux-dialog-1.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_promote/dux-dialog-2.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_promote/dux-dialog-3.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_promote/dux-dialog-4.jpg" alt="" aria-hidden="true" />
+              </div></div>
+              <figcaption><b>Fig. 04</b><span>Guided onboarding dialogs.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 05 SHARE -->
+        <section class="sec" id="share">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">02 · Share &amp; Specialize</span></div>
+            <h2 class="h2">I Redesigned DOU+ While <span class="acc" data-scramble data-start="250" data-letter="26">Building Local from 0→1</span></h2>
+            <p class="body">Research showed that these merchants rarely thought like professional advertisers. I restructured the creation flow around decision priority: <strong data-scramble data-start="350" data-letter="12">start with intent, reveal only what matters, then complete the setup.</strong></p>
+            <p class="body">This clearer structure became the foundation for both the updated DOU+ experience and the new Local product.</p>
+          </div>
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">A · Promotion object</span></div>
+            <h2 class="h2">Promote the Business, <span class="acc" data-scramble data-start="250" data-letter="26">Not Just the Content</span></h2>
+            <p class="body">For creators, content was the product. For local merchants, content was the hook — <strong data-scramble data-start="350" data-letter="12">the business was the destination.</strong></p>
+            <figure>
+              <div class="frame" style="aspect-ratio:1440/810"><img src="../assets/work_promote/promotion-object.png" alt="Before and after: a creation flow that starts with the goal, then what to promote, then setup" loading="lazy" /></div>
+              <figcaption><b>Fig. 05</b><span>Before and after: a creation flow that starts with the goal, then what to promote, then setup.</span></figcaption>
+            </figure>
+          </div>
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">B · Measurement</span></div>
+            <h2 class="h2">Measure the Business, <span class="acc" data-scramble data-start="250" data-letter="26">Not Just the Ad</span></h2>
+            <p class="body">Local merchants didn’t need more data. They needed <strong data-scramble data-start="350" data-letter="12">a clearer connection between advertising and business results.</strong></p>
+            <figure>
+              <div class="frame" style="aspect-ratio:1440/810"><img src="../assets/work_promote/measurement.png" alt="Performance view connecting ad results to store visits, sales, and engagement" loading="lazy" /></div>
+              <figcaption><b>Fig. 06</b><span>Performance view connecting ad results to store visits, sales, and engagement.</span></figcaption>
+            </figure>
+          </div>
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">C. Onboarding</span></div>
+            <h2 class="h2">Same Principle. <span class="acc" data-scramble data-start="250" data-letter="26">Different Decision.</span></h2>
+            <p class="body">Unlike DOU+, business onboarding was mandatory before merchants could run Local promotions.</p>
+            <figure>
+              <div class="frame" style="aspect-ratio:2134/1200"><span class="chip">Onboarding</span>
+                <div class="lottie" data-lottie="../assets/work_promote/hero.json" aria-label="Onboarding animation"></div></div>
+              <figcaption><b>Fig. 07</b><span>Upgrade and onboarding experience.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="frame" style="aspect-ratio:1440/810"><img src="../assets/work_promote/dou-vs-local.png" alt="DOU+ account upgrade compared with Local Service business setup" loading="lazy" /></div>
+              <figcaption><b>Fig. 08</b><span>DOU+ account upgrade compared with Local Service business setup.</span></figcaption>
+            </figure>
+            <div class="stats">
+              <div class="stat"><div class="n" data-scramble data-letter="90">+43%</div><div class="t">Onboarding conversion<small>DOU+ experiment</small></div></div>
+              <div class="stat"><div class="n" data-scramble data-start="150" data-letter="90">+33%</div><div class="t">7-day purchase rate<small>DOU+ experiment</small></div></div>
+              <div class="stat"><div class="n" data-scramble data-start="300" data-letter="90">-50%+</div><div class="t">Upgrade-related questions<small>DOU+ experiment</small></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 SYSTEMIZE -->
+        <section class="sec" id="systemize">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">03 · Systemize</span></div>
+            <h2 class="h2">Codify What Should <span class="acc" data-scramble data-start="250" data-letter="26">Stay Shared</span></h2>
+            <p class="body">After repeatedly deciding what to reuse and what to specialize across DOU+, Local, and Commerce, we needed a shared foundation that could scale with the ecosystem.</p>
+            <figure>
+              <div class="frame marquee tall"><div class="track">
+                <img src="../assets/work_promote/system-1.png" alt="Unified design system mockup 1" />
+                <img src="../assets/work_promote/system-2.png" alt="Unified design system mockup 2" />
+                <img src="../assets/work_promote/system-3.png" alt="Unified design system mockup 3" />
+                <img src="../assets/work_promote/system-4.png" alt="Unified design system mockup 4" />
+                <img src="../assets/work_promote/system-5.png" alt="Unified design system mockup 5" />
+                <img src="../assets/work_promote/system-1.png" alt="" aria-hidden="true" />
+                <img src="../assets/work_promote/system-2.png" alt="" aria-hidden="true" />
+                <img src="../assets/work_promote/system-3.png" alt="" aria-hidden="true" />
+                <img src="../assets/work_promote/system-4.png" alt="" aria-hidden="true" />
+                <img src="../assets/work_promote/system-5.png" alt="" aria-hidden="true" />
+              </div></div>
+              <figcaption><b>Fig. 09</b><span>Unified design system mockups.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="gal">
+                <div class="gal-row q4">
+                  <div class="frame" style="aspect-ratio:2240/4800"><img src="../assets/work_promote/gallery-1.jpg" alt="Gallery image 1" loading="lazy" /></div>
+                  <div class="gal-col">
+                    <div class="frame" style="aspect-ratio:2240/2232"><img src="../assets/work_promote/gallery-2.jpg" alt="Gallery image 2" loading="lazy" /></div>
+                    <div class="frame" style="aspect-ratio:2240/2232"><img src="../assets/work_promote/gallery-3.jpg" alt="Gallery image 3" loading="lazy" /></div>
+                  </div>
+                  <div class="frame" style="aspect-ratio:2240/4800"><img src="../assets/work_promote/gallery-4.jpg" alt="Gallery image 4" loading="lazy" /></div>
+                  <div class="frame" style="aspect-ratio:2240/4800"><img src="../assets/work_promote/gallery-5.jpg" alt="Gallery image 5" loading="lazy" /></div>
+                </div>
+                <div class="gal-row q4">
+                  <div class="frame span2" style="aspect-ratio:1/1"><img src="../assets/work_promote/gallery-6.jpg" alt="Gallery image 6" loading="lazy" /></div>
+                  <div class="frame" style="aspect-ratio:2240/4800"><img src="../assets/work_promote/gallery-7.jpg" alt="Gallery image 7" loading="lazy" /></div>
+                  <div class="frame" style="aspect-ratio:2240/4800"><img src="../assets/work_promote/gallery-8.jpg" alt="Gallery image 8" loading="lazy" /></div>
+                </div>
+                <div class="gal-row">
+                  <div class="frame" style="aspect-ratio:1/1"><img src="../assets/work_promote/gallery-9.jpg" alt="Gallery image 9" loading="lazy" /></div>
+                  <div class="frame" style="aspect-ratio:1/1"><img src="../assets/work_promote/gallery-10.jpg" alt="Gallery image 10" loading="lazy" /></div>
+                </div>
+              </div>
+              <figcaption><b>Fig. 10</b><span>Project gallery.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 07 IMPACT -->
+        <section class="sec" id="impact">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Impact</span></div>
+            <h2 class="h2 big"><span data-scramble data-letter="35">From Adoption to</span><br /><span class="acc" data-scramble data-start="200" data-letter="35">Repeat Advertising</span></h2>
+            <div class="stats">
+              <div class="stat"><div class="n" data-scramble data-letter="90">XXXK+</div><div class="t">Local Merchants Onboarded<small>Every two weeks</small></div></div>
+              <div class="stat"><div class="n" data-scramble data-start="150" data-letter="90">+21%</div><div class="t">7-Day First Campaign Conversion<small>Local promotion</small></div></div>
+              <div class="stat"><div class="n" data-scramble data-start="300" data-letter="90">+11.57%</div><div class="t">Campaigns per Advertiser<small>Across mobile advertising</small></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 08 REFLECTION -->
+        <section class="sec" id="reflection">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Reflection</span></div>
+            <h2 class="h2">From an Advertising Tool to <span class="acc" data-scramble data-start="250" data-letter="26">a Business Partner</span></h2>
+            <p class="body">We made advertising easier once merchants decided to spend. But the bigger opportunity sits before and after that decision: When should I advertise? What should I promote? What actually worked?</p>
+            <figure>
+              <div class="frame diagram stagger">
+                <div class="shift">
+                  <div class="st" style="--i:0">
+                    <div class="dg-k">Today</div>
+                    <div class="flow"><span>Decide to Advertise</span><i>→</i><span>Configure</span><i>→</i><span>Launch</span><i>→</i><span>Measure</span></div>
+                  </div>
+                  <div class="st" style="--i:2">
+                    <div class="dg-k" style="color:var(--accent)">Next</div>
+                    <div class="flow next"><span>Understand the Business</span><i>→</i><span>Recommend an Action</span><i>→</i><span>Launch</span><i>→</i><span>Learn</span><i>→</i><span>Improve</span></div>
+                  </div>
+                </div>
+              </div>
+              <figcaption><b>Fig. 11</b><span>Product evolution: from configuring ads to partnering on business decisions.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+      <aside class="ticks" id="ticks" aria-hidden="true"></aside>
+    </div>
+
+    <!-- ============ NEXT ============ -->
+    <section class="more">
+      <div class="more-in">
+        <h2 class="more-h" data-scramble data-letter="30" data-colors="0">More Projects</h2>
+        <div class="more-grid">
+          <a class="more-card" href="giao.html">
+            <div class="frame" style="aspect-ratio:16/9"><video data-src="../assets/covers/giao.mp4" muted loop playsinline></video></div>
+            <div class="more-meta"><span>Giao</span><span>Side project ↗</span></div>
+          </a>
+          <a class="more-card" href="entertainment-oxygen.html">
+            <div class="frame" style="aspect-ratio:16/9"><img src="../assets/covers/eo.jpg" alt="Entertainment Oxygen" loading="lazy" /></div>
+            <div class="more-meta"><span>Entertainment Oxygen</span><span>B2B System Design ↗</span></div>
+          </a>
+        </div>
+        <div class="foot"><a href="../index.html#work">← All work</a><span>© 2026 Gia Xie</span><a href="https://www.linkedin.com/in/giaxie888" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="case.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<script>
+  // Lottie: hero plays at once; others play only while on screen. JSON fetched once, cloned per player.
+  (() => {
+    const els = [...document.querySelectorAll('[data-lottie]')];
+    if (!els.length || !window.lottie) return;
+    const cache = {};
+    const get = url => cache[url] || (cache[url] = fetch(url).then(r => r.json()));
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    els.forEach(el => {
+      get(el.dataset.lottie).then(data => {
+        const anim = lottie.loadAnimation({ container: el, renderer: 'svg', loop: true, autoplay: false,
+          animationData: JSON.parse(JSON.stringify(data)), rendererSettings: { preserveAspectRatio: 'xMidYMid meet' } });
+        if (reduce) return;
+        new IntersectionObserver(([e]) => e.isIntersecting ? anim.play() : anim.pause(), { threshold: 0.1 }).observe(el);
+      });
+    });
+  })();
+</script>
+</body>
+</html>

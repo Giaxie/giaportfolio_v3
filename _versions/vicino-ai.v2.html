@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vicino AI — Gia Xie</title>
+<meta name="description" content="As Design Lead at Vicino, Gia Xie turned a collection of AI features into a connected marketing product and built an AI-native design workflow." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wdth,wght@12..36,75..150,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --background-deep: 251, 250, 244;
+    --surface: 255, 255, 255;
+    --label: 0, 0, 0;
+    --label-d: 54, 54, 48;
+    --accent: #0796AD;          /* text accent on light bg (readable) */
+    --accent-fill: #49E0F5;     /* page colour */
+    --on-fill: #00262C;
+    --selection-bg: #49E0F5;
+    --bg: rgb(var(--background-deep));
+    --l1: rgba(var(--label), 1);
+    --l2: rgba(var(--label-d), .78);
+    --l3: rgba(var(--label-d), .45);
+    --l4: rgba(var(--label-d), .16);
+    --font-sans: "TikTok Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --pad-x: 16px;
+    --pad-y: 16px;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --background-deep: 15, 17, 17;
+      --surface: 26, 28, 28;
+      --label: 255, 255, 255;
+      --label-d: 230, 232, 232;
+      --l2: rgba(var(--label-d), .62);
+      --l3: rgba(var(--label-d), .34);
+      --l4: rgba(var(--label-d), .16);
+      --accent: #49E0F5;
+    }
+  }
+  :root[data-theme="dark"] {
+    --background-deep: 15, 17, 17;
+    --surface: 26, 28, 28;
+    --label: 255, 255, 255;
+    --label-d: 230, 232, 232;
+    --l2: rgba(var(--label-d), .62);
+    --l3: rgba(var(--label-d), .34);
+    --l4: rgba(var(--label-d), .16);
+    --accent: #49E0F5;
+  }
+  @media (min-width: 1024px) { :root { --pad-x: 56px; --pad-y: 28px; } }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg); color: var(--l1); font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased; overflow: hidden;
+    transition: background-color .3s ease-out, color .3s ease-out;
+  }
+  ::selection { background: var(--selection-bg); color: var(--on-fill); }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; text-transform: inherit; background: none; border: 0; cursor: pointer; }
+
+  .hit { position: relative; padding: 8px; cursor: pointer; }
+  .hit::before { content: ""; position: absolute; inset: 0; border: 2px dotted transparent; pointer-events: none; transition: border-color .2s; }
+  @media (min-width: 1024px) { .hit:hover::before { border-color: var(--l1); } }
+
+  #reveal { position: fixed; inset: 0; z-index: 30; width: 100%; height: 100%; display: block; pointer-events: none; }
+
+  /* ---------- header (same as home) ---------- */
+  header {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    font-family: var(--font-mono); font-size: 16px; text-transform: uppercase; pointer-events: none;
+  }
+  header::before {   /* keep the nav legible over a long read */
+    content: ""; position: absolute; inset: 0 0 -24px 0; z-index: -1;
+    background: linear-gradient(rgb(var(--background-deep)) 55%, rgba(var(--background-deep), 0));
+  }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: var(--pad-y) var(--pad-x); }
+  .logo { font-family: var(--font-sans); font-weight: 700; font-variation-settings: "wght" 700, "wdth" 120; pointer-events: auto; }
+  nav.top { display: none; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 12px; flex-basis: 50%; pointer-events: auto; }
+  .back { pointer-events: auto; }
+  @media (min-width: 1024px) { nav.top { display: flex; } .back { display: none; } }
+  @media (min-width: 1280px) { nav.top { flex-basis: 40%; } }
+
+  /* ---------- scroller ---------- */
+  .scroller { position: fixed; inset: 0; z-index: 10; overflow-y: auto; scrollbar-width: none; }
+  .scroller::-webkit-scrollbar { display: none; }
+  .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 16px; }
+
+  /* ---------- case hero ---------- */
+  .case-hero { padding: 112px var(--pad-x) 0; row-gap: 40px; }
+  .hero-text { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+  .crumb { display: flex; flex-wrap: wrap; gap: 4px 16px; white-space: nowrap; font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; color: var(--l2); }
+  .crumb b { font-weight: 500; color: var(--accent); }
+  .case-title {
+    display: flex; flex-direction: column;
+    font-weight: 700; font-variation-settings: "wdth" 120; text-transform: uppercase;
+    font-size: 9.2vw; line-height: .96;
+  }
+  .case-title .acc { color: var(--accent); }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; border-top: 1px solid var(--l4); padding-top: 16px; }
+  .fact .k { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; color: var(--l3); }
+  .fact .v { margin-top: 6px; font-size: 15px; line-height: 1.4; }
+  .fact.wide { grid-column: 1 / -1; }
+  .cover { grid-column: 1 / -1; min-width: 0; }
+  @media (min-width: 768px) { .case-title { font-size: 6.4vw; } }
+  @media (min-width: 1024px) {
+    .case-hero { min-height: 100vh; padding-top: 120px; padding-bottom: 48px; align-items: center; column-gap: 40px; }
+    .hero-text { grid-column: 1 / span 5; gap: 40px; }
+    .cover { grid-column: 6 / span 7; }
+    .case-title { font-size: 3.9vw; }
+    .facts { grid-template-columns: 1fr 1fr 1.4fr; }
+  }
+  @media (min-width: 1536px) { .case-title { font-size: 3.6vw; } }
+
+  /* ---------- layout: sticky index + content ---------- */
+  .case { padding: 96px var(--pad-x) 0; align-items: start; }
+  .rail { display: none; }
+  .content { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 160px; min-width: 0; }
+  @media (min-width: 1024px) {
+    .rail {
+      display: block; grid-column: 1 / span 2; position: sticky; top: 120px;
+      font-family: var(--font-mono); font-size: 13px; text-transform: uppercase;
+    }
+    .content { grid-column: 4 / span 8; }
+  }
+  .rail ol { list-style: none; display: flex; flex-direction: column; gap: 2px; }
+  .rail button { display: flex; gap: 10px; width: 100%; text-align: left; padding: 6px 8px; color: var(--l3); transition: color .25s; }
+  .rail button span:first-child { width: 2ch; }
+  .rail button:hover, .rail button.on { color: var(--l1); }
+  .rail button.on span:first-child { color: var(--accent); }
+  .progress { margin: 20px 8px 0; height: 2px; background: var(--l4); position: relative; overflow: hidden; }
+  .progress i { position: absolute; inset: 0; background: var(--accent-fill); transform-origin: left; transform: scaleX(0); }
+
+  /* ---------- section text ---------- */
+  .sec { display: flex; flex-direction: column; gap: 120px; scroll-margin-top: 96px; }
+  .block { display: flex; flex-direction: column; gap: 28px; }
+  .label {
+    display: flex; gap: 12px; align-items: baseline;
+    font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; color: var(--l2);
+  }
+  .label b { color: var(--accent); font-weight: 500; }
+  .h2 {
+    font-weight: 700; font-variation-settings: "wdth" 112; letter-spacing: -.01em;
+    font-size: clamp(30px, 4.4vw, 64px); line-height: 1; text-wrap: balance;
+  }
+  .h2.big { text-transform: uppercase; font-variation-settings: "wdth" 120; font-size: clamp(34px, 4.6vw, 76px); line-height: .95; }
+  .h2 .acc { color: var(--accent); }
+  .body { font-size: clamp(17px, 1.35vw, 21px); line-height: 1.5; color: var(--l2); max-width: 46em; text-wrap: pretty; }
+  .body + .body { margin-top: -8px; }
+  .body strong { color: var(--l1); font-weight: 600; }
+
+  /* loop chips (where a solution block sits in the marketing loop) */
+  .steps { display: flex; flex-wrap: wrap; gap: 6px; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; }
+  .steps span { padding: 3px 8px; border: 1px solid var(--l4); color: var(--l3); }
+  .steps span.on { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-fill); }
+
+  /* ---------- figures: dot-matrix reveal on enter ---------- */
+  figure { display: flex; flex-direction: column; gap: 12px; }
+  .frame { position: relative; width: 100%; overflow: hidden; background: rgba(var(--surface), 1); outline: 1px solid var(--l4); outline-offset: -1px; }
+  .frame > img, .frame > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* ---------- scroll reveal: things rise in slowly as they reach the viewport ---------- */
+  .rv {
+    opacity: 0; transform: translate3d(0, 48px, 0);
+    transition: opacity 1.4s cubic-bezier(.16, 1, .3, 1), transform 1.6s cubic-bezier(.16, 1, .3, 1);
+    transition-delay: var(--d, 0ms); will-change: opacity, transform;
+  }
+  .rv.in { opacity: 1; transform: none; }
+  /* media settles inside its frame a beat behind the frame itself */
+  .rv .frame > img, .rv .frame > video, .rv.frame > img, .rv.frame > video, .rv .marquee .track {
+    transform: scale(1.08); transition: transform 2.2s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--d, 0ms);
+  }
+  .rv.in .frame > img, .rv.in .frame > video, .rv.in.frame > img, .rv.in.frame > video { transform: none; }
+  .rv .marquee .track { transform: none; }
+  .frame .chip {
+    position: absolute; top: 0; right: 0; z-index: 1; background: var(--accent-fill); color: var(--on-fill);
+    padding: 0 4px; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase;
+  }
+  figcaption { display: flex; gap: 12px; font-family: var(--font-mono); font-size: 12px; line-height: 1.5; text-transform: uppercase; color: var(--l2); }
+  figcaption b { color: var(--l1); font-weight: 500; white-space: nowrap; }
+  .pair { display: grid; gap: 16px; }
+  @media (min-width: 768px) { .pair { grid-template-columns: 1fr 1fr; } }
+
+  /* ---------- the loop diagram ---------- */
+  .loop { aspect-ratio: 16 / 9; display: grid; place-items: center; }
+  .loop svg { width: 100%; height: 100%; display: block; }
+  .loop .ring { fill: none; stroke: var(--l4); stroke-width: 1; stroke-dasharray: 2 6; }
+  .loop .arc { fill: none; stroke: var(--accent-fill); stroke-width: 2; stroke-linecap: round; }
+  .loop .node circle { fill: rgba(var(--surface), 1); stroke: var(--l3); stroke-width: 1; transition: fill .4s, stroke .4s; }
+  .loop .node text { font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; fill: var(--l2); transition: fill .4s; }
+  .loop .node.on circle { fill: var(--accent-fill); stroke: var(--accent-fill); }
+  .loop .node.on text { fill: var(--l1); }
+  .loop .core-k { font-family: var(--font-mono); font-size: 12px; fill: var(--l3); text-transform: uppercase; }
+  .loop .core-v { font-family: var(--font-sans); font-weight: 700; font-size: 34px; fill: var(--l1); text-transform: uppercase; font-variation-settings: "wdth" 120; }
+  .loop .core-d { font-family: var(--font-sans); font-size: 15px; fill: var(--l2); }
+
+  /* ---------- problem marquee ---------- */
+  .marquee { overflow: hidden; outline: 1px solid var(--l4); outline-offset: -1px; padding: 24px 0; background: rgba(var(--surface), 1); }
+  .marquee .track { display: flex; gap: 24px; width: max-content; animation: slide 40s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .marquee img { height: clamp(200px, 26vw, 360px); width: auto; display: block; box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ---------- before / after ---------- */
+  .ba { position: relative; aspect-ratio: 2000 / 901; cursor: ew-resize; touch-action: pan-y; user-select: none; --x: 50%; }
+  .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+  .ba .after { clip-path: inset(0 0 0 var(--x)); }
+  .ba .handle { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: var(--accent-fill); }
+  .ba .handle::after {
+    content: "◀ ▶"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: var(--accent-fill); color: var(--on-fill); font-family: var(--font-mono); font-size: 11px; padding: 6px 8px; white-space: nowrap;
+  }
+  .ba .unused, .ba .unused2 { position: absolute; top: 12px; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; background: rgba(0,0,0,.7); color: #fff; padding: 2px 6px; }
+  .ba .tagL { left: 12px; } .ba .tagR { right: 12px; }
+
+  /* ---------- diagrams (rebuilt in HTML) ---------- */
+  .diagram { padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+  .dg-k { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--l3); margin-bottom: 10px; }
+  .dg-row { display: flex; flex-direction: column; gap: 16px; }
+  @media (min-width: 900px) { .dg-row { flex-direction: row; align-items: stretch; } .dg-row > .col { flex: 1; min-width: 0; } }
+  .dg-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; align-items: start; }
+  .mini { background: var(--bg); outline: 1px solid var(--l4); display: flex; flex-direction: column; }
+  .mini .ln { height: 7px; width: 70%; background: var(--l4); }
+  .mini .blk { height: 30px; background: var(--l4); opacity: .6; }
+  .mini .ft { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 4px; font-family: var(--font-mono); font-size: 9px; color: #B76B00; }
+  .mini .btn { width: 32px; background: var(--l1); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tags span { font-family: var(--font-mono); font-size: 11px; padding: 3px 8px; }
+  .tags.warn span { background: rgba(241, 154, 8, .12); color: #C07A00; }
+  .tags.ok span { background: rgba(67, 186, 81, .12); color: #2F9A49; }
+  .arrow { display: grid; place-items: center; color: var(--l3); font-family: var(--font-mono); }
+  .shared { display: flex; flex-direction: column; gap: 6px; }
+  .shared div { display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--l2); outline: 1px solid var(--l4); }
+  .shared div::after { content: ""; margin-left: auto; width: 40px; height: 6px; background: var(--l4); }
+  .shared div:nth-child(1) { border-left: 3px solid #49E0F5; }
+  .shared div:nth-child(2) { border-left: 3px solid var(--l3); }
+  .shared div:nth-child(3) { border-left: 3px solid #43BA51; }
+  .shared div:nth-child(4) { border-left: 3px solid var(--accent-fill); }
+  .grid4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  @media (min-width: 900px) { .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .grid4 > div { padding: 12px; outline: 1px solid var(--l4); font-size: 13px; }
+  .grid4 small { display: block; font-family: var(--font-mono); font-size: 10px; color: var(--l3); margin-top: 4px; line-height: 1.5; text-transform: uppercase; }
+  .flow { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; }
+  .flow span { padding: 5px 12px; border: 1px solid var(--l4); border-radius: 999px; }
+  .flow i { color: var(--l3); font-style: normal; }
+  .applied { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-top: 14px; border-top: 1px solid var(--l4); }
+  .applied span { font-size: 12px; padding: 4px 10px; outline: 1px solid var(--l4); }
+  /* staggered build-in */
+  .stagger > * , .stagger .st { opacity: 0; transform: translateY(12px); transition: opacity .6s var(--ease), transform .6s var(--ease); transition-delay: calc(var(--i, 0) * 90ms); }
+  .stagger.in > *, .stagger.in .st { opacity: 1; transform: none; }
+
+  /* ---------- impact ---------- */
+  .stats { display: grid; gap: 32px; border-top: 1px solid var(--l4); padding-top: 24px; }
+  @media (min-width: 768px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+  .stat .n { font-weight: 700; font-variation-settings: "wdth" 120; font-size: clamp(48px, 6vw, 96px); line-height: 1; color: var(--accent); }
+  .stat .t { margin-top: 10px; font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; color: var(--l2); line-height: 1.5; }
+
+  /* ---------- next ---------- */
+  .next { margin-top: 200px; padding: 0 var(--pad-x) 32px; }
+  .next a.big {
+    display: block; grid-column: 1 / -1; padding: 32px 8px; border-top: 1px solid var(--l4);
+    font-weight: 700; font-variation-settings: "wdth" 120; text-transform: uppercase; font-size: 11vw; line-height: .95;
+  }
+  .next a.big small { display: block; font-family: var(--font-mono); font-weight: 400; font-size: 13px; color: var(--l2); margin-bottom: 16px; font-variation-settings: normal; }
+  .next a.big .arrow-r { display: inline-block; color: var(--accent); transition: transform .4s var(--ease); }
+  .next a.big:hover .arrow-r { transform: translateX(.2em); }
+  @media (min-width: 1024px) { .next a.big { font-size: 7vw; } }
+  .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 24px 8px 0; font-family: var(--font-mono); font-size: 13px; text-transform: uppercase; color: var(--l2); }
+  .foot a:hover { color: var(--l1); }
+
+  [data-scramble] { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    #reveal { display: none; }
+    .rv, .rv .frame > img, .rv .frame > video { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .stagger > *, .stagger .st { opacity: 1; transform: none; }
+    .marquee .track { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="reveal" aria-hidden="true"></canvas>
+
+<header>
+  <div class="bar">
+    <a class="logo hit" href="../index.html"><span data-scramble data-letter="40" data-colors="0">gia</span><span data-scramble data-letter="40" data-colors="0">.xie</span></a>
+    <nav class="top">
+      <a class="hit" href="../index.html#work"><span data-scramble data-colors="0">Work</span></a>
+      <a class="hit" href="../index.html#vibe"><span data-scramble data-colors="0">Vibe Coding</span></a>
+      <a class="hit" href="../index.html#about"><span data-scramble data-colors="0">About</span></a>
+      <a class="hit" href="../assets/resume_gia.pdf" target="_blank" rel="noopener"><span data-scramble data-colors="0">Resume</span></a>
+      <span class="hit" role="button" tabindex="0" id="theme" data-scramble data-colors="0">THEME[A]</span>
+    </nav>
+    <a class="back hit" href="../index.html#work"><span data-scramble data-colors="0">← All work</span></a>
+  </div>
+</header>
+
+<div class="scroller" id="scroller">
+  <div class="content-wrap">
+
+    <!-- ============ HERO ============ -->
+    <section class="case-hero grid12">
+      <div class="hero-text">
+      <div class="crumb"><span data-scramble data-letter="20" data-colors="0">Case 01</span><b data-scramble data-letter="20" data-colors="0">Vicino AI</b><span data-scramble data-letter="20" data-colors="0">AI-native marketing workspace</span></div>
+      <h1 class="case-title">
+        <span data-scramble data-letter="40">From fast</span>
+        <span data-scramble data-start="150" data-letter="40">AI output to a</span>
+        <span class="acc" data-scramble data-start="300" data-letter="40">scalable product</span>
+        <span class="acc" data-scramble data-start="450" data-letter="40">system</span>
+      </h1>
+      <div class="facts">
+        <div class="fact"><div class="k">Role</div><div class="v">Founding Designer<br />Design Lead, 0→1</div></div>
+        <div class="fact"><div class="k">Time</div><div class="v">2026</div></div>
+        <div class="fact"><div class="k">Scope</div><div class="v">Product, Design System,<br />Prototyping</div></div>
+        <div class="fact wide"><div class="k">Impact</div><div class="v">As the founding designer at Vicino, I helped turn a collection of AI features into a connected marketing product — and built an AI-native design workflow to design it faster.</div></div>
+      </div>
+      </div>
+      <figure class="cover">
+        <div class="frame" style="aspect-ratio:1582/884"><span class="chip">Product overview</span>
+          <video src="../assets/work_vicino/web/cover.mp4" poster="../assets/work_vicino/web/cover.jpg" muted loop playsinline autoplay preload="auto"></video></div>
+        <figcaption><b>Fig. 00</b><span>Vicino AI, an AI-native marketing workspace.</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ CASE BODY ============ -->
+    <div class="case grid12">
+      <aside class="rail" aria-label="Sections">
+        <ol>
+          <li><button data-goto="#context"><span>01</span><span>Context</span></button></li>
+          <li><button data-goto="#problem"><span>02</span><span>Problem</span></button></li>
+          <li><button data-goto="#build"><span>03</span><span>Build, Test, Learn</span></button></li>
+          <li><button data-goto="#solution"><span>04</span><span>Solution</span></button></li>
+          <li><button data-goto="#design-engineering"><span>05</span><span>Design Engineering</span></button></li>
+          <li><button data-goto="#impact"><span>06</span><span>Impact</span></button></li>
+        </ol>
+        <div class="progress"><i id="progress"></i></div>
+      </aside>
+
+      <div class="content">
+
+        <!-- 01 CONTEXT -->
+        <section class="sec" id="context">
+          <div class="block">
+            <div class="label"><b>01</b><span data-scramble data-letter="25" data-colors="0">What is Vicino?</span></div>
+            <h2 class="h2">One connected <span class="acc">marketing loop.</span></h2>
+            <p class="body">Vicino is an AI-native marketing workspace connecting strategy, execution, and learning.</p>
+            <figure>
+              <div class="frame loop" id="loop" aria-label="Strategy, campaign, creative, performance, learn loop"></div>
+              <figcaption><b>Fig. 01</b><span>Strategy → Campaign → Creative → Performance → Learn, in one connected loop.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 02 PROBLEM -->
+        <section class="sec" id="problem">
+          <div class="block">
+            <div class="label"><b>02</b><span data-scramble data-letter="25" data-colors="0">What I walked into</span></div>
+            <h2 class="h2">But this isn’t what I walked into.</h2>
+            <p class="body">The problem wasn’t a lack of AI features. <strong>The features didn’t add up to a product.</strong></p>
+            <figure>
+              <div class="frame marquee"><div class="track">
+                <img src="../assets/work_vicino/web/issue1.jpg" alt="Early Vicino screen with disconnected features" />
+                <img src="../assets/work_vicino/web/issue2.jpg" alt="Early Vicino screen with repeated context" />
+                <img src="../assets/work_vicino/web/issue3.jpg" alt="Early Vicino screen with inconsistent patterns" />
+                <img src="../assets/work_vicino/web/issue1.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_vicino/web/issue2.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_vicino/web/issue3.jpg" alt="" aria-hidden="true" />
+              </div></div>
+              <figcaption><b>Fig. 02</b><span>Disconnected features, repeated context, and inconsistent product patterns in the early product.</span></figcaption>
+            </figure>
+          </div>
+          <div class="block">
+            <div class="label"><b>02.1</b><span data-scramble data-letter="25" data-colors="0">Understanding the workflow</span></div>
+            <h2 class="h2">I started with how marketers actually work.</h2>
+            <p class="body">Marketing wasn’t a collection of AI tasks. <strong>It was one continuous loop.</strong></p>
+            <figure>
+              <div class="frame" style="aspect-ratio:16/9"><img src="../assets/work_vicino/web/map.jpg" alt="User journey map: brand context, strategy, creative, campaign, performance" loading="lazy" /></div>
+              <figcaption><b>Fig. 03</b><span>End-to-end marketing journey map, from goal to learning.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 03 BUILD -->
+        <section class="sec" id="build">
+          <div class="block">
+            <div class="label"><b>03</b><span data-scramble data-letter="25" data-colors="0">Build, Test, Learn</span></div>
+            <h2 class="h2">From product structure to a <span class="acc">testable prototype.</span></h2>
+            <p class="body">I used AI to quickly turn the initial architecture into a working prototype, then tested it with marketers before investing in visual polish.</p>
+            <p class="body">Testing showed that marketers didn’t work in a fixed sequence — they moved between strategy, campaign, creative, and performance as decisions evolved. More importantly, the value of AI wasn’t simply generating more content, but <strong>carrying the right context across that workflow.</strong></p>
+            <p class="body">That shifted the product from a linear AI flow to a connected marketing workspace.</p>
+          </div>
+        </section>
+
+        <!-- 04 SOLUTION -->
+        <section class="sec" id="solution">
+          <div class="block">
+            <div class="label"><b>04</b><span data-scramble data-letter="25" data-colors="0">The Solution</span></div>
+            <h2 class="h2 big"><span data-scramble data-letter="35">One context.</span><br /><span class="acc" data-scramble data-start="200" data-letter="35">One connected workflow.</span></h2>
+          </div>
+
+          <div class="block">
+            <div class="label"><b>4.1</b><span data-scramble data-letter="25" data-colors="0">Set the foundation</span></div>
+            <h2 class="h2">Defining design standards from scratch.</h2>
+            <p class="body">Vicino had no shared design guidelines. Before scaling the product, I established the design standards every screen would follow.</p>
+            <figure>
+              <div class="frame" style="aspect-ratio:1800/1002"><span class="chip">Design system</span>
+                <video data-src="../assets/work_vicino/web/design-system.mp4" poster="../assets/work_vicino/web/design-system.jpg" muted loop playsinline></video></div>
+              <figcaption><b>Fig. 04</b><span>Vicino’s design system: the shared standards behind every screen.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="block">
+            <div class="steps"><span class="on">Brand</span><span>Strategy</span><span>Campaign</span><span>Creative</span><span>Performance</span></div>
+            <div class="label"><b>4.2</b><span data-scramble data-letter="25" data-colors="0">Understand the brand</span></div>
+            <h2 class="h2">Infer what we can. <span class="acc">Ask only what matters.</span></h2>
+            <p class="body">I rapidly explored different ways to capture context — from structured questions to AI interviews and automatic research — then converged on a lightweight onboarding experience.</p>
+            <figure>
+              <div class="pair">
+                <div class="frame" style="aspect-ratio:2/1"><span class="chip">Explore A</span>
+                  <video data-src="../assets/work_vicino/web/explore-research.mp4" poster="../assets/work_vicino/web/explore-research.jpg" muted loop playsinline></video></div>
+                <div class="frame" style="aspect-ratio:15/8"><span class="chip">Explore B</span>
+                  <video data-src="../assets/work_vicino/web/explore-interview.mp4" poster="../assets/work_vicino/web/explore-interview.jpg" muted loop playsinline></video></div>
+              </div>
+              <figcaption><b>Fig. 05</b><span>Early onboarding explorations: AI research &amp; confirmation (A) and an AI-led interview (B), prototyped in parallel.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="frame" style="aspect-ratio:16/9"><span class="chip">Final</span>
+                <video data-src="../assets/work_vicino/web/onboarding.mp4" poster="../assets/work_vicino/web/onboarding.jpg" muted loop playsinline></video></div>
+              <figcaption><b>Fig. 06</b><span>Final onboarding: Connect → Analyze → Ask → Review &amp; Approve.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="block">
+            <div class="steps"><span>Brand</span><span class="on">Strategy</span><span class="on">Campaign</span><span>Creative</span><span>Performance</span></div>
+            <div class="label"><b>4.3</b><span data-scramble data-letter="25" data-colors="0">Carry context into action</span></div>
+            <h2 class="h2">Start with context, <span class="acc">not another prompt.</span></h2>
+            <p class="body">Brand, audience, goals, and strategy carry directly into campaign creation, so users don’t have to repeatedly explain what the system already knows.</p>
+            <figure>
+              <div class="frame" style="aspect-ratio:16/9"><span class="chip">Campaign</span>
+                <video data-src="../assets/work_vicino/web/campaign.mp4" poster="../assets/work_vicino/web/campaign.jpg" muted loop playsinline></video></div>
+              <figcaption><b>Fig. 07</b><span>Campaign creation starts from the brand, audience, goals, and strategy already in context.</span></figcaption>
+            </figure>
+          </div>
+
+          <!-- NEW: D1 / D2 — draft copy, edit freely -->
+          <div class="block">
+            <div class="steps"><span>Brand</span><span>Strategy</span><span>Campaign</span><span class="on">Creative</span><span>Performance</span></div>
+            <div class="label"><b>4.4</b><span data-scramble data-letter="25" data-colors="0">Create with a reason to buy</span></div>
+            <h2 class="h2">Lock what works. <span class="acc">Fit it everywhere.</span></h2>
+            <p class="body">Every creative comes with its own reason to buy — gift idea, value, routine, urgency. Marketers lock the ones they want and regenerate the rest, instead of re-prompting from zero.</p>
+            <figure>
+              <div class="frame" style="aspect-ratio:1800/1008"><span class="chip">Creative</span>
+                <video data-src="../assets/work_vicino/web/creative-lock.mp4" poster="../assets/work_vicino/web/creative-lock.jpg" muted loop playsinline></video></div>
+              <figcaption><b>Fig. 08</b><span>Creatives arrive as options with an angle, a lock, and a status — remix or rewrite only what’s unlocked.</span></figcaption>
+            </figure>
+            <p class="body">The post stays one object. Vicino reads each platform’s specs and fits the same post to Instagram Feed, Reels, and TikTok, <strong>with suggested changes before it goes out.</strong></p>
+            <figure>
+              <div class="frame" style="aspect-ratio:1800/1008"><span class="chip">Fit to platforms</span>
+                <video data-src="../assets/work_vicino/web/creative-fit.mp4" poster="../assets/work_vicino/web/creative-fit.jpg" muted loop playsinline></video></div>
+              <figcaption><b>Fig. 09</b><span>One post, previewed and checked for every placement.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="block">
+            <div class="steps"><span>Brand</span><span>Strategy</span><span>Campaign</span><span>Creative</span><span class="on">Performance</span></div>
+            <div class="label"><b>4.5</b><span data-scramble data-letter="25" data-colors="0">Learn from every result</span></div>
+            <h2 class="h2">Performance feeds <span class="acc">the next decision.</span></h2>
+            <p class="body">Campaign results become new context for recommendations and future actions, closing the loop between planning, execution, and learning.</p>
+            <figure>
+              <div class="frame" style="aspect-ratio:16/9"><span class="chip">Performance</span>
+                <video data-src="../assets/work_vicino/web/analytics.mp4" poster="../assets/work_vicino/web/analytics.jpg" muted loop playsinline></video></div>
+              <figcaption><b>Fig. 10</b><span>Strategy → Campaign → Creative → Performance → Learn ↺</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 05 DESIGN ENGINEERING -->
+        <section class="sec" id="design-engineering">
+          <div class="block">
+            <div class="label"><b>05</b><span data-scramble data-letter="25" data-colors="0">Design Engineering</span></div>
+            <h2 class="h2">Faster building needed a <span class="acc">stronger system.</span></h2>
+            <p class="body">As AI accelerated my prototyping workflow, I consolidated repeated UI decisions into shared tokens, components, patterns, and layout rules.</p>
+            <figure>
+              <div class="frame ba" id="ba">
+                <img src="../assets/work_vicino/web/before.jpg" alt="Earlier Vicino prototype interface" />
+                <img class="after" src="../assets/work_vicino/web/after.jpg" alt="Consolidated Vicino product interface" />
+                <span class="handle"></span>
+              </div>
+              <figcaption><b>Fig. 11</b><span>Before and after consolidating repeated UI decisions. Drag to compare.</span></figcaption>
+            </figure>
+
+            <figure>
+              <div class="frame diagram stagger">
+                <div class="dg-row">
+                  <div class="col st" style="--i:0">
+                    <div class="dg-k">Looked consistent</div>
+                    <div class="dg-cards">
+                      <div class="mini" style="padding:6px;gap:4px"><div class="ln"></div><div class="blk"></div><div class="ft"><span>●</span><span class="btn" style="height:14px"></span></div></div>
+                      <div class="mini" style="padding:12px;gap:9px;margin-top:6px"><div class="ln"></div><div class="blk"></div><div class="ft"><span>RISK</span><span class="btn" style="height:22px"></span></div></div>
+                      <div class="mini" style="padding:8px;gap:11px;margin-top:-4px"><div class="ln"></div><div class="blk"></div><div class="ft" style="color:var(--l3)"><span>status</span><span class="btn" style="height:18px"></span></div></div>
+                    </div>
+                    <div class="tags warn"><span>Different structure</span><span>Different states</span><span>One-off styling</span></div>
+                  </div>
+                  <div class="arrow st" style="--i:2">→</div>
+                  <div class="col st" style="--i:3">
+                    <div class="dg-k" style="color:#2F9A49">Built as a system</div>
+                    <div class="shared"><div>Header</div><div>Content</div><div>Status</div><div>Action</div></div>
+                    <div class="tags ok"><span>Shared card</span><span>Shared button</span><span>Shared status</span><span>Shared interaction</span></div>
+                  </div>
+                </div>
+              </div>
+              <figcaption><b>Fig. 12</b><span>Visual similarity was not enough. The structure had to become reusable.</span></figcaption>
+            </figure>
+
+            <p class="body">But most of my prototypes no longer started in Figma, so <strong>I made the design system readable by AI too.</strong></p>
+            <figure>
+              <div class="frame" style="aspect-ratio:16/9"><img src="../assets/work_vicino/web/ai.jpg" alt="Encoding design rules for AI and humans" loading="lazy" /></div>
+              <figcaption><b>Fig. 13</b><span>Design rules → AI-readable system → Working product.</span></figcaption>
+            </figure>
+
+            <figure>
+              <div class="frame diagram stagger">
+                <div class="grid4 st" style="--i:0">
+                  <div>Chat message<small>found in 6 places</small></div>
+                  <div>Report section<small>found in 4 places</small></div>
+                  <div>Recommendation card<small>found in 5 places</small></div>
+                  <div>Navigation item<small>found in 3 places</small></div>
+                </div>
+                <div class="flow st" style="--i:2"><span>Identify</span><i>→</i><span>Normalize</span><i>→</i><span>Componentize</span></div>
+                <div class="grid4 st" style="--i:3">
+                  <div>Chat/<small>Structure · States · Usage</small></div>
+                  <div>Report/<small>Structure · States · Usage</small></div>
+                  <div>Card/<small>Structure · States · Usage</small></div>
+                  <div>Navigation/<small>Structure · States · Usage</small></div>
+                </div>
+                <div class="applied st" style="--i:4"><span class="dg-k" style="margin:0 6px 0 0">Applied to</span><span>Onboarding</span><span>Strategy</span><span>Campaigns</span><span>Analytics</span></div>
+              </div>
+              <figcaption><b>Fig. 14</b><span>Recurring product decisions became reusable starting points.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 06 IMPACT -->
+        <section class="sec" id="impact">
+          <div class="block">
+            <div class="label"><b>06</b><span data-scramble data-letter="25" data-colors="0">Impact</span></div>
+            <h2 class="h2 big"><span data-scramble data-letter="35">From idea to</span><br /><span class="acc" data-scramble data-start="200" data-letter="35">working product, faster.</span></h2>
+            <figure>
+              <div class="frame" style="aspect-ratio:3/2"><span class="chip">Prototypes</span>
+                <video data-src="../assets/work_vicino/web/prototypes.mp4" poster="../assets/work_vicino/web/prototypes.jpg" muted loop playsinline></video></div>
+              <figcaption><b>Fig. 15</b><span>Working HTML prototypes built on the shared design system.</span></figcaption>
+            </figure>
+            <div class="stats">
+              <div class="stat"><div class="n" data-scramble data-letter="90">90%+</div><div class="t">Prototypes delivered as working HTML</div></div>
+              <div class="stat"><div class="n" data-scramble data-start="150" data-letter="90">~60%</div><div class="t">Faster design → prototype</div></div>
+              <div class="stat"><div class="n" data-scramble data-start="300" data-letter="90">~40%</div><div class="t">Less manual UI work</div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ============ NEXT ============ -->
+    <section class="next grid12">
+      <a class="big" href="../index.html#work"><small>Next project</small>Mobile Promote <span class="arrow-r">→</span></a>
+      <div class="foot"><a href="../index.html#work">← All work</a><span>© 2026 Gia Xie</span><a href="https://www.linkedin.com/in/giaxie888" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+  const root = document.documentElement;
+  const isDark = () => { const a = root.getAttribute('data-theme'); return a ? a === 'dark' : darkMQ.matches; };
+  const bgRGB = () => getComputedStyle(root).getPropertyValue('--background-deep').split(',').map(n => +n / 255);
+
+  /* ---------- one frame loop + Lenis (same pattern as home) ---------- */
+  const frameEffects = new Set();
+  let revealStart = () => {};
+  let snap = { scrollTop: 0, velocity: 0 };
+  const scroller = document.getElementById('scroller');
+  const lenis = window.Lenis && !reduce ? new Lenis({ wrapper: scroller, content: scroller.firstElementChild, lerp: 0.1, smoothWheel: true, autoRaf: false }) : null;
+  if (lenis) lenis.on('scroll', ({ scroll, velocity }) => snap = { scrollTop: scroll, velocity });
+  else scroller.addEventListener('scroll', () => snap = { scrollTop: scroller.scrollTop, velocity: 0 }, { passive: true });
+  let lastT = performance.now(), frameNo = 0;
+  (function frame(t) {
+    lenis?.raf(t);
+    const dt = Math.min(0.1, Math.max(1 / 240, (t - lastT) / 1000)); lastT = t;
+    for (const fx of frameEffects) fx(t, dt, snap, frameNo);
+    frameNo++; requestAnimationFrame(frame);
+  })(lastT);
+  const scrollTo = sel => {
+    const el = document.querySelector(sel);
+    if (lenis) lenis.scrollTo(el, { offset: -100 }); else el.scrollIntoView({ behavior: 'smooth' });
+  };
+  document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => scrollTo(b.dataset.goto)));
+
+  /* ---------- scramble (shared 40ms ticker) ---------- */
+  const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*+-=?/<>[]{}';
+  const PALETTE = { light: ['#49E0F5', '#0796AD'], dark: ['#49E0F5', '#B8F4FC'] };
+  const rand = () => CHARS[Math.floor(Math.random() * CHARS.length)];
+  const tickSubs = new Set(); let ticker = null;
+  const tickSubscribe = fn => {
+    tickSubs.add(fn);
+    if (ticker === null) ticker = setInterval(() => { const t = performance.now(); for (const f of tickSubs) f(t); }, 40);
+    return () => { tickSubs.delete(fn); if (!tickSubs.size && ticker !== null) { clearInterval(ticker); ticker = null; } };
+  };
+  let allowScramble = false;
+  const instances = new Set();
+  const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.__scr.entered = true; e.target.__scr.maybeStart(); } }, { threshold: 0.1 });
+  class Scramble {
+    constructor(el) {
+      el.__scr = this; this.el = el;
+      this.start = +(el.dataset.start ?? 0); this.letter = +(el.dataset.letter ?? 80);
+      this.colors = el.dataset.colors !== '0';
+      this.entered = false; this.running = false; this.done = false;
+      this.split(); instances.add(this); io.observe(el);
+    }
+    split() {
+      this.chars = [];
+      const w = document.createTreeWalker(this.el, NodeFilter.SHOW_TEXT); const nodes = [];
+      while (w.nextNode()) nodes.push(w.currentNode);
+      for (const node of nodes) {
+        const frag = document.createDocumentFragment();
+        for (const ch of node.textContent) { const s = document.createElement('span'); s.textContent = ch; this.chars.push({ span: s, ch }); frag.appendChild(s); }
+        node.replaceWith(frag);
+      }
+    }
+    get total() { return this.start + Math.max(0, this.chars.length - 1) * this.letter + 4 * this.letter; }
+    maybeStart() {
+      if (this.done || this.running || !this.entered || !allowScramble) return;
+      if (reduce) return this.finish();
+      this.running = true; this.t0 = performance.now();
+      this.unsub = tickSubscribe(t => this.render(t)); this.render(this.t0);
+    }
+    render(t) {
+      const V = t - (this.t0 + this.start); if (V < 0) return;
+      this.el.style.opacity = 1;
+      const L = this.letter, half = 2 * L, win = 4 * L;
+      const pal = this.colors ? PALETTE[isDark() ? 'dark' : 'light'] : null;
+      this.chars.forEach((c, i) => {
+        const s = c.span;
+        if (c.ch === ' ') { s.textContent = ' '; s.style.opacity = ''; return; }
+        const n = i * L;
+        if (V < n) { s.textContent = c.ch; s.style.opacity = 0; s.style.color = ''; }
+        else if (V < n + win) { s.textContent = rand(); s.style.opacity = ''; s.style.color = pal ? pal[Math.min(1, Math.floor((V - n) / half))] : ''; }
+        else { s.textContent = c.ch; s.style.opacity = ''; s.style.color = ''; }
+      });
+      if (t - this.t0 >= this.total) this.finish();
+    }
+    finish() {
+      this.unsub?.(); this.unsub = null; this.running = false; this.done = true; this.el.style.opacity = 1;
+      for (const c of this.chars) { c.span.textContent = c.ch; c.span.style.opacity = ''; c.span.style.color = ''; }
+    }
+    play(text, { letter = this.letter } = {}) {
+      this.unsub?.(); this.running = false; this.done = false;
+      this.el.textContent = text; this.split(); this.start = 0; this.letter = letter; this.maybeStart();
+    }
+  }
+
+  /* ---------- theme A → L → D (shared with home via localStorage) ---------- */
+  const themeBtn = document.getElementById('theme');
+  const modes = ['A', 'L', 'D']; let mode = 'A';
+  try { mode = localStorage.getItem('theme-mode') || 'A'; } catch {}
+  const applyTheme = () => { if (mode === 'A') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', mode === 'L' ? 'light' : 'dark'); };
+  applyTheme(); themeBtn.textContent = `THEME[${mode}]`;
+  const cycleTheme = () => {
+    mode = modes[(modes.indexOf(mode) + 1) % 3];
+    try { localStorage.setItem('theme-mode', mode); } catch {}
+    applyTheme(); themeBtn.__scr.play(`THEME[${mode}]`, { letter: 80 });
+  };
+  themeBtn.addEventListener('click', cycleTheme);
+  themeBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycleTheme(); } });
+
+  document.querySelectorAll('[data-scramble]').forEach(el => new Scramble(el));
+
+  /* ---------- scroll reveal ----------
+     Every text line / figure / stat is its own reveal target. Things that
+     enter together are staggered top-to-bottom so a block reads in order. */
+  {
+    const targets = [
+      ...document.querySelectorAll('.hero-text > *, .cover, .block > *, .pair > .frame, .stats > .stat, .next .big, .next .foot, .rail'),
+    ].filter(el => !el.closest('.pair') || el.classList.contains('frame'));
+    // a <figure> holding a pair: reveal the two frames + caption separately
+    document.querySelectorAll('.block > figure').forEach(f => { if (f.querySelector('.pair')) { targets.splice(targets.indexOf(f), 1); targets.push(f.querySelector('figcaption')); } });
+    targets.forEach(el => el.classList.add('rv'));
+    let batch = [], queued = false;
+    const flush = () => {
+      queued = false;
+      batch.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+      batch.forEach((el, i) => { el.style.setProperty('--d', Math.min(i * 120, 600) + 'ms'); el.classList.add('in'); });
+      batch = [];
+    };
+    const revealIO = new IntersectionObserver(es => {
+      for (const e of es) if (e.isIntersecting) { batch.push(e.target); revealIO.unobserve(e.target); }
+      if (batch.length && !queued) { queued = true; requestAnimationFrame(flush); }
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    if (reduce) targets.forEach(el => el.classList.add('in'));
+    else revealStart = () => targets.forEach(el => revealIO.observe(el));
+  }
+  const staggerIO = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); staggerIO.unobserve(e.target); } }, { threshold: 0.3 });
+  document.querySelectorAll('.stagger').forEach(s => staggerIO.observe(s));
+
+  const videoIO = new IntersectionObserver(es => {
+    for (const e of es) {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.muted = true; }
+        v.play().catch(() => {});
+      } else if (v.src) v.pause();
+    }
+  }, { rootMargin: '200px 0px' });
+  document.querySelectorAll('video[data-src]').forEach(v => { v.muted = true; v.setAttribute('muted', ''); videoIO.observe(v); });
+
+  /* ---------- Fig. 01: the marketing loop ---------- */
+  {
+    const el = document.getElementById('loop');
+    const STEPS = [
+      ['Strategy', 'Plans from brand context'],
+      ['Campaign', 'Turns the plan into launches'],
+      ['Creative', 'On-brand assets, fitted per platform'],
+      ['Performance', 'Reads what actually worked'],
+      ['Learn', 'Results become new context'],
+    ];
+    const W = 960, H = 540, cx = W / 2, cy = H / 2, R = 200;
+    const pt = i => { const a = -Math.PI / 2 + i * 2 * Math.PI / STEPS.length; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; };
+    const svgNS = 'http://www.w3.org/2000/svg';
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Marketing loop">
+      <circle class="ring" cx="${cx}" cy="${cy}" r="${R}"/>
+      <path class="arc" id="arc" d=""/>
+      ${STEPS.map((s, i) => { const [x, y] = pt(i); const left = x < cx - 10, right = x > cx + 10;
+        const tx = left ? x - 22 : right ? x + 22 : x, ty = y < cy ? y - 24 : y + 34, anchor = left ? 'end' : right ? 'start' : 'middle';
+        return `<g class="node" data-i="${i}"><circle cx="${x}" cy="${y}" r="9"/><text x="${tx}" y="${i === 0 ? y - 22 : ty}" text-anchor="${anchor}">0${i + 1} ${s[0]}</text></g>`; }).join('')}
+      <text class="core-k" x="${cx}" y="${cy - 30}" text-anchor="middle">One shared context</text>
+      <text class="core-v" x="${cx}" y="${cy + 12}" text-anchor="middle" id="coreV">Strategy</text>
+      <text class="core-d" x="${cx}" y="${cy + 40}" text-anchor="middle" id="coreD">${STEPS[0][1]}</text>
+    </svg>`;
+    const nodes = [...el.querySelectorAll('.node')], arc = el.querySelector('#arc');
+    const coreV = el.querySelector('#coreV'), coreD = el.querySelector('#coreD');
+    let i = 0, p = 0, from = 0;
+    const setStep = k => {
+      nodes.forEach((n, j) => n.classList.toggle('on', j === k));
+      // scramble the centre word
+      const word = STEPS[k][0]; let n = 0;
+      const id = setInterval(() => {
+        n++; coreV.textContent = [...word].map((c, j) => j < n - 3 ? c : rand()).join('');
+        if (n > word.length + 3) { clearInterval(id); coreV.textContent = word; }
+      }, 40);
+      coreD.textContent = STEPS[k][1];
+    };
+    setStep(0);
+    let visible = false;
+    new IntersectionObserver(([e]) => visible = e.isIntersecting).observe(el);
+    let acc = 0;
+    frameEffects.add((t, dt) => {
+      if (!visible) return;
+      acc += reduce ? 0 : dt;
+      const STEP_T = 1.6;
+      if (acc > STEP_T) { acc = 0; from = i; i = (i + 1) % STEPS.length; setStep(i); }
+      // arc travels from the previous node to the current one
+      const k = Math.min(1, acc / .6), e = 1 - Math.pow(1 - k, 3);
+      const a0 = -Math.PI / 2 + from * 2 * Math.PI / STEPS.length;
+      const span = ((i - from + STEPS.length) % STEPS.length || STEPS.length) * 2 * Math.PI / STEPS.length;
+      const a1 = a0 + span * (i === from ? 0 : e);
+      const tail = Math.max(a0, a1 - .9);
+      const P = a => `${cx + R * Math.cos(a)} ${cy + R * Math.sin(a)}`;
+      arc.setAttribute('d', a1 - tail > .001 ? `M ${P(tail)} A ${R} ${R} 0 0 1 ${P(a1)}` : '');
+    });
+  }
+
+  /* ---------- before / after slider ---------- */
+  {
+    const ba = document.getElementById('ba');
+    let dragging = false;
+    const set = e => { const r = ba.getBoundingClientRect(); ba.style.setProperty('--x', Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)) + '%'); };
+    ba.addEventListener('pointerdown', e => { dragging = true; ba.setPointerCapture(e.pointerId); set(e); });
+    ba.addEventListener('pointermove', e => { if (dragging || e.pointerType === 'mouse') set(e); });
+    ba.addEventListener('pointerup', () => dragging = false);
+  }
+
+  /* ---------- section index + progress ---------- */
+  {
+    const btns = [...document.querySelectorAll('.rail button')];
+    const secs = btns.map(b => document.querySelector(b.dataset.goto));
+    const bar = document.getElementById('progress');
+    const content = document.querySelector('.content');
+    frameEffects.add((t, dt, s, f) => {
+      if (f % 4) return;
+      const mid = innerHeight * .4;
+      let on = 0;
+      secs.forEach((sec, i) => { if (sec.getBoundingClientRect().top < mid) on = i; });
+      btns.forEach((b, i) => b.classList.toggle('on', i === on));
+      const r = content.getBoundingClientRect();
+      bar.style.transform = `scaleX(${Math.max(0, Math.min(1, (mid - r.top) / r.height))})`;
+    });
+  }
+
+
+  /* ---------- entry: dot-matrix radial reveal, then scramble ---------- */
+  function runReveal() {
+    const canvas = document.getElementById('reveal');
+    const g = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true });
+    if (!g || reduce) { canvas.remove(); return; }
+    g.getExtension('OES_standard_derivatives');
+    const sh = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); return o; };
+    const prog = g.createProgram();
+    g.attachShader(prog, sh(g.VERTEX_SHADER, `attribute vec2 p; varying vec2 vUv; void main(){ vUv = p*.5+.5; gl_Position = vec4(p,0.,1.); }`));
+    g.attachShader(prog, sh(g.FRAGMENT_SHADER, `#extension GL_OES_standard_derivatives : enable
+      precision highp float; varying vec2 vUv;
+      uniform vec2 res; uniform float pixelSize, uAspect, uHole; uniform vec3 uColor;
+      void main(){
+        vec2 cell = pixelSize / res; vec2 id = floor(vUv / cell);
+        vec2 p = ((id + .5) * cell) * 2. - 1.;
+        if (uAspect > 1.) p.x *= uAspect; else p.y /= max(uAspect, .0001);
+        float a = smoothstep(uHole, uHole + max(.5, uHole * .12), length(p));
+        float r = .8 * a; float dist = distance(fract(vUv / cell), vec2(.5));
+        float m = smoothstep(r, r - fwidth(dist) * 1.5, dist);
+        gl_FragColor = vec4(uColor * m, m);
+      }`));
+    g.linkProgram(prog);
+    if (!g.getProgramParameter(prog, g.LINK_STATUS)) { canvas.remove(); return; }
+    g.useProgram(prog);
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+    g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+    const loc = g.getAttribLocation(prog, 'p'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
+    const U = n => g.getUniformLocation(prog, n);
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const draw = progress => {
+      const w = innerWidth, h = innerHeight;
+      if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+      g.viewport(0, 0, canvas.width, canvas.height);
+      const aspect = w / h, maxR = Math.hypot(Math.max(aspect, 1), Math.max(1 / aspect, 1));
+      const eased = 1 - Math.pow(1 - progress, 3);
+      g.uniform2f(U('res'), canvas.width, canvas.height); g.uniform1f(U('pixelSize'), 16 * dpr);
+      g.uniform1f(U('uAspect'), aspect); g.uniform1f(U('uHole'), -.5 + eased * (maxR + 1.2));
+      g.uniform3fv(U('uColor'), bgRGB());
+      g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.drawArrays(g.TRIANGLES, 0, 3);
+    };
+    draw(0);
+    let t0 = null;
+    const fx = t => { t0 ??= t; const p = Math.min(1, (t - t0) / 800); draw(p); if (p >= 1) { frameEffects.delete(fx); canvas.remove(); } };
+    frameEffects.add(fx);
+    setTimeout(() => { if (canvas.isConnected) { frameEffects.delete(fx); canvas.remove(); } }, 1600);
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    runReveal();
+    setTimeout(() => { allowScramble = true; instances.forEach(s => s.maybeStart()); revealStart(); }, 150);
+  });
+})();
+</script>
+</body>
+</html>

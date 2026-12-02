@@ -1,0 +1,1174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GIA XIE©2026</title>
+<meta name="description" content="Gia Xie — Product designer. From TikTok Monetization to AI startup founding design." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wdth,wght@12..36,75..150,300..900&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
+<style>
+  /* ---------- tokens ---------- */
+  :root {
+    --background-deep: 251, 250, 244;
+    --label: 0, 0, 0;
+    --label-d: 54, 54, 48;
+    --accent: #5719FF;
+    --selection-bg: #BD88FF;
+    --bg: rgb(var(--background-deep));
+    --l1: rgba(var(--label), 1);
+    --l2: rgba(var(--label-d), .78);
+    --l3: rgba(var(--label-d), .45);
+    --l4: rgba(var(--label-d), .16);
+    --font-sans: "TikTok Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --pad-x: 16px;
+    --pad-y: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --background-deep: 15, 17, 17;
+      --label: 255, 255, 255;
+      --label-d: 230, 232, 232;
+      --l2: rgba(var(--label-d), .6);
+      --l3: rgba(var(--label-d), .32);
+      --l4: rgba(var(--label-d), .18);
+      --accent: #BD88FF;
+    }
+  }
+  :root[data-theme="dark"] {
+    --background-deep: 15, 17, 17;
+    --label: 255, 255, 255;
+    --label-d: 230, 232, 232;
+    --l4: rgba(var(--label-d), .18);
+    --accent: #BD88FF;
+  }
+  @media (min-width: 1024px) { :root { --pad-x: 56px; --pad-y: 28px; } }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: var(--bg); color: var(--l1);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+    transition: background-color .3s ease-out, color .3s ease-out;
+  }
+  ::selection { background: var(--selection-bg); color: #000; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; text-transform: inherit; background: none; border: 0; }
+
+  /* dotted hover frame (same as the original) */
+  .hit { position: relative; padding: 8px; cursor: pointer; }
+  .hit::before {
+    content: ""; position: absolute; inset: 0;
+    border: 2px dotted transparent; pointer-events: none; transition: border-color .2s;
+  }
+  @media (min-width: 1024px) { .hit:hover::before { border-color: var(--l1); } }
+
+  /* ---------- canvases / loader ---------- */
+  /* --k: 0 → 1 as the About screen takes over (the page fades to black) */
+  :root { --k: 0; }
+  body { color: color-mix(in srgb, var(--l1), #fff calc(var(--k) * 100%)); }
+  #veil { position: fixed; inset: 0; z-index: 5; background: #000; opacity: var(--k); pointer-events: none; }
+  #drift { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  #stage { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  #reveal { position: fixed; inset: 0; z-index: 30; width: 100%; height: 100%; display: block; pointer-events: none; }
+  #loader {
+    position: fixed; left: 50%; top: 50%; z-index: 40;
+    width: 140px; height: 6px; transform: translate(-50%, -50%);
+    border-radius: 999px; overflow: hidden; background: var(--l3);
+    transition: opacity 250ms cubic-bezier(.25, 1, .5, 1);
+  }
+  #loader i {
+    position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px; background: var(--l1);
+    transition: width 520ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  /* ---------- header ---------- */
+  header {
+    position: fixed; inset: 0; z-index: 50;
+    display: flex; flex-direction: column; justify-content: space-between;
+    font-family: var(--font-mono); font-size: 16px; text-transform: uppercase;
+    pointer-events: none;
+  }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: var(--pad-y) var(--pad-x); }
+  .logo {
+    font-family: var(--font-sans); font-weight: 700;
+    font-variation-settings: "wght" 700, "wdth" 120; pointer-events: auto;
+  }
+  nav.top {
+    display: none; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 8px 12px; flex-basis: 50%; pointer-events: auto;
+  }
+  #coords { display: none; position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); pointer-events: auto; }
+  .clock-lg { display: none; }
+  .burger { width: 24px; height: 24px; position: relative; pointer-events: auto; cursor: pointer; margin-right: 8px; }
+  .burger::before, .burger::after {
+    content: ""; position: absolute; left: 0; width: 24px; height: 2px; background: currentColor;
+    transition: transform .4s cubic-bezier(.22, 1, .36, 1), top .4s, bottom .4s;
+  }
+  .burger::before { top: 6px; } .burger::after { bottom: 6px; }
+  .menu-open .burger::before { top: 11px; transform: rotate(45deg); }
+  .menu-open .burger::after { bottom: 11px; transform: rotate(-45deg); }
+  @media (min-width: 1024px) {
+    nav.top { display: flex; }
+    #coords, .clock-lg { display: inline; }
+    .clock-sm, .burger { display: none; }
+  }
+  @media (min-width: 1280px) { nav.top { flex-basis: 40%; } }
+
+  #menu {
+    position: fixed; inset: 0; z-index: 45; background: var(--bg);
+    display: flex; flex-direction: column; justify-content: center; gap: 8px;
+    padding: 0 var(--pad-x); font-weight: 700; font-variation-settings: "wdth" 120;
+    font-size: 11vw; line-height: 1; text-transform: uppercase;
+    clip-path: circle(0% at 100% 0%); transition: clip-path .7s cubic-bezier(.22, 1, .36, 1);
+  }
+  .menu-open #menu { clip-path: circle(150% at 100% 0%); }
+  #menu a { padding: 8px; }
+
+  /* ---------- scroller ---------- */
+  .scroller { position: fixed; inset: 0; z-index: 10; overflow-y: auto; scrollbar-width: none; }
+  .scroller::-webkit-scrollbar { display: none; }
+  .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+
+  /* ---------- hero ---------- */
+  .hero { grid-template-rows: auto 1fr; padding: 72px var(--pad-x); height: 100dvh; width: 100%; }
+  .intro { display: flex; flex-direction: column; grid-column: span 12; order: 2; font-family: var(--font-mono); font-size: 16px; line-height: 1.5; }
+  .intro > span { padding: 8px; }
+  .intro .kicker, .intro .tagline { display: none; }
+  .intro .bio { margin-top: auto; }
+  .intro b { font-weight: 500; color: var(--accent); }
+  .big {
+    order: 1; align-self: end; grid-column: span 12;
+    display: flex; flex-direction: column; padding: 0 8px;
+    font-weight: 700; font-variation-settings: "wdth" 120;
+    font-size: 9svw; line-height: 1; text-transform: uppercase;
+  }
+  .big .rotor { color: var(--accent); }
+  @media (min-width: 640px) { .intro .kicker { font-size: 24px; } }
+  @media (min-width: 1024px) {
+    .hero { padding: 96px var(--pad-x); height: 100vh; }
+    .intro { order: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .intro .kicker, .intro .tagline { display: block; }
+    .intro .kicker { grid-column: 1 / span 3; font-family: var(--font-sans); font-weight: 500; font-size: 30px; line-height: 1.25; }
+    .intro .tagline { grid-column: 4 / span 3; text-wrap: balance; }
+    .intro .bio { grid-column: 7 / span 6; margin-top: 0; }
+    .big { order: 2; font-size: 6svw; }
+  }
+  @media (min-width: 1280px) {
+    .intro .kicker { grid-column: 1 / span 2; }
+    .intro .tagline { grid-column: 5 / span 2; }
+    .intro .bio { grid-column: 9 / span 4; }
+    .big { font-size: 5.6svw; }
+  }
+  @media (min-width: 1536px) { .big { font-size: 5svw; } }
+
+  /* ---------- about (the original's "signature" block) ---------- */
+  .about { padding: 72px var(--pad-x); min-height: 100vh; align-content: center; row-gap: 32px; }
+  .portrait { grid-column: span 12; padding: 8px; position: relative; max-width: 360px; }
+  .portrait .memoji { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; animation: bob 6s ease-in-out infinite; }
+  .portrait .sticker {
+    position: absolute; width: 38%; right: -8%; top: 52%; transform: rotate(-12deg);
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,.18)); transition: transform .4s cubic-bezier(.22,1,.36,1);
+  }
+  .portrait:hover .sticker { transform: rotate(6deg) scale(1.08); }
+  .sign { display: block; width: 100%; margin-top: 4px; overflow: visible; }
+  .sign text { font-family: "Mrs Saint Delafield", cursive; font-size: 210px; fill: #BD88FF; }
+  .sign .pen { fill: none; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; }
+  .sign.write .pen { transition: stroke-dashoffset 2.6s cubic-bezier(.5, .1, .3, 1); stroke-dashoffset: 0 !important; }
+  @keyframes bob { 50% { transform: translateY(-8px) rotate(-2deg); } }
+  .statement { grid-column: span 12; display: flex; flex-direction: column; gap: 24px; }
+  .statement p { padding: 8px; font-size: 20px; line-height: 1.3; }
+  .statement p + p { color: var(--l2); }
+  .statement a {
+    color: inherit; text-decoration: underline; text-underline-offset: .08em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); transition: text-decoration-color .15s;
+  }
+  .statement a:hover { text-decoration-color: currentColor; }
+  @media (min-width: 640px) {
+    .portrait { grid-column: span 4; }
+    .statement { grid-column: 6 / span 7; }
+  }
+  @media (min-width: 768px) { .statement p { font-size: 4.2svw; line-height: 1; } }
+  @media (min-width: 1024px) {
+    .about { padding: 96px var(--pad-x) 112px; }
+    .portrait { grid-column: span 3; }
+    .statement { grid-column: 5 / span 8; }
+  }
+
+  /* ---------- work grid ---------- */
+  .work { padding: 72px var(--pad-x); row-gap: 40px; }
+  .label-row {
+    grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline;
+    padding: 8px; font-family: var(--font-mono); font-size: 13px; text-transform: uppercase;
+    border-top: 1px solid var(--l4); color: var(--l2);
+  }
+  .label-row.spaced { margin-top: 48px; }
+  .card { grid-column: span 12; }
+  .card > a { display: block; padding: 8px; }
+  .media { position: relative; width: 100%; overflow: hidden; }
+  .media > img, .media > video {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: opacity .5s ease;
+  }
+  .media > .m-hover { opacity: 0; }
+  .card > a:hover .media:not(.gl) > .m-hover { opacity: 1; }
+  .media.gl > img, .media.gl > video { opacity: 0 !important; }   /* WebGL draws them instead */
+  .tag {
+    position: absolute; top: 0; right: 0; z-index: 1; background: var(--selection-bg); color: #000;
+    padding: 0 4px; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase;
+  }
+  .meta {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    margin-top: 12px; font-size: 13px; text-transform: uppercase;
+  }
+  .meta .title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+  .meta .kind { font-family: var(--font-mono); white-space: nowrap; color: var(--l2); }
+  .sub { margin-top: 6px; font-family: var(--font-mono); font-size: 13px; line-height: 1.45; color: var(--l2); max-width: 46ch; }
+  .vibe { grid-column: span 6; }
+  @media (min-width: 768px) { .work .card:not(.vibe) { grid-column: span 6; } }
+  @media (min-width: 1024px) {
+    .work { padding: 96px var(--pad-x); }
+    .meta { font-size: 14px; }
+    .vibe { grid-column: span 3; }
+  }
+  /* ---------- interlude + footer ---------- */
+  .interlude { height: 160vh; position: relative; }
+  .interlude .sticky {
+    position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    font-weight: 700; font-variation-settings: "wdth" 120; font-size: 9svw; line-height: 1; text-transform: uppercase;
+  }
+  @media (min-width: 1024px) { .interlude .sticky { font-size: 6.8svw; } }
+  footer {
+    min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; gap: 48px;
+    padding: 24px;
+  }
+  .lets { gap: 8px; font-weight: 700; font-variation-settings: "wdth" 120; font-size: 9svw; line-height: 1; text-transform: uppercase; }
+  .lets > span { grid-column: span 12; }
+  .lets .a { grid-column: span 6; }
+  .lets .b { grid-column: span 6; text-align: right; }
+  .lets .c { text-align: left; }
+  .lets .d { text-align: right; color: var(--accent); }
+  @media (min-width: 768px) {
+    .lets .a { grid-column: 2 / span 5; } .lets .b { grid-column: span 5; } .lets .c { grid-column: 2 / span 11; } .lets .d { grid-column: 1 / span 11; }
+  }
+  @media (min-width: 1024px) { footer { padding: 64px; } .lets { font-size: 6svw; } }
+  @media (min-width: 1280px) {
+    .lets { font-size: 5.6svw; }
+    .lets .a { grid-column: 3 / span 4; } .lets .b { grid-column: span 4; } .lets .c { grid-column: 3 / span 10; } .lets .d { grid-column: 1 / span 10; }
+  }
+  .contact {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px;
+    font-family: var(--font-mono); font-size: 16px; text-transform: uppercase;
+  }
+  .copyright { text-align: center; font-family: var(--font-mono); font-size: 13px; color: var(--l2); text-transform: uppercase; }
+
+
+  /* ---------- drifting stickers (background layer) ---------- */
+  .hero { position: relative; }
+  .big > span { align-self: flex-start; }
+  .stk {
+    position: absolute; left: 0; top: 0;
+    user-select: none; -webkit-user-select: none; will-change: transform; visibility: hidden;
+    display: flex; align-items: center; justify-content: center; white-space: nowrap;
+    font-weight: 700; font-variation-settings: "wdth" 120; text-transform: uppercase; line-height: 1;
+    border: 3px solid #fff; box-shadow: 0 6px 16px rgba(20, 0, 60, .22);
+  }
+  .stk.pill { border-radius: 999px; padding: 0 .9em; }
+  .stk.round { border-radius: 50%; }
+  .stk.square { border-radius: 18%; }
+  .stk.img { border: 0; box-shadow: none; background: none; filter: drop-shadow(0 6px 12px rgba(20, 0, 60, .25)); }
+  .stk.img img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+  .stk.purple { background: #5719FF; color: #fff; }
+  .stk.lilac { background: #BD88FF; color: #000; }
+  .stk.pink { background: #FF6FB5; color: #000; }
+  .stk.lime { background: #C6FF3D; color: #000; }
+  .stk.ink { background: #111; color: #fff; }
+  .stk.cream { background: #FBFAF4; color: #5719FF; }
+
+  [data-scramble] { opacity: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #reveal, #loader { display: none; }
+    .portrait .memoji { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div id="drift" aria-hidden="true"></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+<canvas id="reveal" aria-hidden="true"></canvas>
+<div id="loader" aria-hidden="true"><i></i></div>
+
+<!-- data-start = startDelayMs, data-letter = letterDelayMs (default 80), data-colors="0" = no colour while decoding -->
+<header>
+  <div class="bar">
+    <a class="logo hit" href="#top" data-goto="0"><span data-scramble data-start="300" data-letter="40" data-colors="0">gia</span><span data-scramble data-start="300" data-letter="40" data-colors="0">.xie</span></a>
+    <nav class="top">
+      <button class="hit" data-goto="#work"><span data-scramble data-start="300" data-colors="0">Work</span></button>
+      <button class="hit" data-goto="#vibe"><span data-scramble data-start="300" data-colors="0">Vibe Coding</span></button>
+      <button class="hit" data-goto="#about"><span data-scramble data-start="300" data-colors="0">About</span></button>
+      <a class="hit" href="assets/resume_gia.pdf" target="_blank" rel="noopener"><span data-scramble data-start="300" data-colors="0">Resume</span></a>
+      <span class="hit" role="button" tabindex="0" id="theme" data-scramble data-start="300" data-colors="0">THEME[A]</span>
+    </nav>
+    <div class="burger" id="burger" role="button" tabindex="0" aria-label="Menu" aria-expanded="false"></div>
+  </div>
+  <div class="bar">
+    <span class="clock-sm" style="padding:8px" data-scramble data-start="300" data-letter="40" data-colors="0" data-clock="short">--:--</span>
+    <span class="clock-lg" style="padding:8px" data-scramble data-start="300" data-letter="40" data-colors="0" data-clock="long">GMT-8 LA --:--</span>
+    <span class="hit" id="coords" data-scramble data-start="300" data-letter="40" data-colors="0">0001 X 0001 Y</span>
+  </div>
+</header>
+
+<div id="menu" aria-hidden="true">
+  <a data-goto="#work">Work</a>
+  <a data-goto="#vibe">Vibe Coding</a>
+  <a data-goto="#about">About</a>
+  <a href="assets/resume_gia.pdf" target="_blank" rel="noopener">Resume</a>
+  <a data-goto="#contact">Contact</a>
+</div>
+
+<div class="scroller" id="scroller">
+  <div class="content">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero grid12" id="top">
+      <div class="intro">
+        <span class="kicker"><span data-scramble data-start="300" data-letter="10">Product &amp;</span><br /><span data-scramble data-start="300" data-letter="10">AI Design</span></span>
+        <span class="tagline" data-scramble data-start="300" data-letter="10">Making decisions, clarifying trade-offs.</span>
+        <span class="bio" data-scramble data-start="300" data-letter="10">I'm Gia Xie. From TikTok Monetization to AI startup founding design — building B2B and B2C products with <b>500M+</b> users and <b>$150M</b> daily business impact.</span>
+      </div>
+      <div class="big">
+        <span data-scramble data-start="300">I'm Gia.</span>
+        <span data-scramble data-start="500">I design with</span>
+        <span class="rotor" id="rotor" data-scramble data-start="700">AI</span>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about grid12" id="about">
+      <div class="portrait">
+        <img class="memoji" src="assets/memoji.png" alt="Gia's memoji" />
+        <img class="sticker" src="assets/sticker.png" alt="" aria-hidden="true" />
+        <svg class="sign" id="sign" viewBox="0 0 330 210" role="img" aria-label="Gia">
+          <defs><mask id="signMask" maskUnits="userSpaceOnUse" x="-40" y="-40" width="440" height="270"><path class="pen" id="signPen" d="" /></mask></defs>
+          <text x="10" y="150" mask="url(#signMask)">Gia</text>
+        </svg>
+      </div>
+      <div class="statement">
+        <p>I'm designing an AI marketing product as the founding designer at <a href="work/vicino-ai.html">Vicino AI</a>, and previously shaped <a href="/work/promote">Mobile Promote</a> and the <a href="/work/ads-diagnostic-tool">Ads Design System</a> at TikTok, plus B2B system design at <a href="/work/entertainment-oxygen">Entertainment Oxygen</a>. Outside work, I make <a href="https://www.youtube.com/watch?v=72B05CR-R-Y" target="_blank" rel="noopener">new media art</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============ WORK ============
+         data-base / data-hover: .mp4 → video, anything else → image.
+         WebGL mirrors each .media box (article §2); the DOM <img>/<video> stay as fallback. -->
+    <section class="work grid12" id="work">
+      <div class="label-row"><span data-scramble data-letter="30" data-colors="0">Selected Work</span><span data-scramble data-letter="30" data-colors="0">05 Projects</span></div>
+
+      <article class="card c1"><a href="work/vicino-ai.html" data-card data-base="assets/vicino.mp4" data-hover="assets/vicino-ai.jpg">
+        <div class="media" style="aspect-ratio:4/3"><span class="tag">AI Startup</span></div>
+        <div class="meta"><span class="title" data-scramble data-letter="30" data-colors="0">Vicino AI</span><span class="kind">Founding Designer</span></div>
+        <p class="sub">AI marketing system, design system &amp; prototyping</p>
+      </a></article>
+
+      <article class="card c2"><a href="/work/promote" data-card data-base="assets/promote.jpg" data-hover="assets/promote-hover.jpg">
+        <div class="media" style="aspect-ratio:4/3"><span class="tag">TikTok</span></div>
+        <div class="meta"><span class="title" data-scramble data-letter="30" data-colors="0">Mobile Promote</span><span class="kind">Monetization</span></div>
+        <p class="sub">Scaling creator &amp; local business growth</p>
+      </a></article>
+
+      <article class="card c3"><a href="/work/giao" data-card data-base="assets/giao.png" data-hover="assets/giao.mp4">
+        <div class="media" style="aspect-ratio:4/3"><span class="tag">Side Project</span></div>
+        <div class="meta"><span class="title" data-scramble data-letter="30" data-colors="0">Giao</span><span class="kind">App</span></div>
+        <p class="sub">A tiny photo diary, a little messy</p>
+      </a></article>
+
+      <article class="card c4"><a href="/work/entertainment-oxygen" data-card data-base="assets/eo.jpg" data-hover="assets/eo-hover.jpg">
+        <div class="media" style="aspect-ratio:4/3"><span class="tag">B2B System Design</span></div>
+        <div class="meta"><span class="title" data-scramble data-letter="30" data-colors="0">Entertainment Oxygen</span><span class="kind">Platform</span></div>
+        <p class="sub">AI-powered film distribution &amp; festival platform</p>
+      </a></article>
+
+      <article class="card c5"><a href="/work/ads-diagnostic-tool" data-card data-base="assets/ds.jpg" data-hover="assets/ds-hover.jpg">
+        <div class="media" style="aspect-ratio:4/3"><span class="tag">TikTok</span></div>
+        <div class="meta"><span class="title" data-scramble data-letter="30" data-colors="0">Ads Design System</span><span class="kind">System</span></div>
+        <p class="sub">One design system for multiple promotion products</p>
+      </a></article>
+
+      <div class="label-row spaced" id="vibe"><span data-scramble data-letter="30" data-colors="0">Vibe Coding</span><span data-scramble data-letter="30" data-colors="0">Vicino product flow</span></div>
+
+      <article class="card vibe"><a href="/#vibe-code" data-card data-base="assets/vibe-onboarding.mp4">
+        <div class="media" style="aspect-ratio:16/10"><span class="tag">Prototype</span></div>
+        <div class="meta"><span class="title" data-scramble data-letter="30" data-colors="0">Onboarding</span><span class="kind">01</span></div>
+      </a></article>
+      <article class="card vibe"><a href="/#vibe-code" data-card data-base="assets/vibe-strategy.mp4">
+        <div class="media" style="aspect-ratio:16/10"><span class="tag">Prototype</span></div>
+        <div class="meta"><span class="title" data-scramble data-letter="30" data-colors="0">Strategy</span><span class="kind">02</span></div>
+      </a></article>
+      <article class="card vibe"><a href="/#vibe-code" data-card data-base="assets/vibe-campaign.mp4">
+        <div class="media" style="aspect-ratio:16/10"><span class="tag">Prototype</span></div>
+        <div class="meta"><span class="title" data-scramble data-letter="30" data-colors="0">Campaign</span><span class="kind">03</span></div>
+      </a></article>
+      <article class="card vibe"><a href="/#vibe-code" data-card data-base="assets/vibe-analytics.mp4">
+        <div class="media" style="aspect-ratio:16/10"><span class="tag">Prototype</span></div>
+        <div class="meta"><span class="title" data-scramble data-letter="30" data-colors="0">Analytics</span><span class="kind">04</span></div>
+      </a></article>
+    </section>
+
+    <!-- ============ INTERLUDE ============ -->
+    <div class="interlude">
+      <div class="sticky">
+        <span data-scramble data-start="0">Design</span>
+        <span data-scramble data-start="200">with</span>
+        <span data-scramble data-start="400">clarity</span>
+      </div>
+    </div>
+
+    <!-- ============ FOOTER ============ -->
+    <footer id="contact">
+      <div>
+        <div class="lets grid12"><span class="a" data-scramble>Let's</span><span class="b" data-scramble data-start="200">Build</span></div>
+        <div class="lets grid12"><span class="c" data-scramble data-start="400">Something</span></div>
+        <div class="lets grid12"><span class="d" data-scramble data-start="600">That lasts</span></div>
+      </div>
+      <nav class="contact">
+        <!-- TODO: replace with your real email -->
+        <a class="hit" href="mailto:your-email@example.com"><span data-scramble data-letter="40" data-colors="0">Email</span></a>
+        <a class="hit" href="https://www.linkedin.com/in/giaxie888" target="_blank" rel="noopener"><span data-scramble data-letter="40" data-colors="0">LinkedIn</span></a>
+        <a class="hit" href="assets/resume_gia.pdf" target="_blank" rel="noopener"><span data-scramble data-letter="40" data-colors="0">Resume</span></a>
+      </nav>
+      <p class="copyright">© 2026 Gia Xie</p>
+    </footer>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+  const root = document.documentElement;
+  const isDark = () => { const a = root.getAttribute('data-theme'); return a ? a === 'dark' : darkMQ.matches; };
+  const bgRGB = () => getComputedStyle(root).getPropertyValue('--background-deep').split(',').map(n => +n / 255);
+
+  /* =====================================================================
+     1. ONE FRAME LOOP — Lenis (autoRaf:false) is advanced first, the
+        ScrollBus snapshot is written, then every effect reads it.
+     ===================================================================== */
+  const frameEffects = new Set();
+  const ScrollBus = {
+    snapshot: { scrollTop: 0, velocity: 0 },
+    listeners: new Set(),
+    subscribe(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); },
+    write(s) { this.snapshot = s; for (const fn of this.listeners) fn(s); },
+  };
+  const scroller = document.getElementById('scroller');
+  const lenis = window.Lenis && !reduce ? new Lenis({
+    wrapper: scroller, content: scroller.firstElementChild,
+    lerp: 0.1, smoothWheel: true, syncTouch: true, autoRaf: false,
+  }) : null;
+  if (lenis) lenis.on('scroll', ({ scroll, velocity }) => ScrollBus.write({ scrollTop: scroll, velocity }));
+  else scroller.addEventListener('scroll', () => ScrollBus.write({ scrollTop: scroller.scrollTop, velocity: 0 }), { passive: true });
+
+  let lastT = performance.now(), frameNo = 0;
+  function frame(t) {
+    lenis?.raf(t);
+    const dt = Math.min(0.1, Math.max(1 / 240, (t - lastT) / 1000)); lastT = t;
+    for (const fx of frameEffects) fx(t, dt, ScrollBus.snapshot, frameNo);
+    frameNo++;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  const scrollTo = target => {
+    const el = typeof target === 'string' && target !== '0' ? document.querySelector(target) : null;
+    if (lenis) lenis.scrollTo(el ?? +target, { lerp: 0.1, offset: el ? -40 : 0 });
+    else el ? el.scrollIntoView({ behavior: 'smooth' }) : scroller.scrollTo({ top: +target, behavior: 'smooth' });
+  };
+  document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault(); setMenu(false); scrollTo(b.dataset.goto);
+  }));
+
+  /* =====================================================================
+     2. POINTER BUS — browser coords → 0–1 UV (y up) + inside flag.
+        Leave / blur / hidden tab → back to centre.
+     ===================================================================== */
+  const PointerBus = {
+    snapshot: { x: 0.5, y: 0.5, inside: false },
+    listeners: new Set(), raf: null,
+    subscribe(fn) { this.listeners.add(fn); return () => this.listeners.delete(fn); },
+    update(n) {
+      const s = this.snapshot;
+      if (s.x === n.x && s.y === n.y && s.inside === n.inside) return;
+      this.snapshot = n;
+      if (this.raf === null) this.raf = requestAnimationFrame(() => { this.raf = null; for (const fn of this.listeners) fn(this.snapshot); });
+    },
+  };
+  {
+    const opt = { capture: true, passive: true };
+    const move = e => PointerBus.update({ x: e.clientX / Math.max(1, innerWidth), y: 1 - e.clientY / Math.max(1, innerHeight), inside: true });
+    const leave = () => PointerBus.update({ x: 0.5, y: 0.5, inside: false });
+    addEventListener('pointermove', move, opt);
+    addEventListener('pointerdown', move, opt);
+    addEventListener('pointerover', move, opt);
+    addEventListener('blur', leave, opt);
+    document.addEventListener('mouseleave', leave, opt);
+    document.addEventListener('visibilitychange', leave, opt);
+  }
+
+  /* =====================================================================
+     3. SCRAMBLE LINES — shared 40ms ticker; starts after entering the
+        viewport and after the intro transition opens.
+     ===================================================================== */
+  const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*+-=?/<>[]{}';
+  const PALETTE = { light: ['#BD88FF', '#5719FF'], dark: ['#BD88FF', '#E3CCFF'] };
+  const rand = () => CHARS[Math.floor(Math.random() * CHARS.length)];
+  const tickSubs = new Set(); let ticker = null;
+  const tickSubscribe = fn => {
+    tickSubs.add(fn);
+    if (ticker === null) ticker = setInterval(() => { const t = performance.now(); for (const f of tickSubs) f(t); }, 40);
+    return () => { tickSubs.delete(fn); if (!tickSubs.size && ticker !== null) { clearInterval(ticker); ticker = null; } };
+  };
+  let allowScramble = false;
+  const instances = new Set();
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { e.target.__scr.entered = true; e.target.__scr.maybeStart(); }
+  }, { threshold: 0.1 });
+
+  class Scramble {
+    constructor(el) {
+      el.__scr = this; this.el = el;
+      this.start = +(el.dataset.start ?? 0);
+      this.letter = +(el.dataset.letter ?? 80);
+      this.colors = el.dataset.colors !== '0';
+      this.entered = false; this.running = false; this.done = false; this.onDone = null;
+      this.split(); instances.add(this); io.observe(el);
+    }
+    split() {
+      this.chars = [];
+      const w = document.createTreeWalker(this.el, NodeFilter.SHOW_TEXT);
+      const nodes = []; while (w.nextNode()) nodes.push(w.currentNode);
+      for (const node of nodes) {
+        const frag = document.createDocumentFragment();
+        for (const ch of node.textContent) {
+          const span = document.createElement('span'); span.textContent = ch;
+          this.chars.push({ span, ch }); frag.appendChild(span);
+        }
+        node.replaceWith(frag);
+      }
+    }
+    get total() { return this.start + Math.max(0, this.chars.length - 1) * this.letter + 4 * this.letter; }
+    maybeStart() {
+      if (this.done || this.running || !this.entered || !allowScramble) return;
+      if (reduce) return this.finish();
+      this.running = true; this.t0 = performance.now();
+      this.unsub = tickSubscribe(t => this.render(t));
+      this.render(this.t0);
+    }
+    render(t) {
+      const V = t - (this.t0 + this.start);
+      if (V < 0) return;
+      this.el.style.opacity = 1;
+      const L = this.letter, half = 2 * L, win = 4 * L;
+      const pal = this.colors ? PALETTE[isDark() ? 'dark' : 'light'] : null;
+      this.chars.forEach((c, i) => {
+        const s = c.span;
+        if (c.ch === ' ') { s.textContent = ' '; s.style.opacity = ''; return; }
+        const n = i * L;
+        if (V < n) { s.textContent = c.ch; s.style.opacity = 0; s.style.color = ''; }
+        else if (V < n + win) { s.textContent = rand(); s.style.opacity = ''; s.style.color = pal ? pal[Math.min(1, Math.floor((V - n) / half))] : ''; }
+        else { s.textContent = c.ch; s.style.opacity = ''; s.style.color = ''; }
+      });
+      if (t - this.t0 >= this.total) this.finish();
+    }
+    finish() {
+      this.unsub?.(); this.unsub = null; this.running = false; this.done = true;
+      this.el.style.opacity = 1;
+      for (const c of this.chars) { c.span.textContent = c.ch; c.span.style.opacity = ''; c.span.style.color = ''; }
+      this.onDone?.();
+    }
+    play(text, { start = 0, letter = this.letter } = {}) {
+      this.unsub?.(); this.unsub = null; this.running = false; this.done = false;
+      this.el.textContent = text; this.split();
+      this.start = start; this.letter = letter;
+      this.maybeStart();
+    }
+    set(text) {
+      this.el.textContent = text; this.split();
+      if (this.done) this.el.style.opacity = 1;
+    }
+  }
+  const releaseScramble = () => { allowScramble = true; instances.forEach(s => s.maybeStart()); };
+
+  /* ---------- Clock: Gia's local time (Los Angeles) ---------- */
+  const TZ = 'America/Los_Angeles', PLACE = 'LA';
+  const zoneLabel = () => {
+    try {
+      const p = new Intl.DateTimeFormat('en-US', { timeZone: TZ, timeZoneName: 'shortOffset' }).formatToParts(new Date());
+      return p.find(x => x.type === 'timeZoneName')?.value ?? 'GMT-8';
+    } catch { return 'GMT-8'; }
+  };
+  const hhmm = () => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: TZ }).format(new Date());
+  const clockText = el => el.dataset.clock === 'long' ? `${zoneLabel()} ${PLACE} ${hhmm()}` : hhmm();
+  document.querySelectorAll('[data-clock]').forEach(el => el.textContent = clockText(el));
+  setInterval(() => document.querySelectorAll('[data-clock]').forEach(el => {
+    const next = clockText(el);
+    if (el.textContent !== next && el.__scr) el.__scr.play(next, { letter: 40 });
+  }), 15_000);
+
+  /* ---------- Cursor readout ---------- */
+  const coords = document.getElementById('coords');
+  const pad = n => String(Math.round(n)).padStart(4, '0');
+  const coordText = ({ x, y }) => `${pad(x * innerWidth)} X ${pad((1 - y) * innerHeight)} Y`;
+  coords.textContent = coordText(PointerBus.snapshot);
+  PointerBus.subscribe(p => coords.__scr?.set(coordText(p)));
+  coords.addEventListener('click', () => scrollTo(0));
+
+  /* ---------- Theme: A → L → D ---------- */
+  const themeBtn = document.getElementById('theme');
+  const modes = ['A', 'L', 'D'];
+  let mode = 'A';
+  try { mode = localStorage.getItem('theme-mode') || 'A'; } catch {}
+  const applyTheme = () => {
+    if (mode === 'A') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', mode === 'L' ? 'light' : 'dark');
+    themeBtn.setAttribute('aria-label', 'Theme: ' + { A: 'system', L: 'light', D: 'dark' }[mode]);
+  };
+  applyTheme();
+  themeBtn.textContent = `THEME[${mode}]`;
+  const cycleTheme = () => {
+    mode = modes[(modes.indexOf(mode) + 1) % 3];
+    try { localStorage.setItem('theme-mode', mode); } catch {}
+    applyTheme();
+    themeBtn.__scr.play(`THEME[${mode}]`, { letter: 80 });
+  };
+  themeBtn.addEventListener('click', cycleTheme);
+  themeBtn.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); cycleTheme(); } });
+
+  /* ---------- Mobile menu ---------- */
+  const burger = document.getElementById('burger');
+  function setMenu(open) {
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+    document.getElementById('menu').setAttribute('aria-hidden', !open);
+  }
+  burger.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+  burger.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); burger.click(); } });
+
+  document.querySelectorAll('[data-scramble]').forEach(el => new Scramble(el));
+
+  /* ---------- Rotating word: "I design with ___" ---------- */
+  {
+    const rotor = document.getElementById('rotor').__scr;
+    const WORDS = ['AI', 'Clarity', 'Systems', 'Delight'];
+    let i = 0;
+    rotor.onDone = () => setTimeout(() => { i = (i + 1) % WORDS.length; rotor.play(WORDS[i], { letter: 45 }); }, 1100);
+  }
+
+  /* =====================================================================
+     4. WEBGL STAGE — one canvas behind the DOM.
+        Pass A: "coloured light through a dot matrix" background.
+        Pass B: project cards mirrored from DOM rects (article §2):
+                dot-grid hover reveal, negative→positive develop, scroll curl.
+     ===================================================================== */
+  const stage = document.getElementById('stage');
+  const gl = stage.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+  const cards = [...document.querySelectorAll('[data-card]')].map((link, index) => ({ link, index, media: link.querySelector('.media') }));
+
+  // DOM media (also the fallback when WebGL can't sample them, e.g. opened via file://)
+  const makeMedia = (src, cls) => {
+    let el;
+    if (/\.mp4$/i.test(src)) {
+      el = document.createElement('video');
+      Object.assign(el, { muted: true, loop: true, playsInline: true, autoplay: true, preload: 'auto' });
+      el.setAttribute('muted', ''); el.setAttribute('playsinline', '');
+    } else {
+      el = document.createElement('img'); el.alt = ''; el.decoding = 'async';
+    }
+    el.src = src; el.className = cls;
+    return el;
+  };
+  for (const c of cards) {
+    c.base = makeMedia(c.link.dataset.base, 'm-base');
+    c.media.prepend(c.base);
+    if (c.link.dataset.hover) { c.hoverEl = makeMedia(c.link.dataset.hover, 'm-hover'); c.media.prepend(c.hoverEl); }
+    c.hover = 0; c.hoverTarget = 0; c.polarity = reduce ? 1 : 0;
+    const on = () => c.hoverTarget = 1, off = () => c.hoverTarget = 0;
+    c.link.addEventListener('pointerenter', on); c.link.addEventListener('pointerleave', off);
+    c.link.addEventListener('focus', on); c.link.addEventListener('blur', off);
+  }
+
+  if (gl) initStage(); else stage.remove();
+
+  function initStage() {
+    gl.getExtension('OES_standard_derivatives');
+    const compile = (vs, fs) => {
+      const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
+        if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(o)); return o; };
+      const p = gl.createProgram();
+      gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p);
+      const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+      for (let i = 0; i < n; i++) { const name = gl.getActiveUniform(p, i).name; u[name] = gl.getUniformLocation(p, name); }
+      return { p, u, a: gl.getAttribLocation(p, 'p') };
+    };
+
+    /* ---------- Pass A: background ----------
+       Domain-warped noise = slow "coloured light"; each 10px cell draws a
+       dot whose radius = light intensity. The pointer is a soft light
+       source; scroll speed makes the field flow faster. */
+    const bg = compile(
+      `attribute vec2 p; void main(){ gl_Position = vec4(p,0.,1.); }`,
+      `#extension GL_OES_standard_derivatives : enable
+      precision highp float;
+      uniform vec2 uRes; uniform float uTime, uScroll, uDot, uIntensity, uDark, uInside;
+      uniform vec2 uPointer; uniform vec3 uC1, uC2, uC3;
+      float hash(vec2 p){ p = fract(p*vec2(123.34, 456.21)); p += dot(p, p+45.32); return fract(p.x*p.y); }
+      float noise(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f);
+        return mix(mix(hash(i),hash(i+vec2(1,0)),u.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x), u.y); }
+      float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<4;i++){ v+=a*noise(p); p=p*2.03+vec2(1.7,9.2); a*=.5; } return v; }
+      void main(){
+        vec2 cell = vec2(uDot);
+        vec2 id = floor(gl_FragCoord.xy / cell);
+        vec2 c = (id + .5) * cell / uRes;               // cell centre, 0-1, y up
+        float aspect = uRes.x / uRes.y;
+        vec2 p = vec2(c.x * aspect, c.y + uScroll * .35) * 1.35;
+        float t = uTime * .045;
+        vec2 q = vec2(fbm(p + vec2(0., t)), fbm(p + vec2(5.2, 1.3) - t));
+        vec2 r = vec2(fbm(p + 3.2*q + vec2(1.7, 9.2) + t*.6), fbm(p + 3.2*q + vec2(8.3, 2.8) - t*.4));
+        float n = fbm(p + 2.6*r);
+        float light = smoothstep(.42, .78, n);
+        vec2 d = (c - uPointer) * vec2(aspect, 1.);     // pointer = soft light source
+        light += uInside * .55 * exp(-dot(d,d) * 9.);
+        light = clamp(light * uIntensity, 0., 1.);
+        vec3 col = mix(uC2, uC1, smoothstep(.25, .75, r.x));
+        col = mix(col, uC3, smoothstep(.62, .9, q.y) * .85);
+        float radius = .48 * light;
+        float dist = distance(fract(gl_FragCoord.xy / cell), vec2(.5));
+        float aa = fwidth(dist) * 1.5;
+        float m = smoothstep(radius + aa, radius - aa, dist) * step(.02, radius);
+        float a = m * mix(.5, .95, uDark);
+        gl_FragColor = vec4(col * a, a);
+      }`);
+
+    /* ---------- Pass B: cards ---------- */
+    const card = compile(
+      `attribute vec2 p;               // unit quad 0..1
+      uniform vec2 uRes; uniform vec4 uRect; uniform float uPadX;
+      varying vec2 vScreen;            // 0..1, y down (CSS space)
+      void main(){
+        vec2 px = vec2(uRect.x - uPadX + p.x * (uRect.z + 2.*uPadX), uRect.y + p.y * uRect.w);
+        vScreen = px / uRes;
+        gl_Position = vec4(vScreen.x*2.-1., 1.-vScreen.y*2., 0., 1.);
+      }`,
+      `#extension GL_OES_standard_derivatives : enable
+      precision highp float;
+      varying vec2 vScreen;
+      uniform vec2 uRes; uniform vec4 uRect;
+      uniform sampler2D map, mapHover; uniform vec2 uTexAspect; uniform float uHasHover;
+      uniform float uHover, uPolarity, uCurl, uDot;
+      vec2 cover(vec2 uv, float ra, float ta){
+        vec2 s = ra > ta ? vec2(1., ta/ra) : vec2(ra/ta, 1.);
+        return (uv - .5) * s + .5;
+      }
+      void main(){
+        // scroll curl (article: semicircular profile, compresses X near top/bottom)
+        vec2 sp = vScreen;
+        float cy = 2. * sp.y - 1.;
+        float prof = 1. - sqrt(max(0., 1. - cy*cy));
+        sp.x = (sp.x - .5) * (1. - prof * uCurl) + .5;
+        vec2 local = (sp * uRes - uRect.xy) / uRect.zw;
+        if (local.x < 0. || local.x > 1. || local.y < 0. || local.y > 1.) discard;
+        float ra = uRect.z / uRect.w;
+        vec4 base = texture2D(map, cover(local, ra, uTexAspect.x));
+        vec4 hov = texture2D(mapHover, cover(local, ra, uTexAspect.y));
+        // dot-matrix hover: squares grow per screen cell, spreading from the card centre
+        vec2 cuv = fract(gl_FragCoord.xy / uDot);
+        float sq = max(abs(cuv.x - .5), abs(cuv.y - .5));
+        vec2 ctr = local * 2. - 1.; ctr.x *= ra;
+        float maxR = length(vec2(ra, 1.));
+        float pr = clamp(uHover, 0., 1.);
+        float radius = pr * (maxR + .12);
+        float grow = (1. - smoothstep(radius - .12, radius + .12, length(ctr))) * step(.0001, pr);
+        float ext = mix(0., .52, grow);
+        float aa = max(fwidth(sq), .0001);
+        float mask = (1. - smoothstep(ext - aa, ext + aa, sq)) * uHasHover;
+        vec3 rgb = mix(base.rgb, hov.rgb, mask);
+        rgb = mix(1. - rgb, rgb, clamp(uPolarity, 0., 1.));   // develop: negative → positive
+        gl_FragColor = vec4(rgb, 1.);
+      }`);
+
+    const tri = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, tri);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1]), gl.STATIC_DRAW);
+
+    // ---- textures ----
+    let mediaOK = true;
+    const blank = () => {
+      const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 0]));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      return t;
+    };
+    const ready = el => el.tagName === 'VIDEO' ? el.readyState >= 2 : (el.complete && el.naturalWidth > 0);
+    const aspectOf = el => el.tagName === 'VIDEO' ? (el.videoWidth / el.videoHeight || 16 / 9) : (el.naturalWidth / el.naturalHeight || 1);
+    const upload = (tex, el) => {
+      gl.bindTexture(gl.TEXTURE_2D, tex);
+      try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, el); return true; }
+      catch (err) { fallbackToDom(err); return false; }
+    };
+    function fallbackToDom(err) {
+      if (!mediaOK) return;
+      mediaOK = false;
+      console.info('[stage] WebGL cannot read the media (serve the folder over http to enable the image effects).', err?.name);
+      cards.forEach(c => c.media.classList.remove('gl'));
+    }
+    for (const c of cards) {
+      c.tex = blank(); c.hoverTex = blank();
+      c.uploaded = false; c.hoverUploaded = false;
+      c.isVideo = c.base.tagName === 'VIDEO';
+      c.hoverIsVideo = c.hoverEl?.tagName === 'VIDEO';
+    }
+
+    // ---- rect sampler (article: shift by scroll delta, measure near-viewport
+    //      cards every frame, distant ones every 12 frames, staggered) ----
+    const rects = new Map();
+    let lastScroll = 0;
+    const near = r => r.bottom > -innerHeight * 0.5 && r.top < innerHeight * 1.5;
+    const sampleRects = (scrollTop, f) => {
+      const dy = scrollTop - lastScroll; lastScroll = scrollTop;
+      for (const r of rects.values()) { r.top -= dy; r.bottom -= dy; }
+      cards.forEach((c, i) => {
+        const prev = rects.get(c);
+        if (prev && !near(prev) && f % 12 !== i % 12) return;
+        const b = c.media.getBoundingClientRect();
+        rects.set(c, { left: b.left, top: b.top, width: b.width, height: b.height, bottom: b.bottom });
+      });
+    };
+
+    // ---- curl sampler (article: velocity → fast attack / slow release) ----
+    const curl = (() => {
+      let prevY = null, activity = 0;
+      return (y, dt) => {
+        const v = prevY == null ? 0 : Math.abs(y - prevY) / dt; prevY = y;
+        const target = Math.min(1, v / 800);
+        const tau = target > activity ? 0.025 : 0.175;
+        activity += (target - activity) * (1 - Math.exp(-dt / tau));
+        return reduce ? 0 : 0.06 * activity;
+      };
+    })();
+
+    const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
+    const THEMES = {
+      light: { c1: hex('#A46BFF'), c2: hex('#5719FF'), c3: hex('#FF5CA8') },
+      dark:  { c1: hex('#BD88FF'), c2: hex('#5719FF'), c3: hex('#C6FF3D') },
+    };
+    const pointer = { x: 0.5, y: 0.5, inside: 0 };
+    const target = { x: 0.5, y: 0.5, inside: 0 };
+    PointerBus.subscribe(s => { target.x = s.x; target.y = s.y; target.inside = s.inside ? 1 : 0; });
+
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    let time = 0;
+
+    frameEffects.add((t, dt, scroll, f) => {
+      const W = innerWidth, H = innerHeight;
+      if (stage.width !== Math.round(W * dpr) || stage.height !== Math.round(H * dpr)) {
+        stage.width = Math.round(W * dpr); stage.height = Math.round(H * dpr);
+      }
+      gl.viewport(0, 0, stage.width, stage.height);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+      const pal = isDark() ? THEMES.dark : THEMES.light;
+      const k = 1 - Math.exp(-dt / 0.12);
+      pointer.x += (target.x - pointer.x) * k; pointer.y += (target.y - pointer.y) * k;
+      pointer.inside += (target.inside - pointer.inside) * (1 - Math.exp(-dt / 0.3));
+      const curlStrength = curl(scroll.scrollTop, dt);
+      time += reduce ? 0 : dt * (1 + Math.min(4, Math.abs(scroll.velocity || 0) * 0.08));
+      const heroP = Math.min(1, scroll.scrollTop / H);
+
+      // ---- Pass A
+      gl.useProgram(bg.p);
+      gl.bindBuffer(gl.ARRAY_BUFFER, tri);
+      gl.enableVertexAttribArray(bg.a); gl.vertexAttribPointer(bg.a, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform2f(bg.u.uRes, stage.width, stage.height);
+      gl.uniform1f(bg.u.uTime, time);
+      gl.uniform1f(bg.u.uScroll, scroll.scrollTop / H);
+      gl.uniform1f(bg.u.uDot, 10 * dpr);
+      gl.uniform1f(bg.u.uIntensity, (1 - heroP * 0.55) * (isDark() ? 1 : 0.72));
+      gl.uniform1f(bg.u.uDark, isDark() ? 1 : 0);
+      gl.uniform1f(bg.u.uInside, pointer.inside);
+      gl.uniform2f(bg.u.uPointer, pointer.x, pointer.y);
+      gl.uniform3fv(bg.u.uC1, pal.c1); gl.uniform3fv(bg.u.uC2, pal.c2); gl.uniform3fv(bg.u.uC3, pal.c3);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      // ---- Pass B
+      if (!mediaOK) return;
+      sampleRects(scroll.scrollTop, f);
+      gl.useProgram(card.p);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+      gl.enableVertexAttribArray(card.a); gl.vertexAttribPointer(card.a, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform2f(card.u.uRes, W, H);
+      gl.uniform1f(card.u.uCurl, curlStrength);
+      gl.uniform1f(card.u.uDot, 14 * dpr);
+      gl.uniform1f(card.u.uPadX, W * 0.04);
+      gl.uniform1i(card.u.map, 0); gl.uniform1i(card.u.mapHover, 1);
+
+      for (const c of cards) {
+        const r = rects.get(c);
+        if (!r) continue;
+        const inView = r.bottom > 0 && r.top < H;
+        const isNear = near(r);
+        for (const v of [c.isVideo && c.base, c.hoverIsVideo && c.hoverEl]) {   // play only near the viewport
+          if (!v) continue;
+          if (isNear && v.paused) v.play().catch(() => {});
+          else if (!isNear && !v.paused) v.pause();
+        }
+        if (!inView) { c.polarity = reduce ? 1 : 0; continue; }   // reset so it develops again next visit
+        if (!ready(c.base)) continue;
+
+        if (!c.uploaded || (c.isVideo && f % 2 === 0)) { if (!upload(c.tex, c.base)) return; c.uploaded = true; }
+        if (c.hoverEl && ready(c.hoverEl) && (!c.hoverUploaded || (c.hoverIsVideo && c.hover > 0 && f % 2 === 0))) {
+          if (!upload(c.hoverTex, c.hoverEl)) return; c.hoverUploaded = true;
+        }
+        if (!c.media.classList.contains('gl')) c.media.classList.add('gl');
+
+        c.polarity = Math.min(1, c.polarity + dt / 0.8);
+        const step = dt / 0.55;
+        c.hover = c.hoverTarget ? Math.min(1, c.hover + step) : Math.max(0, c.hover - step);
+
+        gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, c.tex);
+        gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, c.hoverTex);
+        gl.uniform4f(card.u.uRect, r.left, r.top, r.width, r.height);
+        gl.uniform2f(card.u.uTexAspect, aspectOf(c.base), c.hoverEl ? aspectOf(c.hoverEl) : 1);
+        gl.uniform1f(card.u.uHasHover, c.hoverEl && c.hoverUploaded ? 1 : 0);
+        gl.uniform1f(card.u.uHover, ease(c.hover));
+        gl.uniform1f(card.u.uPolarity, ease(c.polarity));
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
+    });
+  }
+
+  /* =====================================================================
+     5. INTRO — loading bar, then the dot-matrix radial reveal (0.8s).
+     ===================================================================== */
+  function runReveal() {
+    const canvas = document.getElementById('reveal');
+    const g = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true });
+    if (!g || reduce) { canvas.remove(); return; }
+    g.getExtension('OES_standard_derivatives');
+    const vs = `attribute vec2 p; varying vec2 vUv; void main(){ vUv = p*.5+.5; gl_Position = vec4(p,0.,1.); }`;
+    const fs = `#extension GL_OES_standard_derivatives : enable
+      precision highp float;
+      varying vec2 vUv;
+      uniform vec2 res; uniform float pixelSize, uFeather, uAspect, uHole; uniform vec3 uColor;
+      float radialMaskAlpha(vec2 uv){
+        vec2 p = uv*2.-1.;
+        if (uAspect > 1.) p.x *= uAspect; else p.y /= max(uAspect, .0001);
+        float edge = max(uFeather, uHole*.12);
+        return smoothstep(uHole, uHole+edge, length(p));
+      }
+      void main(){
+        vec2 cell = pixelSize / res;
+        vec2 id = floor(vUv / cell);
+        float a = clamp(radialMaskAlpha((id+.5)*cell), 0., 1.);
+        float r = .8 * a;
+        float dist = distance(fract(vUv / cell), vec2(.5));
+        float aa = fwidth(dist) * 1.5;
+        float m = smoothstep(r, r-aa, dist);
+        gl_FragColor = vec4(uColor*m, m);
+      }`;
+    const sh = (t, s) => { const o = g.createShader(t); g.shaderSource(o, s); g.compileShader(o); return o; };
+    const prog = g.createProgram();
+    g.attachShader(prog, sh(g.VERTEX_SHADER, vs)); g.attachShader(prog, sh(g.FRAGMENT_SHADER, fs)); g.linkProgram(prog);
+    if (!g.getProgramParameter(prog, g.LINK_STATUS)) { canvas.remove(); return; }
+    g.useProgram(prog);
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer());
+    g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
+    const loc = g.getAttribLocation(prog, 'p'); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
+    const U = n => g.getUniformLocation(prog, n);
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const draw = progress => {
+      const w = innerWidth, h = innerHeight;
+      if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+      g.viewport(0, 0, canvas.width, canvas.height);
+      const aspect = w / h;
+      const maxR = Math.hypot(Math.max(aspect, 1), Math.max(1 / aspect, 1));
+      const eased = 1 - Math.pow(1 - progress, 3);
+      g.uniform2f(U('res'), canvas.width, canvas.height);
+      g.uniform1f(U('pixelSize'), 16 * dpr);
+      g.uniform1f(U('uFeather'), 0.5);
+      g.uniform1f(U('uAspect'), aspect);
+      g.uniform1f(U('uHole'), -0.5 + eased * (maxR + 1.2));
+      g.uniform3fv(U('uColor'), bgRGB());
+      g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT);
+      g.drawArrays(g.TRIANGLES, 0, 3);
+    };
+    draw(0);
+    let t0 = null;
+    const fx = t => {
+      t0 ??= t;
+      const p = Math.min(1, (t - t0) / 800);
+      draw(p);
+      if (p >= 1) { frameEffects.delete(fx); canvas.remove(); }
+    };
+    frameEffects.add(fx);
+    // safety: never leave the cover up if frames stall (background tab, GPU hiccup)
+    setTimeout(() => { if (canvas.isConnected) { frameEffects.delete(fx); canvas.remove(); } }, 1600);
+  }
+
+
+  /* =====================================================================
+     6. DRIFTING STICKERS — a fixed layer *behind* the WebGL stage, so they
+        float through the hero and pass behind the work cards. They fall
+        slowly and sway like paper; scrolling adds a little parallax.
+     ===================================================================== */
+  function dropStickers() {
+    const layer = document.getElementById('drift');
+    if (!layer || reduce) return;
+    const small = innerWidth < 768;
+    const U = Math.max(46, Math.min(112, innerWidth * (small ? 0.13 : 0.068)));
+    const DEFS = [
+      ['img', '', 'assets/sticker.png', 1.5],
+      ['pill', 'purple', '500M+ users', 1],
+      ['round', 'lime', 'AI', 1.05],
+      ['pill', 'lilac', '$150M / day', 1],
+      ['img', '', 'assets/memoji.png', 1.35],
+      ['pill', 'ink', 'Founding designer', .9],
+      ['round', 'pink', '✦', .85],
+      ['pill', 'cream', 'TikTok', 1],
+      ['pill', 'lime', 'Vibe coding', .95],
+      ['pill', 'pink', 'Design systems', .9],
+      ['pill', 'lilac', 'Clarity', .95],
+    ].slice(0, small ? 7 : 11);
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const items = DEFS.map(([kind, color, text, k]) => {
+      const el = document.createElement('div');
+      el.className = `stk ${kind} ${color}`;
+      let w, h;
+      if (kind === 'img') { const img = new Image(); img.src = text; img.alt = ''; el.appendChild(img); w = h = U * k; el.style.width = w + 'px'; el.style.height = h + 'px'; }
+      else {
+        el.textContent = text;
+        h = kind === 'pill' ? U * .52 * k : U * k;
+        el.style.fontSize = (kind === 'pill' ? h * .42 : h * .42) + 'px';
+        el.style.height = h + 'px'; if (kind !== 'pill') el.style.width = h + 'px';
+      }
+      layer.appendChild(el);
+      if (kind === 'pill') w = el.offsetWidth; else if (kind !== 'img') w = h;
+      return { el, w, h };
+    });
+    const spawn = (it, first) => {
+      it.depth = rnd(.62, 1);                                  // smaller = further = slower
+      it.x = rnd(-.05, .95) * innerWidth;
+      it.y = first ? -it.h - rnd(0, innerHeight * .45) : -it.h * 1.6 - rnd(0, 120);
+      it.boost = first ? 1 : 0;                                  // first drop: quicker, then eases into a drift
+      it.vy = rnd(20, 42) * it.depth;                            // px/s — a slow fall
+      it.amp = rnd(18, 56); it.freq = rnd(.07, .16); it.phase = rnd(0, Math.PI * 2);
+      it.rot = rnd(-28, 28); it.vr = rnd(4, 12) * (Math.random() < .5 ? -1 : 1);
+      it.el.style.opacity = (.55 + .45 * it.depth).toFixed(2);
+    };
+    // order by depth so near ones paint on top
+    items.forEach(it => spawn(it, true));
+    items.sort((a, b) => a.depth - b.depth).forEach(it => layer.appendChild(it.el));
+
+    const work = document.getElementById('work');
+    let lastScroll = null, time = 0;
+    frameEffects.add((t, dt, scroll) => {
+      const H = innerHeight;
+      // visible over the hero and the work grid, gone after the work grid
+      const wb = work.getBoundingClientRect().bottom;
+      const op = Math.max(0, Math.min(1, (wb - H * .2) / (H * .5)));
+      layer.style.opacity = op;
+      const dy = lastScroll == null ? 0 : scroll.scrollTop - lastScroll; lastScroll = scroll.scrollTop;
+      if (op === 0) return;
+      time += dt;
+      for (const it of items) {
+        it.boost *= Math.exp(-dt / 2.2);
+        it.y += it.vy * (1 + 5 * it.boost) * dt - dy * .22 * it.depth;   // fall + background parallax
+        it.rot += it.vr * dt;
+        if (it.y > H + it.h * 1.5) spawn(it, false);
+        else if (it.y < -it.h * 2.5) it.y = -it.h * 1.2 - rnd(0, 80);   // scrolled out the top: wait just above, drift back in
+        const sway = Math.sin(time * it.freq * Math.PI * 2 + it.phase);
+        const x = it.x + sway * it.amp;
+        const tilt = it.rot + sway * 10;                       // tips as it sways, like paper
+        it.el.style.transform = `translate3d(${x.toFixed(1)}px, ${it.y.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg) scale(${it.depth.toFixed(3)})`;
+        it.el.style.visibility = 'visible';
+      }
+    });
+  }
+
+  /* =====================================================================
+     7. SECOND SCREEN — the page fades to black as About takes over,
+        then "Gia" is written under the memoji.
+     ===================================================================== */
+  {
+    const about = document.getElementById('about');
+    const sign = document.getElementById('sign');
+    const pen = document.getElementById('signPen');
+    const text = sign.querySelector('text');
+    const ss = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    let lastK = -1, written = false, penReady = false;
+
+    // build a sweeping "pen" path over the glyphs once the script font is in
+    const buildPen = () => {
+      // a tight up-and-down scribble across the ink box: the reveal front stays
+      // narrow, so the name appears stroke by stroke from left to right
+      const b = text.getBBox();
+      const top = b.y + b.height * .08, bot = b.y + b.height * .9;
+      const sw = 34, step = sw * .62;
+      let d = `M ${b.x - 12} ${bot}`, up = true;
+      for (let x = b.x - 12; x < b.x + b.width + 24; x += step, up = !up)
+        d += ` L ${x + step} ${up ? top : bot}`;
+      pen.setAttribute('d', d);
+      pen.style.strokeWidth = sw;
+      const len = pen.getTotalLength();
+      pen.style.strokeDasharray = len; pen.style.strokeDashoffset = len;
+      penReady = true;
+    };
+    (document.fonts ? document.fonts.load('210px "Mrs Saint Delafield"') : Promise.resolve()).then(buildPen, buildPen);
+
+    frameEffects.add(() => {
+      const r = about.getBoundingClientRect(), H = innerHeight;
+      const k = reduce ? 0 : ss(H * .9, H * .25, r.top) * (1 - ss(H * .55, H * .05, r.bottom));
+      if (Math.abs(k - lastK) > .001) { root.style.setProperty('--k', k.toFixed(3)); lastK = k; }
+      if (!written && penReady && (k > .75 || (reduce && r.top < H * .6))) {
+        written = true;
+        sign.getBoundingClientRect();                          // commit the start state
+        sign.classList.add('write');
+      }
+    });
+  }
+
+  const loader = document.getElementById('loader');
+  const fill = loader.querySelector('i');
+  requestAnimationFrame(() => fill.style.width = '50%');
+  const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+  const firstMedia = Promise.race([
+    Promise.all(cards.slice(0, 3).map(c => new Promise(r => {
+      if (c.base.tagName === 'VIDEO') c.base.readyState >= 2 ? r() : c.base.addEventListener('loadeddata', r, { once: true });
+      else c.base.complete ? r() : (c.base.onload = c.base.onerror = r);
+    }))),
+    new Promise(r => setTimeout(r, 4000)),
+  ]);
+  Promise.all([fontsReady, firstMedia]).then(() => {
+    fill.style.width = '100%';
+    setTimeout(() => {
+      loader.style.opacity = 0;
+      setTimeout(() => { loader.remove(); runReveal(); setTimeout(releaseScramble, 100); if (location.hash && document.querySelector(location.hash)) setTimeout(() => scrollTo(location.hash), 300); setTimeout(dropStickers, 900); }, 250);
+    }, 250);
+  });
+})();
+</script>
+</body>
+</html>
