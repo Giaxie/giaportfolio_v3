@@ -105,7 +105,6 @@
     display: none; flex-wrap: wrap; justify-content: space-between; align-items: center;
     gap: 8px 12px; flex-basis: 50%; pointer-events: auto;
   }
-  #coords { display: none; position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); pointer-events: auto; }
   .clock-lg { display: none; }
   .burger { width: 24px; height: 24px; position: relative; pointer-events: auto; cursor: pointer; margin-right: 8px; }
   .burger::before, .burger::after {
@@ -117,7 +116,7 @@
   .menu-open .burger::after { bottom: 11px; transform: rotate(-45deg); }
   @media (min-width: 1024px) {
     nav.top { display: flex; }
-    #coords, .clock-lg { display: inline; }
+    .clock-lg { display: inline; }
     .clock-sm, .burger { display: none; }
   }
   @media (min-width: 1280px) { nav.top { flex-basis: 40%; } }
@@ -141,7 +140,6 @@
   .hero { grid-template-rows: auto 1fr; padding: 72px var(--pad-x); height: 100dvh; width: 100%; }
   .intro { display: flex; flex-direction: column; grid-column: span 12; order: 2; font-family: var(--font-mono); font-size: 16px; line-height: 1.5; }
   .intro > span { padding: 8px; }
-  .intro .kicker, .intro .tagline { display: none; }
   .intro .bio { margin-top: auto; }
   .intro b { font-weight: 500; color: var(--accent); }
   .big {
@@ -151,20 +149,17 @@
     font-size: 9svw; line-height: 1; text-transform: uppercase;
   }
   .big .rotor { color: var(--accent); }
-  @media (min-width: 640px) { .intro .kicker { font-size: 24px; } }
   @media (min-width: 1024px) {
     .hero { padding: 96px var(--pad-x); height: 100vh; }
-    .intro { order: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
-    .intro .kicker, .intro .tagline { display: block; }
-    .intro .kicker { grid-column: 1 / span 3; font-family: var(--font-sans); font-weight: 500; font-size: 30px; line-height: 1.25; }
-    .intro .tagline { grid-column: 4 / span 3; text-wrap: balance; }
-    .intro .bio { grid-column: 7 / span 6; margin-top: 0; }
-    .big { order: 2; font-size: 6svw; }
+    /* big statement bottom-left, bio bottom-right */
+    .hero { grid-template-rows: 1fr; }
+    .intro { order: 2; grid-row: 1; grid-column: 8 / span 5; align-self: end; }
+    .intro .bio { margin-top: 0; }
+    .big { order: 1; grid-row: 1; grid-column: 1 / span 7; font-size: 6svw; }
   }
   @media (min-width: 1280px) {
-    .intro .kicker { grid-column: 1 / span 2; }
-    .intro .tagline { grid-column: 5 / span 2; }
-    .intro .bio { grid-column: 9 / span 4; }
+    .intro { grid-column: 9 / span 4; }
+    .big { grid-column: 1 / span 8; }
     .big { font-size: 5.6svw; }
   }
   @media (min-width: 1536px) { .big { font-size: 5svw; } }
@@ -301,9 +296,8 @@
   .vp-ctrl button { width: 34px; height: 34px; border-radius: 50%; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; transition: background .2s, opacity .2s; }
   .vp-ctrl button:hover { background: rgba(255, 255, 255, .1); }
   .vp-ctrl button:disabled { opacity: .3; cursor: default; background: none; }
-  #coords { transition: opacity .3s; }
   .clock-sm, .clock-lg { transition: opacity .3s; }
-  .in-vibe #coords, .in-vibe .clock-sm, .in-vibe .clock-lg { opacity: 0 !important; pointer-events: none; }
+  .in-vibe .clock-sm, .in-vibe .clock-lg { opacity: 0 !important; pointer-events: none; }
 
   [data-scramble] { opacity: 0; }
 
@@ -337,7 +331,6 @@
   <div class="bar">
     <span class="clock-sm" style="padding:8px" data-scramble data-start="300" data-letter="40" data-colors="0" data-clock="short">--:--</span>
     <span class="clock-lg" style="padding:8px" data-scramble data-start="300" data-letter="40" data-colors="0" data-clock="long">GMT-8 LA --:--</span>
-    <span class="hit" id="coords" data-scramble data-start="300" data-letter="40" data-colors="0">0001 X 0001 Y</span>
   </div>
 </header>
 
@@ -355,8 +348,6 @@
     <!-- ============ HERO ============ -->
     <section class="hero grid12" id="top">
       <div class="intro">
-        <span class="kicker"><span data-scramble data-start="300" data-letter="10">Product &amp;</span><br /><span data-scramble data-start="300" data-letter="10">AI Design</span></span>
-        <span class="tagline" data-scramble data-start="300" data-letter="10">Making decisions, clarifying trade-offs.</span>
         <span class="bio" data-scramble data-start="300" data-letter="10">I'm Gia Xie. From TikTok Monetization to AI startup founding design — building B2B and B2C products with <b>500M+</b> users and <b>$150M</b> daily business impact.</span>
       </div>
       <div class="big">
@@ -629,14 +620,6 @@
     const next = clockText(el);
     if (el.textContent !== next && el.__scr) el.__scr.play(next, { letter: 40 });
   }), 15_000);
-
-  /* ---------- Cursor readout ---------- */
-  const coords = document.getElementById('coords');
-  const pad = n => String(Math.round(n)).padStart(4, '0');
-  const coordText = ({ x, y }) => `${pad(x * innerWidth)} X ${pad((1 - y) * innerHeight)} Y`;
-  coords.textContent = coordText(PointerBus.snapshot);
-  PointerBus.subscribe(p => coords.__scr?.set(coordText(p)));
-  coords.addEventListener('click', () => scrollTo(0));
 
   /* ---------- Theme: A → L → D ---------- */
   const themeBtn = document.getElementById('theme');
