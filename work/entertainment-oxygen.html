@@ -53,8 +53,7 @@
           <li><button data-goto="#context"><span>01</span><span>Context</span></button></li>
           <li><button data-goto="#the-gap"><span>02</span><span>The Gap</span></button></li>
           <li><button data-goto="#design-challenge"><span>03</span><span>Design Challenge</span></button></li>
-          <li><button data-goto="#solution"><span>04</span><span>Solution</span></button></li>
-          <li><button data-goto="#outcome"><span>05</span><span>Outcome &amp; Reflection</span></button></li>
+          <li><button data-goto="#outcome"><span>04</span><span>Outcome &amp; Reflection</span></button></li>
         </ol>
       </aside>
 
@@ -141,25 +140,7 @@
           </div>
         </section>
 
-        <!-- 04 SOLUTION -->
-        <section class="sec" id="solution">
-          <div class="block">
-            <div class="label"><span data-scramble data-letter="25" data-colors="0">Building the product experience</span></div>
-            <h2 class="h2">Creating a <span class="acc" data-scramble data-start="250" data-letter="26">Cohesive Interface</span></h2>
-            <p class="body">Based on the new brand, I redesigned key product pages to improve clarity and consistency. This resulted in a more polished experience and <strong data-scramble data-start="350" data-letter="12">a stronger sense of product trust.</strong></p>
-            <figure>
-              <div class="tabs" role="tablist" aria-label="Product experience views">
-                <button role="tab" aria-selected="true" data-src="../assets/work_eo/browsing.jpg" data-alt="Festival browsing experience">Browsing</button>
-                <button role="tab" aria-selected="false" data-src="../assets/work_eo/details.jpg" data-alt="Product details">Details</button>
-                <button role="tab" aria-selected="false" data-src="../assets/work_eo/monetization.jpg" data-alt="Monetization">Monetization</button>
-              </div>
-              <div class="frame" id="tabframe" role="tabpanel" style="aspect-ratio:2000/702"><img src="../assets/work_eo/browsing.jpg" alt="Festival browsing experience" loading="lazy" /></div>
-              <figcaption><b>Fig. 07</b><span>Key product pages: browsing, details, and monetization.</span></figcaption>
-            </figure>
-          </div>
-        </section>
-
-        <!-- 05 OUTCOME -->
+        <!-- 04 OUTCOME -->
         <section class="sec" id="outcome">
           <div class="block">
             <div class="label"><span data-scramble data-letter="25" data-colors="0">Outcome &amp; Reflection</span></div>
@@ -176,7 +157,7 @@
                 <div class="frame" style="aspect-ratio:4/3"><img src="../assets/work_eo/m7.jpg" alt="EO gallery 7" loading="lazy" /></div>
                 <div class="frame" style="aspect-ratio:4/3"><img src="../assets/work_eo/m8.jpg" alt="EO gallery 8" loading="lazy" /></div>
               </div>
-              <figcaption><b>Fig. 08</b><span>Gallery.</span></figcaption>
+              <figcaption><b>Fig. 07</b><span>Gallery.</span></figcaption>
             </figure>
           </div>
         </section>
@@ -189,13 +170,13 @@
       <div class="more-in">
         <h2 class="more-h" data-scramble data-letter="30" data-colors="0">More Projects</h2>
         <div class="more-grid">
-          <a class="more-card" href="ads-design-system.html">
-            <div class="frame" style="aspect-ratio:16/9"><img src="../assets/covers/ds.jpg" alt="Ads Design System" loading="lazy" /></div>
-            <div class="more-meta"><span>Ads Design System</span><span>TikTok ↗</span></div>
-          </a>
           <a class="more-card" href="vicino-ai.html">
-            <div class="frame" style="aspect-ratio:16/9"><img src="../assets/covers/vicino.jpg" alt="Vicino AI" loading="lazy" /></div>
+            <div class="frame" style="aspect-ratio:16/9"><video data-src="../assets/covers/vicino.mp4" poster="../assets/covers/vicino-poster.jpg" muted loop playsinline></video></div>
             <div class="more-meta"><span>Vicino AI</span><span>Founding Designer ↗</span></div>
+          </a>
+          <a class="more-card" href="promote.html">
+            <div class="frame" style="aspect-ratio:16/9"><video data-src="../assets/covers/promote.mp4" poster="../assets/covers/promote-poster.jpg" muted loop playsinline></video></div>
+            <div class="more-meta"><span>TikTok Ads</span><span>TikTok ↗</span></div>
           </a>
         </div>
         <div class="foot"><a href="../index.html#work">← All work</a><span>© 2026 Gia Xie</span><a href="https://www.linkedin.com/in/giaxie888" target="_blank" rel="noopener">LinkedIn ↗</a></div>
@@ -208,14 +189,6 @@
 <script src="case.js"></script>
 <script>
 (() => {
-  // product experience tabs: swap the image inside one frame
-  const img = document.querySelector('#tabframe img');
-  const btns = document.querySelectorAll('.tabs button');
-  btns.forEach(b => b.addEventListener('click', () => {
-    btns.forEach(x => x.setAttribute('aria-selected', x === b ? 'true' : 'false'));
-    img.src = b.dataset.src; img.alt = b.dataset.alt;
-  }));
-  btns.forEach(b => { const i = new Image(); i.src = b.dataset.src; });
   // load the Figma prototype only when it nears the viewport
   const f = document.querySelector('iframe[data-proto]');
   if (f) new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { f.src = f.dataset.proto; o.disconnect(); } }, { root: document.getElementById('scroller'), rootMargin: '600px 0px' }).observe(f);

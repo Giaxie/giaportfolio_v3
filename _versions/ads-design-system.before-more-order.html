@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ads Design System — Gia Xie</title>
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+<meta name="description" content="Case study: Ads Design System — A design system for multiple promotion products." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:opsz,wdth,wght@12..36,75..150,300..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="case.css" />
+<style>
+  :root {
+    --accent: #7A8FFF;
+    --accent-fill: #5472FF;
+    --accent-soft: #C9D2FF;
+    --on-fill: #070B2B;
+    --selection-bg: #5472FF;
+  }
+  .quad { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 768px) { .quad { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stack { display: grid; gap: 16px; }
+  .marquee.icons img { height: clamp(140px, 16vw, 203px); box-shadow: none; }
+  .marquee.mockups img { height: clamp(160px, 18vw, 240px); }
+</style>
+</head>
+<body>
+
+<canvas id="reveal" aria-hidden="true"></canvas>
+
+<header>
+  <div class="bar">
+    <a class="logo hit" href="../index.html"><span data-scramble data-letter="40" data-colors="0">gia</span><span data-scramble data-letter="40" data-colors="0">.xie</span></a>
+    <nav class="top">
+      <a class="hit" href="../index.html#work"><span data-scramble data-colors="0">Work</span></a>
+      <a class="hit" href="../index.html#vibe"><span data-scramble data-colors="0">Vibe Coding</span></a>
+      <a class="hit" href="../index.html#about"><span data-scramble data-colors="0">About</span></a>
+      <a class="hit" href="../assets/docs/resume_gia.pdf" target="_blank" rel="noopener"><span data-scramble data-colors="0">Resume</span></a>
+    </nav>
+    <a class="back hit" href="../index.html#work"><span data-scramble data-colors="0">← All work</span></a>
+  </div>
+</header>
+
+<div class="scroller" id="scroller">
+  <div class="content-wrap">
+
+    <!-- ============ HERO ============ -->
+    <section class="case-top">
+      <a class="backbtn" href="../index.html#work" aria-label="Go back to selected works"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg></a>
+    </section>
+
+    <!-- ============ CASE BODY ============ -->
+    <div class="case">
+      <aside class="rail" aria-label="Sections">
+        <ol>
+          <li><button data-goto="#context"><span>01</span><span>Context</span></button></li>
+          <li><button data-goto="#the-gap"><span>02</span><span>The Gap</span></button></li>
+          <li><button data-goto="#design-challenge"><span>03</span><span>Design Challenge</span></button></li>
+          <li><button data-goto="#background"><span>04</span><span>Background</span></button></li>
+          <li><button data-goto="#loading"><span>05</span><span>Loading</span></button></li>
+          <li><button data-goto="#color"><span>06</span><span>Color</span></button></li>
+          <li><button data-goto="#icon"><span>07</span><span>Icon</span></button></li>
+          <li><button data-goto="#gallery"><span>08</span><span>Gallery</span></button></li>
+        </ol>
+      </aside>
+
+      <div class="content">
+
+        <!-- 01 CONTEXT -->
+        <section class="sec" id="context">
+          <div class="block hero">
+            <div class="crumb"><span data-scramble data-letter="20" data-colors="0">Case 05</span><b data-scramble data-letter="20" data-colors="0">Ads Design System</b><span data-scramble data-letter="20" data-colors="0">A design system for promotion products</span></div>
+            <h1 class="case-title">
+              <span data-scramble data-letter="30">A scalable system for</span>
+              <span class="acc" data-scramble data-start="350" data-letter="30">Douyin’s promotion and advertising products.</span>
+            </h1>
+            <figure class="cover">
+              <div class="frame" style="aspect-ratio:2160/1213"><span class="chip">Ads design system</span>
+                <img src="../assets/work_ds/cover.jpg" alt="Ads design system hero" /></div>
+              <figcaption><b>Fig. 00</b><span>A design system for Douyin’s promotion and advertising products.</span></figcaption>
+            </figure>
+            <div class="facts">
+              <div class="facts-l">
+                <div class="fact"><div class="k">Role</div><div class="v">Design Owner</div></div>
+                <div class="fact"><div class="k">Time</div><div class="v">2022–2023</div></div>
+              </div>
+              <div class="fact"><div class="k">Impacts</div><div class="v">Scaled a local advertising solution used by millions of SMBs, used by 9 platforms, increasing store visibility and driving measurable growth in local traffic and conversions.</div></div>
+            </div>
+          </div>
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Context</span></div>
+            <h2 class="h2">Design system <span class="acc" data-scramble data-start="250" data-letter="26">Process</span></h2>
+            <p class="body">Douyin’s advertising products were expanding across creator promotion, local business growth, and campaign tools.</p>
+            <p class="body">As product surfaces grew, teams needed a design foundation that could <strong data-scramble data-start="350" data-letter="12">keep experiences consistent without slowing down iteration.</strong></p>
+            <figure>
+              <div class="frame" style="aspect-ratio:1280/538"><img src="../assets/work_ds/process.png" alt="Design system process" loading="lazy" /></div>
+              <figcaption><b>Fig. 01</b><span>Design system process.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 02 THE GAP -->
+        <section class="sec" id="the-gap">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">The Gap</span></div>
+            <h2 class="h2">The system existed, but the product experience <span class="acc" data-scramble data-start="250" data-letter="26">still felt uneven.</span></h2>
+            <p class="body">Base components were reusable, but complex advertising scenarios needed <strong data-scramble data-start="350" data-letter="12">stronger rules for layout, states, hierarchy, and product modules.</strong></p>
+            <figure>
+              <div class="frame marquee"><div class="track">
+                <img src="../assets/work_ds/issue-1.jpg" alt="Design system gap issue 1" />
+                <img src="../assets/work_ds/issue-2.jpg" alt="Design system gap issue 2" />
+                <img src="../assets/work_ds/issue-3.jpg" alt="Design system gap issue 3" />
+                <img src="../assets/work_ds/issue-1.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_ds/issue-2.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_ds/issue-3.jpg" alt="" aria-hidden="true" />
+              </div></div>
+              <figcaption><b>Fig. 02</b><span>Design system gap issues.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 03 DESIGN CHALLENGE -->
+        <section class="sec" id="design-challenge">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Design Challenge</span></div>
+            <h2 class="h2">Making the system more scalable, practical, and <span class="acc" data-scramble data-start="250" data-letter="26">product-ready.</span></h2>
+            <p class="body">The goal was to move beyond reusable UI components and build a design foundation that could support <strong data-scramble data-start="350" data-letter="12">real advertising workflows</strong>, faster team collaboration, and more consistent product quality.</p>
+            <figure>
+              <div class="frame" style="aspect-ratio:2592/1188"><img src="../assets/work_ds/challenge.jpg" alt="Design challenge framework" loading="lazy" /></div>
+              <figcaption><b>Fig. 03</b><span>Design challenge framework.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 04 BACKGROUND -->
+        <section class="sec" id="background">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Background</span></div>
+            <h2 class="h2">Cleaner page layers for <span class="acc" data-scramble data-start="250" data-letter="26">complex advertising interfaces.</span></h2>
+            <figure>
+              <div class="frame" style="aspect-ratio:2160/1215"><span class="chip">Background</span><img src="../assets/work_ds/background.jpg" alt="Background system" loading="lazy" /></div>
+              <figcaption><b>Fig. 04</b><span>Background system.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 05 LOADING -->
+        <section class="sec" id="loading">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Loading</span></div>
+            <h2 class="h2">Clearer feedback for <span class="acc" data-scramble data-start="250" data-letter="26">waiting, processing, and empty states.</span></h2>
+            <figure>
+              <div class="quad">
+                <div class="frame" style="aspect-ratio:1/1"><video data-src="../assets/work_ds/loading-ad.mp4" poster="../assets/work_ds/loading-ad.jpg" muted loop playsinline aria-label="Ad loading animation"></video></div>
+                <div class="frame" style="aspect-ratio:1/1"><video data-src="../assets/work_ds/loading-local.mp4" poster="../assets/work_ds/loading-local.jpg" muted loop playsinline aria-label="Local loading animation"></video></div>
+                <div class="frame" style="aspect-ratio:1/1"><video data-src="../assets/work_ds/loading-ocean.mp4" poster="../assets/work_ds/loading-ocean.jpg" muted loop playsinline aria-label="Ocean loading animation"></video></div>
+                <div class="frame" style="aspect-ratio:1/1"><video data-src="../assets/work_ds/loading-yuntu.mp4" poster="../assets/work_ds/loading-yuntu.jpg" muted loop playsinline aria-label="Yuntu loading animation"></video></div>
+              </div>
+              <figcaption><b>Fig. 05</b><span>Loading animations: Ad, Local, Ocean, Yuntu.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="frame" style="aspect-ratio:2160/672"><img src="../assets/work_ds/loading.jpg" alt="Loading states" loading="lazy" /></div>
+              <figcaption><b>Fig. 06</b><span>Loading states.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 06 COLOR -->
+        <section class="sec" id="color">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Color</span></div>
+            <h2 class="h2">More consistent use of hierarchy, status, alerts, and <span class="acc" data-scramble data-start="250" data-letter="26">action guidance.</span></h2>
+            <figure>
+              <div class="frame" style="aspect-ratio:1440/810"><span class="chip">Color</span><img src="../assets/work_ds/color.jpg" alt="Color system" loading="lazy" /></div>
+              <figcaption><b>Fig. 07</b><span>Color system.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 07 ICON -->
+        <section class="sec" id="icon">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Icon</span></div>
+            <h2 class="h2">More consistent icon usage for <span class="acc" data-scramble data-start="250" data-letter="26">meaning and recognition.</span></h2>
+            <figure>
+              <div class="frame marquee icons"><div class="track">
+                <img src="../assets/work_ds/icon-1.png" alt="Icon system example 1" />
+                <img src="../assets/work_ds/icon-2.png" alt="Icon system example 2" />
+                <img src="../assets/work_ds/icon-3.png" alt="Icon system example 3" />
+                <img src="../assets/work_ds/icon-4.png" alt="Icon system example 4" />
+                <img src="../assets/work_ds/icon-5.png" alt="Icon system example 5" />
+                <img src="../assets/work_ds/icon-1.png" alt="" aria-hidden="true" />
+                <img src="../assets/work_ds/icon-2.png" alt="" aria-hidden="true" />
+                <img src="../assets/work_ds/icon-3.png" alt="" aria-hidden="true" />
+                <img src="../assets/work_ds/icon-4.png" alt="" aria-hidden="true" />
+                <img src="../assets/work_ds/icon-5.png" alt="" aria-hidden="true" />
+              </div></div>
+              <figcaption><b>Fig. 08</b><span>Icon system examples.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="frame" style="aspect-ratio:1440/448"><img src="../assets/work_ds/icon-compare.jpg" alt="Icon before and after" loading="lazy" /></div>
+              <figcaption><b>Fig. 09</b><span>Icon before and after.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 08 GALLERY -->
+        <section class="sec" id="gallery">
+          <div class="block">
+            <div class="label"><span data-scramble data-letter="25" data-colors="0">Gallery</span></div>
+            <h2 class="h2">The updated system improved consistency across <span class="acc" data-scramble data-start="250" data-letter="26">multiple advertising products.</span></h2>
+            <figure>
+              <div class="stack">
+                <div class="frame" style="aspect-ratio:16/9"><img src="../assets/work_ds/gallery-11.jpg" alt="Gallery preview 11" loading="lazy" /></div>
+                <div class="frame" style="aspect-ratio:16/9"><img src="../assets/work_ds/gallery-12.jpg" alt="Gallery preview 12" loading="lazy" /></div>
+                <div class="frame" style="aspect-ratio:16/9"><img src="../assets/work_ds/gallery-13.jpg" alt="Gallery preview 13" loading="lazy" /></div>
+                <div class="frame" style="aspect-ratio:16/9"><img src="../assets/work_ds/gallery-14.jpg" alt="Gallery preview 14" loading="lazy" /></div>
+                <div class="frame" style="aspect-ratio:16/9"><img src="../assets/work_ds/gallery-15.jpg" alt="Gallery preview 15" loading="lazy" /></div>
+              </div>
+              <figcaption><b>Fig. 10</b><span>The updated system across advertising products.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="frame marquee mockups"><div class="track">
+                <img src="../assets/work_ds/mockup-1.jpg" alt="Design system gallery 1" />
+                <img src="../assets/work_ds/mockup-2.jpg" alt="Design system gallery 2" />
+                <img src="../assets/work_ds/mockup-3.jpg" alt="Design system gallery 3" />
+                <img src="../assets/work_ds/mockup-4.jpg" alt="Design system gallery 4" />
+                <img src="../assets/work_ds/mockup-5.jpg" alt="Design system gallery 5" />
+                <img src="../assets/work_ds/mockup-6.jpg" alt="Design system gallery 6" />
+                <img src="../assets/work_ds/mockup-7.jpg" alt="Design system gallery 7" />
+                <img src="../assets/work_ds/mockup-1.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_ds/mockup-2.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_ds/mockup-3.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_ds/mockup-4.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_ds/mockup-5.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_ds/mockup-6.jpg" alt="" aria-hidden="true" />
+                <img src="../assets/work_ds/mockup-7.jpg" alt="" aria-hidden="true" />
+              </div></div>
+              <figcaption><b>Fig. 11</b><span>Design system gallery.</span></figcaption>
+            </figure>
+          </div>
+        </section>
+      </div>
+      <aside class="ticks" id="ticks" aria-hidden="true"></aside>
+    </div>
+
+    <!-- ============ NEXT ============ -->
+    <section class="more">
+      <div class="more-in">
+        <h2 class="more-h" data-scramble data-letter="30" data-colors="0">More Projects</h2>
+        <div class="more-grid">
+          <a class="more-card" href="vicino-ai.html">
+            <div class="frame" style="aspect-ratio:16/9"><video data-src="../assets/covers/vicino.mp4" poster="../assets/covers/vicino-poster.jpg" muted loop playsinline></video></div>
+            <div class="more-meta"><span>Vicino AI</span><span>Founding Designer ↗</span></div>
+          </a>
+          <a class="more-card" href="promote.html">
+            <div class="frame" style="aspect-ratio:16/9"><video data-src="../assets/covers/promote.mp4" poster="../assets/covers/promote-poster.jpg" muted loop playsinline></video></div>
+            <div class="more-meta"><span>TikTok Ads</span><span>TikTok ↗</span></div>
+          </a>
+        </div>
+        <div class="foot"><a href="../index.html#work">← All work</a><span>© 2026 Gia Xie</span><a href="https://www.linkedin.com/in/giaxie888" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="case.js"></script>
+</body>
+</html>
